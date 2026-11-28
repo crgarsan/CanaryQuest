@@ -182,6 +182,10 @@ export const VISITAS = {
     nombre: 'Parque Nacional de Garajonay', zona: 'Cumbre · La Gomera',
     descripcion: 'Camina por la laurisilva entre musgo y niebla, de la Laguna Grande al Alto de Garajonay.',
   },
+  garachico: {
+    nombre: 'Garachico', zona: 'Isla Baja · Tenerife',
+    descripcion: 'Del castillo de San Miguel y las piscinas de El Caletón, pasea hasta la plaza de la Libertad entre casas de balcones de madera.',
+  },
 };
 
 /** Portada y pantalla de carga. */

@@ -475,3 +475,25 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+## Garachico (Tenerife)
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/garachico.ts`, sin
+assets nuevos. El trazado sigue la ortofoto PNOA y las posiciones de
+OpenStreetMap, girado 180° para que el mar abierto quede al norte, delante de la
+cámara, y comprimido a escala de juego: el castillo de San Miguel junto a la
+avenida, las piscinas de El Caletón sobre la lava de 1706, el muelle del oeste,
+la plaza de la Libertad con sus laureles de Indias, el quiosco y la estatua de
+Simón Bolívar, la iglesia de Santa Ana con su torre, el convento de San
+Francisco con sus dos claustros y la iglesia de los Ángeles, la calle de casas
+de balcones, el parque de la Puerta de Tierra con su lagar, el risco con la
+lengua de la colada de 1706 y el Roque de Garachico mar adentro. Los recortes
+PNOA, de (−16.778, 28.365) a (−16.758, 28.383), se usaron solo como consulta y
+no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://www.scne.es/).
+- Posiciones del castillo, El Caletón, el Roque, la plaza, Santa Ana, San Francisco y la Puerta de Tierra: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, consultadas con Nominatim.
+- Castillo de San Miguel (planta cuadrada de unos 15 m, puerta única al sur, pretil almenado con dos garitones, 1575–1587, sin daños en 1706): [Hispanopedia](https://es.hispanopedia.com/wiki/Castillo_de_San_Miguel_(Garachico)) y [Los Pueblos Más Bonitos de España](https://lospueblosmasbonitosdeespana.org/pueblos/garachico/pois/castillo-de-san-miguel).
+- Erupción del 5 de mayo de 1706 (volcán de Trevejo, el puerto sepultado, sin víctimas), El Caletón y el Roque: [Garachico, Wikipedia](https://es.wikipedia.org/wiki/Garachico).
+- Santa Ana (hacia 1520, rehecha tras 1706, Cristo de caña de maíz), San Francisco (1524, dos claustros de tea, Casa de la Cultura), la Puerta de Tierra y su lagar, el Roque y la espadaña del castillo: [La Maleta Inquieta](https://lamaletainquieta.com/garachico/) e [Iglesia de Santa Ana, Wikipedia](https://es.wikipedia.org/wiki/Iglesia_de_Santa_Ana_(Garachico)).
+- Plaza de la Libertad (laureles de Indias y estatua de Simón Bolívar): [Lonely Planet](https://www.lonelyplanet.com/points-of-interest/plaza-de-la-libertad/1614933) y [Los Pueblos Más Bonitos de España](https://lospueblosmasbonitosdeespana.org/pueblos/garachico/pois/plaza-de-la-libertad?lang=en).
