@@ -494,10 +494,10 @@ export async function abrirPuerto(
           angulo += Math.PI / 8;
           break;
         case 'menos':
-          distancia = Math.min(grande ? 58 : 42, distancia + 3);
+          acercar(distancia + 3);
           break;
         case 'mas':
-          distancia = Math.max(16, distancia - 3);
+          acercar(distancia - 3);
           break;
       }
     },
@@ -509,9 +509,43 @@ export async function abrirPuerto(
     inicioY = 0,
     ultimoX = 0,
     arrastre = false;
+  /** Distancia de la cámara, dentro de lo que permite el lugar. */
+  function acercar(nueva: number) {
+    distancia = Math.min(grande ? 58 : 42, Math.max(16, nueva));
+  }
+  const dedos = new Map<number, { x: number; y: number }>();
+  let pellizco: { separacion: number; distancia: number } | undefined;
+  function separacionDedos() {
+    const [a, b] = [...dedos.values()];
+    return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+  }
+  const soltarDedo = (e: PointerEvent) => {
+    dedos.delete(e.pointerId);
+    if (dedos.size < 2) pellizco = undefined;
+  };
+  canvas.addEventListener('pointerup', soltarDedo, opts);
+  canvas.addEventListener('pointercancel', soltarDedo, opts);
+  // La rueda del ratón también acerca y aleja.
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      acercar(distancia * Math.exp(e.deltaY * 0.0015));
+    },
+    { ...opts, passive: false },
+  );
+  // Safari en el iPhone amplía la página entera con el pellizco si no se le para.
+  root.addEventListener('gesturestart', (e) => e.preventDefault(), opts);
   canvas.addEventListener(
     'pointerdown',
     (e) => {
+      dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      // Dos dedos: se pellizca para acercar o alejar, como en un mapa; ni se anda ni se gira.
+      if (dedos.size === 2) {
+        pellizco = { separacion: separacionDedos(), distancia };
+        arrastre = true;
+        return;
+      }
       if (e.button !== 0 || !e.isPrimary) return;
       inicioX = ultimoX = e.clientX;
       inicioY = e.clientY;
@@ -574,6 +608,13 @@ export async function abrirPuerto(
   canvas.addEventListener(
     'pointermove',
     (e) => {
+      if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pellizco && dedos.size >= 2) {
+        acercar((pellizco.distancia * pellizco.separacion) / separacionDedos());
+        // Que el dedo que quede al soltar el otro no dé un tirón al girar.
+        if (e.isPrimary) ultimoX = e.clientX;
+        return;
+      }
       if (!canvas.hasPointerCapture(e.pointerId)) {
         // El ratón cambia de gesto al pasar por encima; en pantallas táctiles no hay cursor.
         if (e.pointerType !== 'mouse') return;
