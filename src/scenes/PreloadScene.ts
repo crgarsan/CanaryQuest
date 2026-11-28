@@ -1,7 +1,5 @@
 import Phaser from 'phaser';
 import { NPCS_BQ, SPRITES_BQ } from '../data/enemigos';
-import { iniciarOrquestador } from '../sistemas/Orquestador';
-import { SaveManager } from '../sistemas/SaveManager';
 import { crearTexturasVehiculos } from '../sistemas/vehiculos';
 import { ISLAS } from '../data/islas';
 import { PORTADA } from '../data/dialogos';
@@ -108,13 +106,8 @@ export class PreloadScene extends Phaser.Scene {
   create(): void {
     this.crearAnimaciones();
     this.crearTexturasGeneradas();
-    if (SaveManager.cargar()) {
-      this.scene.start('Title');
-      return;
-    }
-    this.registry.set('partida', SaveManager.nueva());
-    iniciarOrquestador(this.game);
-    this.scene.start('Puerto');
+    // Siempre a la portada: allí se elige continuar o empezar, y es la que retira la pantalla de carga.
+    this.scene.start('Title');
   }
 
   private crearAnimaciones(): void {
