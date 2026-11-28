@@ -71,6 +71,11 @@ Ojo: la automatización del navegador puede emitir clicks sintéticos que
 activan el tap-to-move; verifica el estado con `evaluate_script`, no asumas
 que la escena está donde la dejaste.
 
+- `irA('Puerto', { pueblo, llegada: { x, z } })` deja al viajero en un punto transitable: capturas repetibles.
+- Varios agentes en Chrome DevTools: pestaña propia con `isolatedContext`, `pageId` en cada llamada, cerrar solo la propia.
+- Las capturas del MCP solo se guardan dentro del repo (p. ej. `node_modules/.capturas`), no en el scratchpad.
+- Bajo carga, los tests de rutas pasan de 5 s: `npx vitest run --testTimeout=60000`.
+
 ## Estado actual y siguiente trabajo
 
 Ver `docs/superpowers/specs/` (diseño) y `docs/superpowers/plans/` (plan del
@@ -91,3 +96,11 @@ está en curso, el rincón «Rastro de las cabras» abre su mapa de tiles.
 
 En desarrollo (o con `?debug=1`) el desplegable «Ir a…» y `window.irA(escena,
 datos)` saltan a cualquier lugar: `irA('Puerto', { pueblo: 'valverde' })`.
+
+Lugar 3D nuevo:
+- Datos: entrada al final de `PUEBLOS`, ids en las uniones `Pueblo` y `sitio`, una rama en el despacho de `maqueta.ts`.
+- Mapa: punto en el `.tmj` de la isla (id único, subir `nextobjectid`), `geografia.json`, `SITIOS` y `VISITAS`; una sola línea `zonas` por isla en `islas.ts`.
+- Con ferry: `poi` igual a la terminal, `salidas.mar: 'ferry'` y `embarcadero` transitable; `puebloDeTerminal()` lo enlaza y el barco sale de `sitios/ferry.ts`.
+- Misiones en un rincón: `npc` habla al llegar, `poi` cuenta un `llegar` al cerrar el texto, `llegar` lo cuenta al llegar, `rastro` abre un mapa de tiles; `anfitrion` para alguien dentro de una casa.
+- Cámara y relieve: `cuesta.picado`/`cuesta.mirada` (inclinación), `cumbre` (luz fría y estrellas), `horizonte` (baja el fondo pintado), `plano.cota` (altura del suelo).
+- El horizonte pintado es el de Gran Canaria y lo comparten todas las islas.
