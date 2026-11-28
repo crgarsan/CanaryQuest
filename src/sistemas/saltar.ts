@@ -19,5 +19,7 @@ export function irA(escena: string, datos: object): void {
     if (game.scene.isSleeping('UI')) game.scene.wake('UI');
     else if (!game.scene.isActive('UI')) game.scene.run('UI');
   }
+  // Si se salta antes de la portada, la pantalla de carga ya no pinta nada.
+  document.getElementById('carga')?.remove();
   game.scene.start(escena, datos);
 }

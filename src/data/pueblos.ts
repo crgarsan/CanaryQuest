@@ -1779,6 +1779,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   teror: {
     nombre: 'Teror',
     isla: 'gran-canaria',
+    municipio: 'Teror',
     poi: 'teror',
     plano: {
       orillas: [],
