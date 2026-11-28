@@ -182,6 +182,10 @@ export const VISITAS = {
     nombre: 'Parque Nacional de Garajonay', zona: 'Cumbre · La Gomera',
     descripcion: 'Camina por la laurisilva entre musgo y niebla, de la Laguna Grande al Alto de Garajonay.',
   },
+  ajuy: {
+    nombre: 'Ajuy', zona: 'Pájara · Fuerteventura',
+    descripcion: 'Baja a la playa de arena negra y sigue el acantilado de capas blancas hasta los hornos de cal y las cuevas.',
+  },
 };
 
 /** Portada y pantalla de carga. */

@@ -475,3 +475,19 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+## Ajuy y sus cuevas (Fuerteventura)
+
+`src/puerto/sitios/ajuy.ts` traza el caserío, la playa de arena negra del
+Puerto de la Peña, el sendero del acantilado con los hornos de cal y la Caleta
+Negra con sus cuevas sobre recortes de la ortofoto PNOA entre (−14.162, 28.394)
+y (−14.150, 28.4065). El mapa se gira para que el mar quede delante (el norte
+real apunta a −x) y se comprime: de la playa a las cuevas hay unos 500 m y el
+acantilado se queda en unos pocos metros de maqueta. Los recortes se usaron solo
+como consulta y no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) ([scne.es](https://www.scne.es/)).
+- [Cuevas de Ajuy, Hello Canary Islands](https://www.hellocanaryislands.com/nature-spaces/fuerteventura/cuevas-de-ajuy/): rocas sedimentarias de fondo oceánico del Cretácico, las más antiguas de Canarias; duna fósil y hornos de cal junto al mar.
+- [Caleta Negra, Showcaves](https://showcaves.com/english/es/caves/CaletaNegra.html): sendero desde el extremo norte de la bahía, cal embarcada sobre todo hacia Gran Canaria hasta el siglo XIX, cuevas sin luz.
+- [Ajuy, Wikipedia](https://en.wikipedia.org/wiki/Ajuy,_P%C3%A1jara): el Puerto de la Peña como puerto de Betancuria y el desembarco de Béthencourt cerca de Ajuy en 1402.
+- Steiner et al., «Mesozoic sequence of Fuerteventura (Canary Islands): witness of Early Jurassic sea-floor spreading in the central Atlantic», *GSA Bulletin* 110 (1998), y Renz, Bernoulli y Hottinger (1992): basaltos de dorsal oceánica y sedimentos del Jurásico y el Cretácico del Complejo Basal de Fuerteventura.
