@@ -182,6 +182,10 @@ export const VISITAS = {
     nombre: 'Parque Nacional de Garajonay', zona: 'Cumbre · La Gomera',
     descripcion: 'Camina por la laurisilva entre musgo y niebla, de la Laguna Grande al Alto de Garajonay.',
   },
+  'gran-tarajal': {
+    nombre: 'Gran Tarajal', zona: 'Tuineje · Fuerteventura',
+    descripcion: 'Pasea por la playa de arena negra y su paseo de palmeras, del puerto a la iglesia de la Candelaria.',
+  },
 };
 
 /** Portada y pantalla de carga. */
