@@ -492,7 +492,7 @@ export function trazarPajara(t: Taller): Sitio {
   ])
     pieza(esfera, blanco, tx + dx * (ta / 2 - 0.05), th + 0.24, tz + dz * (ta / 2 - 0.05), 0.14, 0.14, 0.14);
   pieza(caja, '#7a5a3a', tx, th + 1.75, tz, 0.07, 0.7, 0.07);
-  pieza(caja, '#7a5a3a', tx, th + 1.88, tz, 0.36, 0.07, 0.07);
+  pieza(caja, '#7a5a3a', tx, th + 1.88, tz, 0.36, 0.07, 0.09);
 
   // --- Ayuntamiento: casa blanca de dos plantas, porche de pilares y carpintería de madera ---
   const ax = -2,

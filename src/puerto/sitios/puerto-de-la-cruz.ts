@@ -697,7 +697,7 @@ export function trazarPuertoDeLaCruz(t: Taller): Sitio {
     }
     pieza(piramide, '#a65b3e', tx, 11.3, tz, 1.3, 0.9, 1.3, 0, Math.PI / 4);
     pieza(caja, hierro, tx, 12.05, tz, 0.05, 0.7, 0.05);
-    pieza(caja, hierro, tx, 12.15, tz, 0.35, 0.05, 0.05);
+    pieza(caja, hierro, tx, 12.15, tz, 0.35, 0.05, 0.07);
 
     // Plaza de la Iglesia: parterres con flores y la fuente.
     for (const [x, z] of [

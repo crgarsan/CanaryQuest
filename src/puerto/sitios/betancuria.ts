@@ -390,7 +390,7 @@ export function trazarBetancuria(t: Taller): Sitio {
     pieza(esfera, canteria, tx + sx * 1.35, 11.85, tz + sz * 1.35, 0.16, 0.26, 0.16);
   pieza(piramide, '#8b7e70', tx, 12.55, tz, lado * 0.62, 1.8, lado * 0.62, 0, Math.PI / 4);
   pieza(caja, '#3b3430', tx, 13.75, tz, 0.07, 0.75, 0.07);
-  pieza(caja, '#3b3430', tx, 13.85, tz, 0.42, 0.07, 0.07);
+  pieza(caja, '#3b3430', tx, 13.85, tz, 0.42, 0.07, 0.09);
   ocupado.push([nx0 - 0.3, -7.9, 9.1, nz1 + 0.6]);
 
   // --- Casa Santa María: piedra vista, balcón de madera y macetas, frente a la iglesia ---

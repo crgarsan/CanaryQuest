@@ -90,6 +90,8 @@ export interface CasaPuerto {
   alto: number;
   fondo: number;
   color: string;
+  interior?: 'marinero' | 'alfareria' | 'taberna';
+  objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
   anfitrion?: { npc: string; nombre: string };
   /** Punto de misión que cuenta como alcanzado al entrar (`llegar`). */
@@ -205,18 +207,18 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     },
     salidas: { mar: 'agaete', tierra: 'agaete' },
     casas: [
-      casa('Casa del pescador', -8, -2.25, 3.3, 2.6, 3.1, '#16697a'),
+      { ...casa('Casa del pescador', -8, -2.25, 3.3, 2.6, 3.1, '#16697a'), interior: 'marinero', objeto: 'cuaderno-de-mareas' },
       casa('Casa de las buganvillas', -4.4, -2.6, 3.1, 3.5, 3.1, '#b96943'),
-      { ...casa('Taller de redes', 3.6, -2.7, 2.9, 2.4, 3.1, '#16697a'), llegar: 'taller-redes-mogan' },
-      { ...casa('Lonja del muelle', 7.3, -2.6, 3.4, 3.3, 3, '#bc7642'), llegar: 'lonja-mogan' },
+      { ...casa('Taller de redes', 3.6, -2.7, 2.9, 2.4, 3.1, '#16697a'), llegar: 'taller-redes-mogan', interior: 'marinero', objeto: 'lanzadera-de-redes' },
+      { ...casa('Lonja del muelle', 7.3, -2.6, 3.4, 3.3, 3, '#bc7642'), llegar: 'lonja-mogan', interior: 'marinero' },
       casa('Casa de la plaza', -10, -7.7, 3.4, 2.7, 2.6, '#678e85'),
-      casa('Casa del alfarero', -5.4, -7.9, 3, 3.4, 2.6, '#a86e4c'),
+      { ...casa('Casa del alfarero', -5.4, -7.9, 3, 3.4, 2.6, '#a86e4c'), interior: 'alfareria', objeto: 'cuenco-de-barro' },
       casa('Casa del reloj', -1.6, -7.7, 3, 3.6, 2.8, '#b89553'),
       casa('Casa del mirador', 4, -7.8, 3.2, 2.8, 2.4, '#658b82'),
       casa('Casa del patio', 9, -7.4, 3.8, 3, 3, '#16697a'),
       casa('Casa de la huerta', 12, -2.7, 2.7, 2, 2.6, '#79885c'),
       // Barrio del espigón, al otro lado del segundo canal.
-      casa('Bodega del puerto', 20.6, -2.6, 3.2, 3.4, 3.1, '#b96943'),
+      { ...casa('Bodega del puerto', 20.6, -2.6, 3.2, 3.4, 3.1, '#b96943'), interior: 'taberna' },
       casa('Casa del farero', 24.7, -2.5, 3.2, 2.5, 3, '#16697a'),
       casa('Posada de las barcas', 28.9, -2.6, 3.4, 3.5, 3.1, '#bc7642'),
       casa('Panadería del barranco', 20.2, -7.7, 3.2, 2.8, 2.6, '#678e85'),
@@ -292,8 +294,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       casa('Casa del patrón', -17, 4.2, 4, 5.1, 3.4, '#1b4a8c'),
       casa('Heladería del paseo', -13.2, 4.2, 3.2, 3.4, 3.4, '#2f6db3'),
       casa('Casa de la Rama', -27.5, -3.9, 4.2, 5.1, 3.4, '#2a5fa8'),
-      casa('Taller de redes', -23.7, -3.9, 3, 3.4, 3.4, '#1f4f9a'),
-      casa('Cofradía de pescadores', -16.6, -3.9, 4, 3.4, 3.4, '#1b4a8c'),
+      { ...casa('Taller de redes', -23.7, -3.9, 3, 3.4, 3.4, '#1f4f9a'), interior: 'marinero' },
+      { ...casa('Cofradía de pescadores', -16.6, -3.9, 4, 3.4, 3.4, '#1b4a8c'), interior: 'marinero' },
     ],
     inicio: { x: -5.5, z: -1.5 },
     embarcadero: { x: 9.1, z: 11.3 },

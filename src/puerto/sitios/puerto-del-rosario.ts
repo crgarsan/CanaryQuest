@@ -297,8 +297,10 @@ export function trazarPuertoDelRosario(t: Taller): Sitio {
     pieza(caja, blanco, ix, alto / 2, frente - 3, 4.6, alto, 6);
     pieza(caja, gris, ix, 0.15, frente - 3, 4.7, 0.3, 6.1);
     // Tejado de teja a dos aguas, tras el frontón.
-    for (const s of [-1, 1]) superficie(caja, teja, ix + s * 1.2, alto + 0.35, frente - 3.2, 2.6, 0.14, 5.6, 1.85, 0);
-    for (const s of [-1, 1]) pieza(caja, '#a8553a', ix + s * 1.15, alto + 0.32, frente - 3.2, 2.5, 0.12, 5.5, 0, 0, -s * 0.28);
+    for (const s of [-1, 1]) {
+      const faldon = superficie(caja, teja, ix + s * 1.25 * Math.cos(0.28), alto + 0.35, frente - 3.2, 2.5, 0.14, 5.6, 1.85);
+      faldon.rotation.z = -s * 0.28;
+    }
     // Ventanas de los costados.
     for (const s of [-1, 1])
       for (const z of [frente - 1.6, frente - 4.4]) {

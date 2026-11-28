@@ -1,0 +1,49 @@
+name: Update agent skills
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays at 06:00 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # push the update branch
+      pull-requests: write  # open the pull request
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Update agent skills
+        id: update
+        uses: erseco/update-agent-skills@v1
+        with:
+          dir: .agents/skills
+
+      - name: Open pull request
+        if: steps.update.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ github.token }}
+          branch: deps/agent-skills
+          add-paths: .agents/skills
+          commit-message: "chore(deps): update agent skills"
+          title: "chore(deps): update agent skills"
+          labels: dependencies
+          body: |
+            Upstream agent skills changed. Review every file before merging:
+            skills are instructions and scripts that your agents will follow and may run.
+
+            ```
+            ${{ steps.update.outputs.updated-skills }}
+            ```
+
+            Changed files:
+
+            ```
+            ${{ steps.update.outputs.updated-files }}
+            ```
