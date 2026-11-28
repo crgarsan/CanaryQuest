@@ -134,20 +134,21 @@ export const ISLAS: Record<IslaId, Isla> = {
 };
 
 /**
- * Líneas de ferry reales entre puertos (simétricas). Navieras: Fred. Olsen Express,
- * Naviera Armas y, a La Graciosa, Líneas Romero / Biosfera Express.
+ * Líneas de ferry reales entre puertos (simétricas), con una naviera representativa
+ * de cada una: Fred. Olsen Express, Baleària (Baleària Canarias, antes Naviera Armas,
+ * desde mayo de 2026) y, a La Graciosa, Líneas Romero / Biosfera Express.
  */
 export const RUTAS_BARCO: Array<{ a: string; b: string; naviera: string }> = [
   { a: 'gc-agaete', b: 'tf-santa-cruz', naviera: 'Fred. Olsen Express' },
-  { a: 'gc-las-palmas', b: 'tf-santa-cruz', naviera: 'Naviera Armas' },
-  { a: 'gc-las-palmas', b: 'fv-puerto-rosario', naviera: 'Naviera Armas' },
-  { a: 'gc-las-palmas', b: 'fv-morro-jable', naviera: 'Naviera Armas' },
-  { a: 'gc-las-palmas', b: 'lz-arrecife', naviera: 'Naviera Armas' },
+  { a: 'gc-las-palmas', b: 'tf-santa-cruz', naviera: 'Baleària' },
+  { a: 'gc-las-palmas', b: 'fv-puerto-rosario', naviera: 'Baleària' },
+  { a: 'gc-las-palmas', b: 'fv-morro-jable', naviera: 'Baleària' },
+  { a: 'gc-las-palmas', b: 'lz-arrecife', naviera: 'Baleària' },
   { a: 'tf-los-cristianos', b: 'lg-san-sebastian', naviera: 'Fred. Olsen Express' },
-  { a: 'tf-los-cristianos', b: 'lp-santa-cruz', naviera: 'Naviera Armas' },
-  { a: 'tf-los-cristianos', b: 'eh-la-estaca', naviera: 'Naviera Armas' },
-  { a: 'tf-santa-cruz', b: 'lp-santa-cruz', naviera: 'Naviera Armas' },
-  { a: 'lg-san-sebastian', b: 'lp-santa-cruz', naviera: 'Fred. Olsen Express' },
+  { a: 'tf-los-cristianos', b: 'lp-santa-cruz', naviera: 'Baleària' },
+  { a: 'tf-los-cristianos', b: 'eh-la-estaca', naviera: 'Fred. Olsen Express' },
+  { a: 'tf-santa-cruz', b: 'lp-santa-cruz', naviera: 'Baleària' },
+  { a: 'lg-san-sebastian', b: 'lp-santa-cruz', naviera: 'Baleària' },
   { a: 'lz-playa-blanca', b: 'fv-corralejo', naviera: 'Fred. Olsen Express' },
   { a: 'lz-orzola', b: 'lgr-caleta-sebo', naviera: 'Líneas Romero' },
 ];

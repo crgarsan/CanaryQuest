@@ -32,10 +32,11 @@
 
 Dibujos originales hechos con el canvas 2D en `src/sistemas/vehiculos.ts`, sin
 ficheros de imagen. Cada naviera lleva sus colores y su nombre en texto, nunca
-su logotipo. Naviera Armas aparece con el casco blanco, la proa y la popa rojas
-barridas de gris, «ARMAS» en rojo y la contraseña azul y amarilla en la
-chimenea. Fred. Olsen Express aparece con el casco blanco, la superestructura
-amarilla y la franja azul, y Líneas Romero con un catamarán turquesa con boca de
+su logotipo. Baleària (Baleària Canarias, que desde mayo de 2026 opera las líneas
+canarias de Naviera Armas) aparece con el casco blanco, la popa y la chimenea
+verde azulado, la obra viva roja y «BALEÀRIA» a toda la banda. Fred. Olsen
+Express aparece con el casco blanco, la superestructura amarilla, la franja azul,
+«FRED. OLSEN» en azul y «Express» en rojo, y Líneas Romero con un catamarán turquesa con boca de
 tiburón. El ATR 72-600 de Binter se ve desde arriba, con el fuselaje blanco, las
 franjas verdes y azul de la cola, el morro verde y «Binter» en el techo.
 
@@ -325,8 +326,14 @@ del Carmen con su espadaña, el paseo sobre la lava, Playa Dorada entre sus
 escolleras, la Marina Rubicón con la torrecilla de la capitanía, el Castillo de
 las Coloradas (Torre del Águila) sobre la punta del Águila, la Montaña Roja, Los
 Ajaches y, enfrente, Lobos y la costa norte de Fuerteventura. El ferry, compartido
-con Agaete (`src/puerto/sitios/ferry.ts`), lleva la librea de Naviera Armas: casco
-blanco, raya roja y gris, el rótulo ARMAS y el banderín de la casa en las chimeneas.
+con Agaete y San Sebastián (`src/puerto/sitios/ferry.ts`), lleva aquí la librea de
+Baleària Canarias, que heredó de Naviera Armas el Volcán de Tindaya: casco blanco,
+filetes y chimeneas verde azulado, el rótulo BALEÀRIA y la obra viva roja. En Agaete,
+donde solo opera Fred. Olsen, y en San Sebastián de La Gomera, donde Fred. Olsen
+tiene más salidas diarias a Los Cristianos que Baleària, amarra un fast ferry de
+Fred. Olsen Express: casco blanco con la proa oscura, superestructura amarilla con
+la cristalera negra, «FRED. OLSEN» en azul, «EXPRESS» en rojo y la bandera roja en la
+chimenea.
 No se ha copiado ninguna imagen al juego: las fotografías y ortofotos solo sirvieron de referencia.
 
 ### Referencias del trazado de Playa Blanca
@@ -335,7 +342,9 @@ No se ha copiado ninguna imagen al juego: las fotografías y ortofotos solo sirv
 - Posiciones de la iglesia, las playas, los muelles, la Marina Rubicón y el castillo: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, consultados con la API Overpass.
 - Fechas del Castillo de las Coloradas (1741–1744, incendio de 1749 y lápida de 1769) según [Lanzarote Information](https://lanzaroteinformation.co.uk/?p=12336), [Hispanopedia](https://es.hispanopedia.com/wiki/Playa_Blanca_(Lanzarote)) y [Burgenwelt](https://www.burgenwelt.org/spanien/coloradas/burgenwelt-coloradas-objektseite.pdf).
 - Fotografías de referencia en Wikimedia Commons: iglesia del Carmen, de Frank Vincentz (CC BY-SA 3.0) y Dguendel (CC BY 4.0); Castillo de las Coloradas, de Marc Ryckaert (CC BY 3.0) y Wiki05 (CC0); Marina Rubicón, de Luis Miguel Bugallo Sánchez y Frank Vincentz (CC BY-SA 3.0); Playa Dorada, de Mark (CC BY 2.0) y Frank Vincentz (CC BY-SA 3.0).
-- Ferry de Naviera Armas: fotografías del Volcán de Tindaya en Playa Blanca y Corralejo, de Frank Vincentz (CC BY-SA 3.0) y Ein Dahmer (CC BY-SA 4.0), y el [distintivo de los buques de Naviera Armas](https://commons.wikimedia.org/wiki/File:Distintivo_de_los_buques_de_Naviera_Armas.JPG), de Carlos Teixidor Cadenas (CC BY-SA 3.0).
+- Ferry de Baleària (antes Naviera Armas): fotografías del Volcán de Tindaya en Playa Blanca y Corralejo, de Frank Vincentz (CC BY-SA 3.0) y Ein Dahmer (CC BY-SA 4.0), y [VOLCAN DE TINDAYA 3888](https://commons.wikimedia.org/wiki/File:VOLCAN_DE_TINDAYA_3888.JPG); librea de Baleària según [Abel Matutes](https://commons.wikimedia.org/wiki/File:Balearia_Abel_Matutes.jpg), de Bahnfisch (CC BY-SA 3.0), y [Eleanor Roosevelt](https://commons.wikimedia.org/wiki/File:Eleanor_Roosevelt_IMO_9863637.jpg), de Kengu (CC0).
+- Fast ferry de Fred. Olsen Express (Agaete y San Sebastián de La Gomera): fotografías del [Bencomo Express](https://commons.wikimedia.org/wiki/File:Bencomo_Express_2021_01.jpg), de Mike Peel (CC BY-SA 4.0), y del [Benchijigua Express](https://commons.wikimedia.org/wiki/File:Benchijigua_Express_01_2019-12.JPG), de Hans-Peter Balfanz (CC BY-SA 3.0); ficha del [Bentago Express](https://www.fredolsen.es/en/fleet/bentago-express) en la web de la naviera.
+- Navieras de cada puerto: [terminal de Agaete de Fred. Olsen](https://www.fredolsen.es/en/agaete-terminal) (solo Fred. Olsen, a Santa Cruz de Tenerife y, con enlace en Los Cristianos, a La Gomera, La Palma y El Hierro); [Bocayna Express, Corralejo–Playa Blanca](https://www.fredolsen.es/en/fleet/bocayna-express); nota de prensa de Baleària [«Baleària toma el control efectivo de Armas Trasmediterránea en Canarias»](https://www.balearia.com/es/sala-prensa/notas-prensa/balearia-toma-el-control-efectivo-de-armas-trasmediterranea-en-canarias-y-consolida-su-liderazgo-en-espana) (18 de mayo de 2026, marca Baleària Canarias junto a la de Armas durante la transición); [programación de verano de Baleària Canarias](https://diariodeavisos.elespanol.com/canariasenred/balearia-canarias-presenta-su-programacion-de-verano-reforzando-la-conectividad-de-las-islas-con-12-barcos/) (30 de mayo de 2026: Volcán de Tindaya en Playa Blanca–Corralejo, Los Cristianos–San Sebastián–Santa Cruz de La Palma, Las Palmas con Tenerife, Arrecife, Puerto del Rosario y Morro Jable); [plan de renovación de la flota de Baleària Canarias](https://www.balearia.com/es/web/baleariacanarias/bienvenidos-a-bordo/plan-renovacion-flota) (el Volcán de Tinamar ya lleva la imagen de Baleària en el casco); [Diario de Avisos, de Los Cristianos a San Sebastián](https://diariodeavisos.elespanol.com/canariasenred/de-los-cristianos-a-san-sebastian-de-la-gomera-guia-practica-para-cruzar-entre-islas/) (hasta 5 salidas diarias de Fred. Olsen y 4 de Baleària).
 - Travesía Playa Blanca–Corralejo (unos 13 km, entre 25 y 35 minutos): [Ferryhopper](https://www.ferryhopper.com/es/ferry-routes/direct/playa-blanca-corralejo) y [Direct Ferries](https://www.directferries.es/ferry_playa_blanca_corralejo.htm). Mercadillo de la Marina Rubicón los miércoles y sábados: [mercadillos.org](https://mercadillos.org/es/playa-blanca/mercadillo-marina-rubicon). Procesión marítima de la Virgen del Carmen: [La Voz de Lanzarote](https://www.lavozdelanzarote.com/en/news/culture/playa-blanca-and-its-seafaring-tradition-surrender-to-the-virgen-carmen_236548_102.html).
 
 ## La Isleta (Las Palmas de Gran Canaria)
