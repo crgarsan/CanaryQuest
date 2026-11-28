@@ -11,7 +11,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -21,6 +21,7 @@ import { abrirLugares } from '../lugares';
 import type { Partida } from '../sistemas/SaveManager';
 import { esLugarTramo } from '../sistemas/TramoCanario';
 import { crearVistaTramo } from './tramo/vista';
+import { crearCuaderno, nombreObjeto } from './cuaderno';
 import './puerto.css';
 
 export async function abrirPuerto(
@@ -36,7 +37,7 @@ export async function abrirPuerto(
   avisar?: (evento: 'npc-hablar' | 'llegar', datos: { npc: string } | { poi: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate = false,
-  datosTramo?: { partida: Partida; guardar: () => void },
+  datosPartida?: { partida: Partida; guardar: () => void },
 ) {
   const barrio = PUEBLOS[pueblo];
   const { plano, salidas } = barrio;
@@ -50,12 +51,15 @@ export async function abrirPuerto(
   root.className = escaparate ? 'puerto escaparate' : 'puerto';
   root.innerHTML = `<header><div class="marca"><span class="rosa" aria-hidden="true">✥</span>${t.marca}</div>
     <div class="acciones"><button data-accion="luz" aria-label="${t.luz}">☀ ${t.dia}</button><button data-accion="lugares">${LUGARES.boton}</button><button data-accion="mapa">${t.mapa} ↗</button>
+    ${datosPartida ? `<button data-accion="inventario">${CUADERNO.inventario}</button><button data-accion="misiones">${CUADERNO.misiones}</button>` : ''}
     <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div></header>
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
+  const cuaderno = datosPartida && crearCuaderno(datosPartida.partida);
+  if (cuaderno) document.body.append(cuaderno.dialogo);
   root.prepend(renderer.domElement);
   document.body.append(root);
   const canvas = renderer.domElement;
@@ -257,12 +261,29 @@ export async function abrirPuerto(
   const lugares: { nombre: string; punto: PuntoPuerto; activar: () => void; gesto: Gesto }[] = [];
   let anguloCalle=angulo;
   let giroRincon: number | undefined;
+  const recoger = root.querySelector<HTMLButtonElement>('[data-accion="recoger"]')!;
+  function objetoDisponible() {
+    const id = casaActual?.objeto;
+    return id && datosPartida && !datosPartida.partida.inventario.includes(id) ? id : undefined;
+  }
+  function recogerObjeto() {
+    const id = objetoDisponible();
+    if (!id || !casaActual || !datosPartida || dialogo.length) return;
+    datosPartida.partida.inventario.push(id);
+    datosPartida.guardar();
+    habitacion.decorar(casaActual, false);
+    sol.shadow.needsUpdate = true;
+    quienHabla = CUADERNO.guardado;
+    dialogo = [nombreObjeto(id)];
+    refrescar();
+    accion.focus();
+  }
   function entrar(c: CasaPuerto) {
     if (c.llegar) avisar?.('llegar', { poi: c.llegar });
     anguloCalle=angulo;angulo=-0.18;
     puntoRetorno = umbral(c);
     casaActual = c;
-    habitacion.decorar(c);
+    habitacion.decorar(c, !!objetoDisponible());
     sol.shadow.needsUpdate = true;
     habitacion.grupo.visible = true;
     exterior.visible = false;
@@ -302,10 +323,10 @@ export async function abrirPuerto(
   function sugerirLugar(destino: Pueblo) {
     abrirLugares().querySelector<HTMLButtonElement>(`[data-pueblo="${destino}"]`)?.focus();
   }
-  const tramo = datosTramo && esLugarTramo(pueblo) ? crearVistaTramo(
+  const tramo = datosPartida && esLugarTramo(pueblo) ? crearVistaTramo(
     pueblo,
-    datosTramo.partida,
-    () => { datosTramo.guardar(); refrescar(); },
+    datosPartida.partida,
+    () => { datosPartida.guardar(); refrescar(); },
     (destino) => {
       if (destino === 'agaete' && pueblo === 'mogan' && indiceBarco >= 0) visitar(indiceBarco);
       else sugerirLugar(destino);
@@ -437,6 +458,9 @@ export async function abrirPuerto(
     }, -1);
   function refrescar() {
     const i = cercano();
+    const id = objetoDisponible();
+    recoger.hidden = !id || !!dialogo.length;
+    if (id) recoger.textContent = `${CUADERNO.recoger} ${nombreObjeto(id)}`;
     if (!dialogo.length) hablante = undefined;
     const enBocadillo = !!hablante;
     bocadillo.hidden = !enBocadillo;
@@ -541,6 +565,16 @@ export async function abrirPuerto(
         case 'lugares':
           abrirLugares();
           break;
+        case 'recoger':
+          recogerObjeto();
+          break;
+        case 'inventario':
+        case 'misiones':
+          teclas.clear();
+          ruta = [];
+          alLlegar = undefined;
+          cuaderno?.abrir(boton);
+          break;
         case 'tramo':
           if (indiceTramo >= 0) visitar(indiceTramo);
           break;
@@ -630,6 +664,8 @@ export async function abrirPuerto(
     );
     const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
     if (casaActual) {
+      if (objetoDisponible() && ray.intersectObjects(habitacion.objeto.children).some(({ object }) => object.visible))
+        return { gesto: 'usar', hacer: recogerObjeto };
       if (!punto || !sueloInterior(punto.x, punto.z)) return { gesto: 'andar' };
       const puerta = Math.abs(punto.x) < 0.85 && punto.z > 2.45;
       return {
@@ -720,7 +756,7 @@ export async function abrirPuerto(
   window.addEventListener(
     'keydown',
     (e) => {
-      if (e.target === selector || escaparate || tramo?.abierta) return;
+      if (e.target === selector || escaparate || tramo?.abierta || cuaderno?.dialogo.open) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();
       teclas.add(e.code);
@@ -791,6 +827,7 @@ export async function abrirPuerto(
       }
     }
     if (antes !== cercano()) refrescar();
+    jugador.caminar(tiempo * 11, dx || dz ? 0.48 : 0);
     pos.y =
       (casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo)) +
       (dx || dz ? Math.abs(Math.sin(tiempo * 11)) * 0.055 : 0);
@@ -850,7 +887,7 @@ export async function abrirPuerto(
     );
     camara.lookAt(centro);
     // Los barcos y el viajero son los únicos objetos animados que proyectan sombra.
-    if ((!casaActual && barcosVisibles.length) || (jugador.visible && (!posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y))) {
+    if ((!casaActual && barcosVisibles.length) || (jugador.visible && (dx || dz || !posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y))) {
       sol.shadow.needsUpdate = true;
       posicionSombra.copy(pos);
       giroSombra = jugador.rotation.y;
@@ -881,6 +918,8 @@ export async function abrirPuerto(
     },
     destruir() {
       tramo?.cerrar();
+      cuaderno?.dialogo.close();
+      cuaderno?.dialogo.remove();
       cancelAnimationFrame(animacion);
       abort.abort();
       const materiales = new Set<T.Material>();

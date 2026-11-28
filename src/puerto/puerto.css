@@ -315,3 +315,26 @@
     top: 98px;
   }
 }
+
+.cuaderno:modal {
+  overscroll-behavior: contain;
+}
+
+.cuaderno::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.cuaderno h1 {
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  margin: 0;
+}
+
+.cuaderno h2 {
+  font-size: 1rem;
+  margin-block: 0.75rem 0.25rem;
+}
+
+.cuaderno li {
+  margin-block: 0.32rem;
+}

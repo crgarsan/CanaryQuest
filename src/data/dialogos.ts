@@ -461,3 +461,23 @@ export const CANTERAS = {
   ensayoTerminado: 'Práctica completada',
   direcciones: { arriba: 'Arriba', abajo: 'Abajo', izquierda: 'Izquierda', derecha: 'Derecha' },
 };
+
+export const CUADERNO = {
+  inventario: 'Inventario',
+  misiones: 'Misiones',
+  vacio: 'Aún no llevas ningún objeto.',
+  activas: 'En curso',
+  terminadas: 'Completadas',
+  pendientes: 'Por descubrir',
+  recoger: 'Recoger',
+  guardado: 'Guardado en el inventario',
+  objetos: {
+    'cuaderno-de-mareas': 'Cuaderno de mareas',
+    'lanzadera-de-redes': 'Lanzadera de redes',
+    'cuenco-de-barro': 'Cuenco de barro',
+    espada: 'Espada',
+    lente: 'Lente',
+    'agua-jameos': 'Agua de los Jameos',
+    'fragmento-petroglifo': 'Fragmento de petroglifo',
+  } as Record<string, string>,
+};
