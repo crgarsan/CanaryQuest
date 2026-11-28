@@ -41,16 +41,16 @@ canaria.
 | Isla | Lugares en 3D |
 |---|---|
 | Gran Canaria | Puerto de Mogán, Puerto de las Nieves (Agaete), Vegueta, Las Canteras, La Isleta, Dunas de Maspalomas, Teror |
-| Tenerife | Las Teresitas, Loro Parque, La Laguna |
+| Tenerife | Santa Cruz, La Laguna, Las Teresitas, Puerto de la Cruz, Loro Parque, Garachico, Las Cañadas del Teide, Los Gigantes, Los Cristianos |
 | Lanzarote | Yaiza, Playa Blanca |
-| Fuerteventura | Cofete |
+| Fuerteventura | Puerto del Rosario, Corralejo, Betancuria, Pájara, Ajuy, Gran Tarajal, Cofete |
 | La Gomera | San Sebastián, Garajonay, La Fortaleza de Chipude |
 | La Palma | Valle de Aridane, Roque de los Muchachos |
-| El Hierro | La Restinga, Faro de Orchilla, Piscinas de La Caleta, Valverde |
+| El Hierro | Valverde, La Restinga, Faro de Orchilla, Piscinas de La Caleta |
 
-Y más en camino: Los Gigantes, Las Cañadas del Teide, Garachico, Puerto de la
-Cruz, Santa Cruz de Tenerife, Los Cristianos, Corralejo, Betancuria, Ajuy,
-Pájara, Gran Tarajal y Puerto del Rosario.
+Son 34 lugares, cada uno con su municipio. Los puertos de Agaete, Santa Cruz,
+Los Cristianos, San Sebastián, Playa Blanca, Corralejo y Puerto del Rosario
+enlazan con el ferry (Fred. Olsen o Baleària, según la línea real).
 
 ## Misiones
 
@@ -59,7 +59,7 @@ Pájara, Gran Tarajal y Puerto del Rosario.
 | Puerto de Mogán | **La pesca del día**: hielo de la lonja y la red del taller para el pescador |
 | Dunas de Maspalomas | **Las cabras de las dunas**: el pastor ha perdido tres cabras |
 | Garajonay | **El silbo del bosque**: dos lecciones de silbo gomero |
-| Betancuria | **El queso majorero robado** |
+| Betancuria | **El queso majorero robado**: por el camino del malpaís |
 | Jameos del Agua y Timanfaya | **El agua de los Jameos** |
 
 ## Cómo se juega
