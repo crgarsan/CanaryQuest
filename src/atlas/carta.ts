@@ -23,6 +23,7 @@ export const SITIOS = {
   garajonay: { isla: 'la-gomera', carta: proyectarLugar(geografia['la-gomera'].garajonay) },
   teror: { isla: 'gran-canaria', carta: proyectarLugar(geografia['gran-canaria'].teror) },
   ajuy: { isla: 'fuerteventura', carta: proyectarLugar(geografia.fuerteventura.ajuy) },
+  canadas: { isla: 'tenerife', carta: proyectarLugar(geografia.tenerife.canadas) },
 } as const;
 export type Sitio = keyof typeof SITIOS;
 

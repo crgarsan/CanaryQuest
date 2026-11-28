@@ -542,3 +542,23 @@ como consulta y no están en el repositorio.
 - [Caleta Negra, Showcaves](https://showcaves.com/english/es/caves/CaletaNegra.html): sendero desde el extremo norte de la bahía, cal embarcada sobre todo hacia Gran Canaria hasta el siglo XIX, cuevas sin luz.
 - [Ajuy, Wikipedia](https://en.wikipedia.org/wiki/Ajuy,_P%C3%A1jara): el Puerto de la Peña como puerto de Betancuria y el desembarco de Béthencourt cerca de Ajuy en 1402.
 - Steiner et al., «Mesozoic sequence of Fuerteventura (Canary Islands): witness of Early Jurassic sea-floor spreading in the central Atlantic», *GSA Bulletin* 110 (1998), y Renz, Bernoulli y Hottinger (1992): basaltos de dorsal oceánica y sedimentos del Jurásico y el Cretácico del Complejo Basal de Fuerteventura.
+
+
+## Las Cañadas del Teide
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/canadas.ts`, sin
+assets nuevos. El trazado sigue la ortofoto PNOA y las posiciones de
+OpenStreetMap, girado para que −z apunte al nornoroeste (al Teide) y comprimido
+a unos 16 m por unidad: el mirador de La Ruleta, el Roque Cinchado, Torrotito,
+La Catedral y el resto de la hilera de los Roques de García, el Llano de Ucanca,
+las coladas, la TF-21, el Parador con el centro de visitantes de Cañada Blanca,
+la ermita de las Nieves y la base del teleférico. El Teide y Pico Viejo están
+acercados y algo realzados para que dominen la vista. Los recortes PNOA, de
+(−16.641, 28.2175) a (−16.624, 28.2305), se usaron solo como consulta y no están
+en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://www.scne.es/).
+- Posiciones de los roques, el Llano de Ucanca, la TF-21, el Parador, la ermita, los aparcamientos y los miradores: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, consultadas con la API Overpass.
+- Roque Cinchado, sus apodos «Árbol de Piedra» y «Dedo de Dios» y su altura (27–30 m): [Barceló, guía de turismo](https://www.barcelo.com/guia-turismo/es/espana/tenerife/que-ver/roques-garcia/) y [Komoot](https://www.komoot.com/highlight/447636).
+- Ermita de Nuestra Señora de las Nieves (una nave rectangular con pórtico de arco, tenida por el templo cristiano a más altitud de España): [Wikipedia](https://es.wikipedia.org/wiki/Ermita_de_Nuestra_Se%C3%B1ora_de_las_Nieves_(Las_Ca%C3%B1adas_del_Teide)).
+- Fotos de referencia en Wikimedia Commons: el Roque Cinchado con el Teide detrás («2017-Teide eue-33»), el Parador y el centro de visitantes de Cañada Blanca («20211127.Nationalpark El Teide,Teneriffa.-059.1») y el panorama del Parador y la ermita bajo Guajara («Parador de Las Cañadas del Teide 1»).

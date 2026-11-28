@@ -198,6 +198,10 @@ export const VISITAS = {
     nombre: 'Ajuy', zona: 'Pájara · Fuerteventura',
     descripcion: 'Baja a la playa de arena negra y sigue el acantilado de capas blancas hasta los hornos de cal y las cuevas.',
   },
+  canadas: {
+    nombre: 'Las Cañadas del Teide', zona: 'Parque Nacional del Teide · Tenerife',
+    descripcion: 'Rodea los Roques de García al pie del Teide y baja al Llano de Ucanca, entre coladas negras y tajinastes rojos.',
+  },
 };
 
 /** Portada y pantalla de carga. */
