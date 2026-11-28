@@ -739,7 +739,7 @@ export function trazarSanSebastian(t: Taller): Sitio {
     pieza(caja, blanco, bx, alto + 1.68, bz, ba + 0.24, 0.16, ba + 0.24);
     pieza(piramide, '#8a8178', bx, alto + 2.45, bz, 1.6, 1.3, 1.6, 0, Math.PI / 4);
     pieza(caja, hierro, bx, alto + 3.35, bz, 0.05, 0.6, 0.05);
-    pieza(caja, hierro, bx, alto + 3.45, bz, 0.32, 0.05, 0.05);
+    pieza(caja, hierro, bx, alto + 3.45, bz, 0.32, 0.05, 0.07);
     portada(frente(bx - ba / 2, bz, -Math.PI / 2), 0, 0.7, 1.4, canteria);
   }
 

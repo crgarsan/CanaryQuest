@@ -141,12 +141,12 @@ export function trazarGarachico(t: Taller): Sitio {
     if (!muros.has(color)) muros.set(color, []);
     muros.get(color)!.push(new T.BoxGeometry(w, h, d).translate(x, y, z));
   };
-  /** Tejado de teja a cuatro aguas, con la cumbrera a lo largo del lado mayor. */
-  function tejado(x: number, y: number, z: number, w: number, d: number, alto: number) {
+  /** Tejado continuo de teja, con la cumbrera a lo largo del lado mayor. */
+  function tejado(x: number, y: number, z: number, w: number, d: number, alto: number, dosAguas = false) {
     const largo = w >= d,
       L = Math.max(w, d) / 2,
       S = Math.min(w, d) / 2,
-      r = L - S;
+      r = dosAguas ? L : L - S;
     const p = (l: number, h: number, s: number) => (largo ? [x + l, y + h, z + s] : [x + s, y + h, z + l]);
     const puntos = [
       ...[p(-L, 0, S), p(L, 0, S), p(r, alto, 0), p(-L, 0, S), p(r, alto, 0), p(-r, alto, 0)],
@@ -615,7 +615,7 @@ export function trazarGarachico(t: Taller): Sitio {
       alto = 4.6;
     muro('cal', cx, alto / 2, cz, x1 - x0, alto, z1 - z0);
     pieza(caja, blanco, cx, alto + 0.05, cz, x1 - x0 + 0.1, 0.14, z1 - z0 + 0.15);
-    for (const s of [-1, 1]) superficie(caja, teja, cx, alto + 0.62, cz + s * 1.2, x1 - x0 + 0.3, 0.12, 2.75, 1.85, s * 0.42);
+    tejado(cx, alto + 0.11, cz, x1 - x0 + 0.3, z1 - z0 + 0.15, 1.08, true);
     // Hastial de la fachada, sobre la calle de balcones.
     pieza(piramide, blanco, x1, alto + 0.6, cz, 0.15, 1.2, 2.45);
     const fachada = frente(x1, cz, Math.PI / 2);
@@ -655,7 +655,7 @@ export function trazarGarachico(t: Taller): Sitio {
     for (const giro of [0, Math.PI / 2, -Math.PI / 2, Math.PI]) {
       const cara = frente(tx + Math.sin(giro) * ((tl - 0.1) / 2), tz + Math.cos(giro) * ((tl - 0.1) / 2), giro);
       cara.d(caja, oscuro, 0, fuste + 0.95, 0.01, 0.8, 1.1, 0.04);
-      cara.d(arco, oscuro, 0, fuste + 1.5, 0.01, 0.8, 0.8, 0.04);
+      cara.d(arco, oscuro, 0, fuste + 1.5, 0.025, 0.8, 0.8, 0.04);
       cara.d(esfera, '#9a7a3a', 0, fuste + 1.05, 0.04, 0.24, 0.3, 0.1);
       cara.d(caja, piedraGris, 0, 3.4, 0.02, 0.42, 0.7, 0.06);
       cara.luz(0, 3.4, 0.05, 0.26, 0.5);
@@ -663,11 +663,11 @@ export function trazarGarachico(t: Taller): Sitio {
       for (let u = -1; u <= 1; u += 0.25) cara.d(poste, '#a39b8f', u, fuste + 2.38, 0.08, 0.07, 0.36, 0.07);
     }
     pieza(caja, piedraGris, tx, fuste + 2.2, tz, tl + 0.2, 0.12, tl + 0.2);
-    pieza(caja, '#a39b8f', tx, fuste + 2.6, tz, tl + 0.2, 0.08, tl + 0.2);
+    pieza(caja, '#a39b8f', tx, fuste + 2.6, tz, tl + 0.2, 0.1, tl + 0.2);
     pieza(prisma, '#e8e1d2', tx, fuste + 2.85, tz, 0.8, 0.5, 0.8);
     pieza(cono, '#9a4c34', tx, fuste + 3.5, tz, 0.85, 0.9, 0.85);
     pieza(caja, hierro, tx, fuste + 4.15, tz, 0.05, 0.5, 0.05);
-    pieza(caja, hierro, tx, fuste + 4.25, tz, 0.28, 0.05, 0.05);
+    pieza(caja, hierro, tx, fuste + 4.25, tz, 0.28, 0.05, 0.07);
   }
 
   // --- Convento de San Francisco: alas encaladas alrededor de dos claustros, y su iglesia ---
@@ -725,7 +725,7 @@ export function trazarGarachico(t: Taller): Sitio {
       iz = 5,
       largo = x1 - x0;
     muro('cal', ix, 2.4, iz, largo, 4.8, 4.6);
-    for (const s of [-1, 1]) superficie(caja, teja, ix, 5.3, iz + s * 1.15, largo + 0.3, 0.12, 2.6, 1.85, s * 0.42);
+    tejado(ix, 4.83, iz, largo + 0.3, 4.7, 1.04, true);
     pieza(piramide, blanco, x1, 5.35, iz, 0.15, 1.1, 2.35);
     const iglesia = frente(x1, iz, Math.PI / 2);
     lienzo(iglesia, 4.6, 4.8, piedraGris);

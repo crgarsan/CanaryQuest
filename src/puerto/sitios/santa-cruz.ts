@@ -320,7 +320,7 @@ export function trazarSantaCruz(t: Taller): Sitio {
       pieza(caja, '#2b2622', tx + dx * 0.71, 10.55, tz + dz * 0.71, dx ? 0.04 : 0.4, 0.6, dz ? 0.04 : 0.4);
     pieza(piramide, '#9a5a3c', tx, 11.55, tz, 1.05, 0.9, 1.05, 0, Math.PI / 4);
     pieza(caja, '#2f2a26', tx, 12.25, tz, 0.05, 0.5, 0.05);
-    pieza(caja, '#2f2a26', tx, 12.35, tz, 0.28, 0.05, 0.05);
+    pieza(caja, '#2f2a26', tx, 12.35, tz, 0.28, 0.05, 0.07);
   }
 
   // --- La ciudad: manzanas de bloques de cuatro a ocho plantas, con bajos comerciales a la calle ---
