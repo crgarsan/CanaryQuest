@@ -246,7 +246,7 @@ export function crearMaqueta(
         pieza(caja, blanco, x, y + 0.43, z, 0.26, 0.07, 0.21);
       }
     }
-    superficie(caja, adoquin, canal, -0.09, -8.65, 3.3, 0.18, 7.1, 3.4);
+    superficie(caja, adoquin, canal, -0.09, -8.65, 3.2, 0.18, 7.1, 3.4);
   }
   const fachadas: T.Mesh[] = [];
   const ventanas: number[][] = [];
@@ -642,7 +642,7 @@ export function crearMaqueta(
     cono.dispose();
     // Chiringuito: toldo de rayas y dos veladores sobre la arena.
     for (let i = 0; i < 9; i++)
-      pieza(caja, i % 2 ? '#f8e2b7' : '#2f8f8f', -22.1 + i * 0.4, 2.02, -2.42, 0.41, 0.085, 1.1, 0.16);
+      pieza(caja, i % 2 ? '#f8e2b7' : '#2f8f8f', -22.1 + i * 0.4, 2.02, -2.42, 0.4, 0.085, 1.1, 0.16);
     for (const x of [-22.1, -18.9]) pieza(poste, madera, x, 0.95, -1.95, 0.06, 1.9, 0.06);
     for (const x of [-21.6, -19.4]) {
       pieza(poste, madera, x, 0.33, -1.3, 0.07, 0.66, 0.07);

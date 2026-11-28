@@ -81,7 +81,7 @@ export function crearInterior() {
   const tonel = new T.CylinderGeometry(0.39, 0.44, 0.82, 12);
   for (let i = 0; i < 7; i++) {
     for (const giro of [-Math.PI / 4, Math.PI / 4]) {
-      const hilo = pieza('#b98e57', 0.25 + i * 0.43, 2.1, -2.7, 0.025, 0.91, 0.025);
+      const hilo = pieza('#b98e57', 0.25 + i * 0.43, 2.1, -2.7 + Math.sign(giro) * 0.015, 0.025, 0.91, 0.025);
       hilo.rotation.z = giro;
       red.add(hilo);
     }

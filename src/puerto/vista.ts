@@ -65,7 +65,7 @@ export async function abrirPuerto(
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', barrio.nombre);
   const escena = new T.Scene(),
-    camara = new T.PerspectiveCamera(37, 1, 0.15, 175);
+    camara = new T.PerspectiveCamera(37, 1, 0.5, 175);
   /** Alta montaña: aire limpio y luz fría de día; de noche, cielo oscuro de observatorio. */
   const cumbre = !!plano.cumbre;
   const tinteNoche = new T.Color(cumbre ? 0x1b2646 : 0x43567d);
