@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { DIALOGOS, OBJETIVOS } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import type { QuestManager } from '../sistemas/QuestManager';
+import type { EventoDialogo } from '../sistemas/DialogueBox';
 import type { abrirPuerto } from '../puerto/vista';
 import type { Partida } from '../sistemas/SaveManager';
 import { PUEBLOS, type Pueblo } from '../data/pueblos';
@@ -112,8 +113,9 @@ export class PuertoScene extends Phaser.Scene {
       vista.destruir();
       return;
     }
-    const dialogo = (evento: { clave: string; alTerminar?: () => void }) => {
-      vista.mostrar(DIALOGOS[evento.clave], evento.alTerminar);
+    const dialogo = ({ clave, alTerminar, npc }: EventoDialogo) => {
+      const lineas = DIALOGOS[clave];
+      if (lineas) vista.mostrar(lineas, alTerminar, npc);
     };
     this.game.events.on('dialogo', dialogo);
     this.events.once('shutdown', () => {

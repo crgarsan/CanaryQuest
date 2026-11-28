@@ -413,6 +413,7 @@ export const TRAMO_AGAETE = {
 
 export const CANTERAS = {
   titulo: 'La barquilla a control remoto',
+  personaje: 'Marisa',
   encargo: 'Vera me avisó de que venías. ¿Ves las barquillas de La Puntilla? Esta es una copia en pequeño. Tengo un carrete para la boya de prácticas. ¿Te animas a llevarlo con el mando?',
   despedida: 'Aquí estaré. Cuando vuelvas, echamos la barquilla al agua del tablero.',
   visor: 'La Barra amortigua las olas que vienen de fuera. Por dentro el agua se ve más tranquila, pero hay piedras casi en la superficie. Tienes un filtro para quitar parte del brillo. Ponlo delante del catalejo y mira desde el banco.',

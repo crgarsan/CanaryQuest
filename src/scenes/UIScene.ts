@@ -1,6 +1,6 @@
 import { CURSOR } from '../cursores';
 import Phaser from 'phaser';
-import { DialogueBox } from '../sistemas/DialogueBox';
+import { DialogueBox, type EventoDialogo } from '../sistemas/DialogueBox';
 import { DIALOGOS } from '../data/dialogos';
 import { ESPECIES } from '../data/enemigos';
 import type { QuestManager } from '../sistemas/QuestManager';
@@ -57,8 +57,8 @@ export class UIScene extends Phaser.Scene {
 
     // Eventos globales del juego
     const eventos = this.game.events;
-    const alDialogo = ({ clave, alTerminar }: { clave: string; alTerminar?: () => void }) => {
-      if (this.scene.isActive()) this.abrirDialogo(clave, alTerminar);
+    const alDialogo = (evento: EventoDialogo) => {
+      if (this.scene.isActive()) this.abrirDialogo(evento);
     };
     const alDano = () => this.recibirDano();
     /** Sin cantidad cura del todo; los corazones que sueltan los enemigos curan 2 (uno entero). */
@@ -96,14 +96,14 @@ export class UIScene extends Phaser.Scene {
     this.pintarMision();
   }
 
-  private abrirDialogo(clave: string, alTerminar?: () => void): void {
+  private abrirDialogo({ clave, alTerminar, retrato }: EventoDialogo): void {
     const lineas = DIALOGOS[clave];
     if (lineas === undefined) return;
     this.registry.set('dialogo-abierto', true);
     this.dialogo.abrir(lineas, () => {
       this.registry.set('dialogo-abierto', false);
       alTerminar?.();
-    });
+    }, retrato);
   }
 
   private recibirDano(): void {

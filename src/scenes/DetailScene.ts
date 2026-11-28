@@ -551,7 +551,11 @@ export class DetailScene extends Phaser.Scene {
 
   private hablarCon(npc: Npc): void {
     this.sound.play('sfx-npc', { volume: 0.6 });
-    this.game.events.emit('npc-hablar', { npc: npc.nombre, escena: this.scene.key });
+    this.game.events.emit('npc-hablar', {
+      npc: npc.nombre,
+      escena: this.scene.key,
+      retrato: { textura: npc.texture.key, frame: npc.frame.name },
+    });
   }
 
   private entrarPuerta(puerta: PuntoMapa): void {

@@ -10,7 +10,7 @@
     'Trebuchet MS',
     sans-serif;
 }
-.puerto canvas {
+.puerto > canvas {
   width: 100%;
   height: 100%;
   display: block;
@@ -253,6 +253,7 @@
   position: absolute;
   z-index: 2;
   transform: translate(-50%, -100%);
+  box-sizing: border-box;
   width: max-content;
   max-width: min(320px, calc(100vw - 32px));
   padding: 10px 14px 12px;
@@ -272,7 +273,7 @@
   border-bottom: 0;
   border-top-color: #fff9eb;
 }
-.puerto .bocadillo small {
+.puerto .bocadillo > small {
   display: block;
   font-size: 11px;
   font-weight: 800;
@@ -280,17 +281,29 @@
   text-transform: uppercase;
   color: #b0702a;
 }
-.puerto .bocadillo p {
+.puerto .bocadillo > .retratos-dialogo {
+  margin-top: 0.3rem;
+}
+.puerto .bocadillo > p {
   margin: 2px 0 0;
   font-size: 16px;
   line-height: 1.35;
 }
-.puerto .bocadillo span {
+.puerto .bocadillo > span {
   position: absolute;
   right: 10px;
   bottom: 6px;
   font-size: 12px;
   color: #b0702a;
+}
+
+@media (max-width: 640px), (max-height: 500px) {
+  .puerto.dialogo-en-bocadillo footer > article > :not([data-accion='accion']) {
+    display: none;
+  }
+  .puerto .bocadillo > p {
+    font-size: 14px;
+  }
 }
 
 /* Móvil estrecho: la marca queda en la rosa y los botones pasan a otra fila en vez de solaparse. */

@@ -68,6 +68,7 @@ franjas verdes y azul de la cola, el morro verde y «Binter» en el techo.
 - Arquitectura, vegetación, personajes y sombreado del agua creados para CanaryQuest. Las cuatro texturas de superficie y la panorámica del horizonte se generaron para esta escena con ImageGen. GPL-3.0.
 - Pesquero, velero, bote de remos y paleta de Kenney, **Watercraft Kit 2.1**, CC0. La licencia original acompaña a los modelos en `public/assets/puerto/License.txt`. [Pack original](https://kenney.nl/assets/watercraft-kit)
 - Renderizado con Three.js, MIT.
+- Retratos pixel art de los diálogos 3D y de La ruta de las señales dibujados con Canvas para CanaryQuest. GPL-3.0.
 
 ## La ruta de las señales
 
