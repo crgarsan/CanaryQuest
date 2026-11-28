@@ -58,7 +58,7 @@ export class TitleScene extends Phaser.Scene {
         <button class="portada-lugares">${LUGARES.ver} →</button>
       </div>
       <footer>
-        <p class="portada-lugar" hidden>${t.desde}: <b>${lugar.nombre}</b> · ${ISLAS[lugar.isla].nombre}</p>
+        <p class="portada-lugar" hidden>${t.desde}: <b>${lugar.nombre}</b> · ${lugar.municipio} · ${ISLAS[lugar.isla].nombre}</p>
         <p class="portada-controles">${t.controles}</p>
         <button class="portada-sonido" aria-pressed="false"></button>
       </footer>`;

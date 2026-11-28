@@ -22,7 +22,7 @@ export function abrirLugares(): void {
     ${grupos
       .map(
         ({ isla, pueblos }) => `<section><h3>${isla.nombre}</h3><div>${pueblos
-          .map((p) => `<button data-pueblo="${p}">${PUEBLOS[p].nombre}</button>`)
+          .map((p) => `<button data-pueblo="${p}">${PUEBLOS[p].nombre}<small>${PUEBLOS[p].municipio}</small></button>`)
           .join('')}</div></section>`,
       )
       .join('')}`;

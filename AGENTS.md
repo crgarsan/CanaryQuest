@@ -98,7 +98,7 @@ En desarrollo (o con `?debug=1`) el desplegable «Ir a…» y `window.irA(escena
 datos)` saltan a cualquier lugar: `irA('Puerto', { pueblo: 'valverde' })`.
 
 Lugar 3D nuevo:
-- Datos: entrada al final de `PUEBLOS`, ids en las uniones `Pueblo` y `sitio`, una rama en el despacho de `maqueta.ts`.
+- Datos: entrada al final de `PUEBLOS` (con su `municipio`, que se enseña junto a la isla), ids en las uniones `Pueblo` y `sitio`, una rama en el despacho de `maqueta.ts`.
 - Mapa: punto en el `.tmj` de la isla (id único, subir `nextobjectid`), `geografia.json`, `SITIOS` y `VISITAS`; una sola línea `zonas` por isla en `islas.ts`.
 - Con ferry: `poi` igual a la terminal, `salidas.mar: 'ferry'` y `embarcadero` transitable; `puebloDeTerminal()` lo enlaza y el barco sale de `sitios/ferry.ts`.
 - Misiones en un rincón: `npc` habla al llegar, `poi` cuenta un `llegar` al cerrar el texto, `llegar` lo cuenta al llegar, `rastro` abre un mapa de tiles; `anfitrion` para alguien dentro de una casa.

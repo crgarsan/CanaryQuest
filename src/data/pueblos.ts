@@ -120,6 +120,8 @@ export interface Rincon {
 export interface DatosPueblo {
   nombre: string;
   isla: IslaId;
+  /** Municipio al que pertenece: se muestra junto a la isla, que el juego es también para aprender. */
+  municipio: string;
   /** Punto del mapa de la isla por el que se entra y se sale. */
   poi: string;
   plano: Plano;
@@ -142,6 +144,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   mogan: {
     nombre: 'Puerto de Mogán',
     isla: 'gran-canaria',
+    municipio: 'Mogán',
     poi: 'pueblo',
     plano: {
       orillas: [-8.3, 8.3, 24.9],
@@ -197,6 +200,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   agaete: {
     nombre: 'Puerto de las Nieves',
     isla: 'gran-canaria',
+    municipio: 'Agaete',
     poi: 'gc-agaete',
     plano: {
       orillas: [],
@@ -307,6 +311,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'la-restinga': {
     nombre: 'La Restinga',
     isla: 'el-hierro',
+    municipio: 'El Pinar de El Hierro',
     poi: 'la-restinga',
     plano: {
       orillas: [],
@@ -360,6 +365,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   orchilla: {
     nombre: 'Faro de Orchilla',
     isla: 'el-hierro',
+    municipio: 'El Pinar de El Hierro',
     poi: 'orchilla',
     plano: {
       orillas: [],
@@ -401,6 +407,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   valverde: {
     nombre: 'Valverde',
     isla: 'el-hierro',
+    municipio: 'Valverde',
     poi: 'valverde',
     plano: {
       orillas: [],
@@ -455,6 +462,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'la-caleta': {
     nombre: 'Piscinas de La Caleta',
     isla: 'el-hierro',
+    municipio: 'Valverde',
     poi: 'la-caleta',
     plano: {
       orillas: [],
@@ -493,6 +501,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'las-palmas': {
     nombre: 'Las Palmas de Gran Canaria',
     isla: 'gran-canaria',
+    municipio: 'Las Palmas de Gran Canaria',
     poi: 'las-palmas',
     plano: {
       orillas: [],
@@ -550,6 +559,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'playa-blanca': {
     nombre: 'Playa Blanca',
     isla: 'lanzarote',
+    municipio: 'Yaiza',
     poi: 'lz-playa-blanca',
     plano: {
       orillas: [],
@@ -694,6 +704,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'las-canteras': {
     nombre: 'Playa de Las Canteras',
     isla: 'gran-canaria',
+    municipio: 'Las Palmas de Gran Canaria',
     poi: 'las-canteras',
     plano: {
       orillas: [],
@@ -726,6 +737,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   isleta: {
     nombre: 'La Isleta',
     isla: 'gran-canaria',
+    municipio: 'Las Palmas de Gran Canaria',
     poi: 'isleta',
     plano: {
       orillas: [],
@@ -828,6 +840,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'las-teresitas': {
     nombre: 'Playa de Las Teresitas',
     isla: 'tenerife',
+    municipio: 'Santa Cruz de Tenerife',
     poi: 'las-teresitas',
     plano: {
       orillas: [],
@@ -864,6 +877,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   chipude: {
     nombre: 'La Fortaleza de Chipude',
     isla: 'la-gomera',
+    municipio: 'Vallehermoso',
     poi: 'chipude',
     plano: {
       orillas: [],
@@ -933,6 +947,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   dunas: {
     nombre: 'Dunas de Maspalomas',
     isla: 'gran-canaria',
+    municipio: 'San Bartolomé de Tirajana',
     poi: 'dunas',
     plano: {
       orillas: [],
@@ -974,6 +989,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'loro-parque': {
     nombre: 'Loro Parque',
     isla: 'tenerife',
+    municipio: 'Puerto de la Cruz',
     poi: 'loro-parque',
     plano: {
       orillas: [],
@@ -1110,6 +1126,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   yaiza: {
     nombre: 'Yaiza',
     isla: 'lanzarote',
+    municipio: 'Yaiza',
     poi: 'yaiza',
     plano: {
       orillas: [],
@@ -1186,6 +1203,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   cofete: {
     nombre: 'Cofete',
     isla: 'fuerteventura',
+    municipio: 'Pájara',
     poi: 'cofete',
     plano: {
       orillas: [],
@@ -1286,6 +1304,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'san-sebastian': {
     nombre: 'San Sebastián de La Gomera',
     isla: 'la-gomera',
+    municipio: 'San Sebastián de La Gomera',
     poi: 'lg-san-sebastian',
     plano: {
       orillas: [],
@@ -1427,6 +1446,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'la-laguna': {
     nombre: 'San Cristóbal de La Laguna',
     isla: 'tenerife',
+    municipio: 'San Cristóbal de La Laguna',
     poi: 'la-laguna',
     plano: {
       orillas: [],
@@ -1499,6 +1519,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   'roque-de-los-muchachos': {
     nombre: 'Roque de los Muchachos',
     isla: 'la-palma',
+    municipio: 'Garafía',
     poi: 'roque-de-los-muchachos',
     plano: {
       orillas: [],
@@ -1580,6 +1601,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   aridane: {
     nombre: 'Los Llanos de Aridane',
     isla: 'la-palma',
+    municipio: 'Los Llanos de Aridane',
     poi: 'aridane',
     plano: {
       orillas: [],
@@ -1642,6 +1664,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   garajonay: {
     nombre: 'Parque Nacional de Garajonay',
     isla: 'la-gomera',
+    municipio: 'Varios municipios',
     poi: 'garajonay',
     plano: {
       orillas: [],

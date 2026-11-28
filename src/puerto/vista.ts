@@ -48,7 +48,7 @@ export async function abrirPuerto(
   root.innerHTML = `<header><div class="marca"><span class="rosa" aria-hidden="true">✥</span>${t.marca}</div>
     <div class="acciones"><button data-accion="luz" aria-label="${t.luz}">☀ ${t.dia}</button><button data-accion="lugares">${LUGARES.boton}</button><button data-accion="mapa">${t.mapa} ↗</button>
     <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div></header>
-    <aside><small>${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
+    <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${t.encargo}</h2><p></p><button data-accion="accion"></button></article>
     <div class="camara"><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>

@@ -65,3 +65,9 @@ dialog.lugares .lugares-cerrar {
   padding: 0;
   flex: none;
 }
+dialog.lugares section button small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+  line-height: 1.2;
+}
