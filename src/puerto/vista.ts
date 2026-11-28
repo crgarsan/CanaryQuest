@@ -291,8 +291,10 @@ export async function abrirPuerto(
   if (porMar) {
     indiceBarco = lugares.length;
     // El ferry anuncia las islas a las que llevan las líneas de su terminal.
-    const islas = destinosDesde(barrio.poi).map((d) => ISLAS[d.isla].nombre);
-    const texto = porMar === 'ferry' ? `${guia.ferry} ${islas.join(' y ')}` : guia.lancha;
+    // Cada isla una vez, y en lista: «Tenerife, La Gomera y El Hierro».
+    const islas = [...new Set(destinosDesde(barrio.poi).map((d) => ISLAS[d.isla].nombre))];
+    const lista = islas.length > 1 ? `${islas.slice(0, -1).join(', ')} y ${islas.at(-1)}` : (islas[0] ?? '');
+    const texto = porMar === 'ferry' ? `${guia.ferry} ${lista}` : guia.lancha;
     carteles.push({ indice: indiceBarco, texto });
     lugares.push({ nombre: texto, punto: muelle(pueblo), activar: () => viajar(porMar, true), gesto: 'salir' });
   }

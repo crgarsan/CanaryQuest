@@ -292,3 +292,26 @@
   font-size: 12px;
   color: #b0702a;
 }
+
+/* Móvil estrecho: la marca queda en la rosa y los botones pasan a otra fila en vez de solaparse. */
+@media (max-width: 480px) {
+  .puerto .marca {
+    font-size: 0;
+  }
+  .puerto .marca .rosa {
+    font-size: 26px;
+  }
+  .puerto .acciones {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 82vw;
+  }
+  .puerto header button {
+    padding: 6px 10px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .puerto .destinos {
+    top: 98px;
+  }
+}
