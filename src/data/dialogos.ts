@@ -5,11 +5,19 @@
  */
 export const DIALOGOS: Record<string, string[]> = {
   'pastor-encargo': [
-    'Se me escaparon tres cabras por las dunas de Maspalomas, y anda un bicho asustándolas.',
+    'Se me escaparon tres cabras dunas adentro, y anda un bicho asustándolas.',
     '¿Me las traes y espantas al bicho?',
   ],
-  'pastor-en-curso-cabras': ['Las cabras siguen por las dunas de Maspalomas, al sur.'],
+  'pastor-en-curso-cabras': ['Sigue el rastro de las cabras por las dunas.'],
   'pastor-en-curso-alimana': ['Ya solo falta espantar al bicho de las dunas.'],
+  // Puerto de Mogán — La pesca del día
+  'pesca-encargo': [
+    'Hoy salgo a pescar y aún no tengo hielo ni la red remendada.',
+    '¿Me traes hielo de la lonja y la red del taller?',
+  ],
+  'pesca-de-mogan-en-curso': ['Hielo de la lonja y la red del taller: sin eso no salgo.'],
+  'pesca-gracias': ['Con hielo y red ya puedo salir. Toma, por la ayuda.'],
+  'pesca-de-mogan-completada': ['Esta tarde hay pescado fresco en la lonja.'],
   'pastor-gracias': [
     '¡Mis cabras! Toma, el símbolo guanche de Gran Canaria.',
     'Con los ocho, dicen, despierta el espíritu del Teide.',
@@ -94,7 +102,7 @@ export const PUERTO = {
   titulo: 'Puerto de Mogán', lugar: 'Gran Canaria', marca: 'CanaryQuest',
   jornada: 'Diario de viaje', encargo: 'El rebaño del Roque Nublo',
   buscar: 'El pastor espera junto al puente.', acercar: 'Acercarse al pastor',
-  hablar: 'Hablar con el pastor', pastor: 'El pastor', seguir: 'Continuar', cerrar: 'Cerrar',
+  hablar: 'Hablar con', pastor: 'El pastor', seguir: 'Continuar', cerrar: 'Cerrar',
   objetivo: 'Encuentra las cabras en las dunas de Maspalomas.',
   alimana: 'Espanta a la alimaña de las dunas.', entrega: 'Vuelve a hablar con el pastor.', completada: 'Has reunido al rebaño.',
   mapa: 'Mapa de la isla', dia: 'Día', noche: 'Noche', luz: 'Luz del puerto',
@@ -201,6 +209,18 @@ export const PORTADA = {
   silencio: 'Silenciar',
   error: 'No se pudo cargar',
   cargando: 'Cargando',
+};
+
+/** Lo que pide el diario de viaje en cada paso de las misiones de los personajes de los pueblos. */
+export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'pastor-roque-nublo': {
+    pasos: ['', 'Sigue el rastro de las cabras por las dunas.', 'Espanta al bicho de las dunas.', 'Vuelve con el pastor.'],
+    completada: 'Has reunido al rebaño.',
+  },
+  'pesca-de-mogan': {
+    pasos: ['', 'Recoge hielo en la Lonja del muelle.', 'Recoge la red en el Taller de redes.', 'Vuelve con el pescador.'],
+    completada: 'El pescador ya ha salido a faenar.',
+  },
 };
 
 /** Selector para saltar a cualquier lugar 3D. */

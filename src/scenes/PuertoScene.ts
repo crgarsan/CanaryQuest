@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { DIALOGOS, PUERTO } from '../data/dialogos';
+import { DIALOGOS, OBJETIVOS } from '../data/dialogos';
+import { MISIONES } from '../data/misiones';
 import type { QuestManager } from '../sistemas/QuestManager';
 import type { abrirPuerto } from '../puerto/vista';
 import type { Partida } from '../sistemas/SaveManager';
@@ -22,7 +23,10 @@ export class PuertoScene extends Phaser.Scene {
     partida.pueblo = pueblo;
     partida.islaActual = islaId;
     this.game.events.emit('guardar-partida');
-    const mision = 'pastor-roque-nublo';
+    // El personaje del lugar lleva su misión; el rastro de las cabras sigue siendo del pastor.
+    const personaje = PUEBLOS[pueblo].personaje;
+    const mision = personaje?.mision ?? 'pastor-roque-nublo';
+    const cabras = 'pastor-roque-nublo';
     if (this.scene.isActive('UI')) this.scene.sleep('UI');
 
     const iniciarUI = () => {
@@ -30,16 +34,15 @@ export class PuertoScene extends Phaser.Scene {
       else this.scene.launch('UI');
     };
     const objetivo = () => {
-      if (qm.estaCompletada(mision)) return PUERTO.completada;
+      const textos = OBJETIVOS[mision];
+      if (!textos) return '';
+      if (qm.estaCompletada(mision)) return textos.completada;
       const paso = qm.pasoActual(mision);
-      if (paso?.tipo === 'recoger') return PUERTO.objetivo;
-      if (paso?.tipo === 'derrotar') return PUERTO.alimana;
-      if (paso?.tipo === 'hablar') return PUERTO.entrega;
-      return '';
+      return paso ? (textos.pasos[MISIONES[mision].pasos.indexOf(paso)] ?? '') : '';
     };
     // Mientras el pastor espera sus cabras, el rastro lleva al mapa de tiles de las dunas, y se vuelve
     // de él a la isla por el mismo punto por el que se entró al lugar.
-    const tras = qm.pasoActual(mision)?.tipo;
+    const tras = qm.pasoActual(cabras)?.tipo;
     const seguirRastro =
       PUEBLOS[pueblo].rastro && (tras === 'recoger' || tras === 'derrotar')
         ? () => {
@@ -57,7 +60,7 @@ export class PuertoScene extends Phaser.Scene {
     try {
       const modulo = await import('../puerto/vista');
       vista = await modulo.abrirPuerto(
-        (npc = 'pastor') => this.game.events.emit('npc-hablar', { npc }),
+        (npc = personaje?.npc ?? 'pastor') => this.game.events.emit('npc-hablar', { npc }),
         () => {
           iniciarUI();
           this.scene.start('Island', { islaId, lugar: poi });

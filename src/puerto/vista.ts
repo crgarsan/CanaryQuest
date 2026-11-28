@@ -4,7 +4,6 @@ import { cargarRecursos } from './recursos';
 import { crearMaqueta } from './maqueta';
 import {
   alturaPaseo,
-  PASTOR,
   camino,
   muelle,
   umbral,
@@ -50,7 +49,7 @@ export async function abrirPuerto(
     <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div></header>
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${t.encargo}</h2><p></p><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="accion"></button></article>
     <div class="camara"><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   root.prepend(renderer.domElement);
@@ -156,7 +155,10 @@ export async function abrirPuerto(
   escena.add(jugador);
   if (llegada) jugador.position.set(llegada.x, 0, llegada.z);
   jugador.visible = !escaparate;
-  pastor.visible = pueblo === 'mogan';
+  // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
+  const personaje = barrio.personaje;
+  pastor.visible = !!personaje;
+  if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
   const mar = new Reflector(new T.PlaneGeometry(240, 240), {
     textureWidth: 512,
     textureHeight: 512,
@@ -222,7 +224,7 @@ export async function abrirPuerto(
     tiempo = 0;
   let ruta: PuntoPuerto[] = [],
     alLlegar: (() => void) | undefined,
-    quienHabla = t.pastor,
+    quienHabla = personaje?.nombre ?? '',
     dialogo: string[] = [],
     finDialogo: (() => void) | undefined,
     /** Dónde está quien habla: su diálogo sale en un bocadillo encima. Sin él, en el panel. */
@@ -248,6 +250,7 @@ export async function abrirPuerto(
   let anguloCalle=angulo;
   let giroRincon: number | undefined;
   function entrar(c: CasaPuerto) {
+    if (c.llegar) avisar?.('llegar', { poi: c.llegar });
     anguloCalle=angulo;angulo=-0.18;
     puntoRetorno = umbral(c);
     casaActual = c;
@@ -328,8 +331,13 @@ export async function abrirPuerto(
     carteles.push({ indice: lugares.length, texto: rastro.nombre });
     lugares.push({ nombre: rastro.nombre, punto: rastro, activar: () => contar(rastro, seguirRastro), gesto: 'mirar' });
   }
-  if (pastor.visible)
-    lugares.push({ nombre: t.hablar, punto: { x: PASTOR.x - 0.75, z: PASTOR.z }, activar: hablar, gesto: 'hablar' });
+  if (personaje)
+    lugares.push({
+      nombre: `${t.hablar} ${personaje.nombre.toLowerCase()}`,
+      punto: { x: personaje.x - 0.75, z: personaje.z },
+      activar: () => hablar(),
+      gesto: 'hablar',
+    });
   const senales = carteles.map(({ indice, texto }) => {
     const l = lugares[indice],
       lienzo = document.createElement('canvas');
@@ -384,8 +392,8 @@ export async function abrirPuerto(
       ? quienHabla
       : casaActual
         ? casaActual.nombre
-        : pastor.visible
-          ? t.encargo
+        : personaje
+          ? personaje.encargo
           : plano.sitio
             ? barrio.nombre
             : guia.muelle;
@@ -393,8 +401,8 @@ export async function abrirPuerto(
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
         ? guia.enCasa
-        : pastor.visible
-          ? objetivo() || t.buscar
+        : personaje
+          ? objetivo() || personaje.buscar
           : seguirRastro
             ? objetivo()
             : barrio.casas.length
@@ -408,8 +416,8 @@ export async function abrirPuerto(
         ? guia.puerta
         : i >= 0
           ? lugares[i].nombre
-          : pastor.visible && !objetivo()
-            ? t.acercar
+          : personaje && !objetivo()
+            ? `${t.hablar} ${personaje.nombre.toLowerCase()}`
             : textoLugares;
     selector.disabled = !!dialogo.length;
   }
@@ -748,7 +756,7 @@ export async function abrirPuerto(
       ruta = [];
       alLlegar = undefined;
       // Fuera de Mogán habla quien espera en el rincón, que ya da nombre al panel.
-      quienHabla = casaActual?.anfitrion?.nombre ?? (pastor.visible ? t.pastor : quienHabla);
+      quienHabla = casaActual?.anfitrion?.nombre ?? (personaje ? personaje.nombre : quienHabla);
       hablante = casaActual
         ? undefined
         : pastor.visible && pos.distanceTo(pastor.position) < 3

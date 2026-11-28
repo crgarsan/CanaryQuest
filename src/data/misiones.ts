@@ -27,10 +27,22 @@ export const MISIONES: Record<string, Mision> = {
     ],
     recompensa: 'simbolo-la-graciosa',
   },
+  'pesca-de-mogan': {
+    id: 'pesca-de-mogan',
+    isla: 'gran-canaria',
+    titulo: 'La pesca del día',
+    pasos: [
+      { tipo: 'hablar', npc: 'pescador-mogan', dialogo: 'pesca-encargo' },
+      { tipo: 'llegar', poi: 'lonja-mogan' },
+      { tipo: 'llegar', poi: 'taller-redes-mogan' },
+      { tipo: 'hablar', npc: 'pescador-mogan', dialogo: 'pesca-gracias' },
+    ],
+    recompensa: 'corazon',
+  },
   'pastor-roque-nublo': {
     id: 'pastor-roque-nublo',
     isla: 'gran-canaria',
-    titulo: 'El rebaño del Roque Nublo',
+    titulo: 'Las cabras de las dunas',
     pasos: [
       { tipo: 'hablar', npc: 'pastor', dialogo: 'pastor-encargo' },
       { tipo: 'recoger', item: 'cabra', cantidad: 3 },

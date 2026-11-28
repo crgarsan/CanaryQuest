@@ -90,6 +90,8 @@ export interface CasaPuerto {
   color: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
   anfitrion?: { npc: string; nombre: string };
+  /** Punto de misión que cuenta como alcanzado al entrar (`llegar`). */
+  llegar?: string;
 }
 function casa(
   nombre: string,
@@ -117,9 +119,24 @@ export interface Rincon {
   /** Punto de misión: tras leer el texto, cuenta como haber llegado a él (evento `llegar`). */
   poi?: string;
 }
+export interface Personaje {
+  /** Id de NPC con el que habla el orquestador (`npc-hablar`). */
+  npc: string;
+  nombre: string;
+  x: number;
+  z: number;
+  /** Título del encargo en el diario de viaje. */
+  encargo: string;
+  /** Pista mientras no se ha hablado con él. */
+  buscar: string;
+  /** Misión que lleva: su paso actual da el objetivo del diario. */
+  mision: string;
+}
 export interface DatosPueblo {
   nombre: string;
   isla: IslaId;
+  /** Personaje del lugar con el que se habla de una misión: su figura, su nombre y lo que se pide. */
+  personaje?: Personaje;
   /** Municipio al que pertenece: se muestra junto a la isla, que el juego es también para aprender. */
   municipio: string;
   /** Punto del mapa de la isla por el que se entra y se sale. */
@@ -145,6 +162,15 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     nombre: 'Puerto de Mogán',
     isla: 'gran-canaria',
     municipio: 'Mogán',
+    personaje: {
+      npc: 'pescador-mogan',
+      nombre: 'El pescador',
+      x: 4.5,
+      z: 1,
+      encargo: 'La pesca del día',
+      buscar: 'El pescador espera junto al puente.',
+      mision: 'pesca-de-mogan',
+    },
     poi: 'pueblo',
     plano: {
       orillas: [-8.3, 8.3, 24.9],
@@ -171,8 +197,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     casas: [
       casa('Casa del pescador', -8, -2.25, 3.3, 2.6, 3.1, '#16697a'),
       casa('Casa de las buganvillas', -4.4, -2.6, 3.1, 3.5, 3.1, '#b96943'),
-      casa('Taller de redes', 3.6, -2.7, 2.9, 2.4, 3.1, '#16697a'),
-      casa('Lonja del muelle', 7.3, -2.6, 3.4, 3.3, 3, '#bc7642'),
+      { ...casa('Taller de redes', 3.6, -2.7, 2.9, 2.4, 3.1, '#16697a'), llegar: 'taller-redes-mogan' },
+      { ...casa('Lonja del muelle', 7.3, -2.6, 3.4, 3.3, 3, '#bc7642'), llegar: 'lonja-mogan' },
       casa('Casa de la plaza', -10, -7.7, 3.4, 2.7, 2.6, '#678e85'),
       casa('Casa del alfarero', -5.4, -7.9, 3, 3.4, 2.6, '#a86e4c'),
       casa('Casa del reloj', -1.6, -7.7, 3, 3.6, 2.8, '#b89553'),
@@ -948,6 +974,15 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     nombre: 'Dunas de Maspalomas',
     isla: 'gran-canaria',
     municipio: 'San Bartolomé de Tirajana',
+    personaje: {
+      npc: 'pastor',
+      nombre: 'El pastor',
+      x: 10.6,
+      z: -4.4,
+      encargo: 'Las cabras de las dunas',
+      buscar: 'Un pastor busca algo junto al mirador.',
+      mision: 'pastor-roque-nublo',
+    },
     poi: 'dunas',
     plano: {
       orillas: [],
