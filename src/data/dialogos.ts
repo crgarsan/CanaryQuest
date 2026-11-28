@@ -218,6 +218,10 @@ export const VISITAS = {
     nombre: 'Gran Tarajal', zona: 'Tuineje · Fuerteventura',
     descripcion: 'Pasea por la playa de arena negra y su paseo de palmeras, del puerto a la iglesia de la Candelaria.',
   },
+  betancuria: {
+    nombre: 'Betancuria', zona: 'Interior · Fuerteventura',
+    descripcion: 'Pasea por la primera capital de la isla, de la iglesia de Santa María a las ruinas del convento, entre montañas pardas.',
+  },
 };
 
 /** Portada y pantalla de carga. */

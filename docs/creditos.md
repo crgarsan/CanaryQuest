@@ -717,3 +717,26 @@ consulta y no están en el repositorio.
 - Playa de arena negra y fina de unos 800 m: [Hello Canary Islands](https://www.hellocanaryislands.com/beaches/fuerteventura/gran-tarajal/) y [guía de Barceló](https://www.barcelo.com/guia-turismo/es/espana/fuerteventura/que-ver/gran-tarajal/), que también cuenta el origen del nombre en el tarajal y el desembarco inglés de octubre de 1740.
 - El barranco lleno de tarajales a mediados del siglo XIX: [Tesoro de los diccionarios históricos, RAE, «tarajal»](https://www.rae.es/tdhle/tarajal).
 - Fiestas de la Candelaria en febrero en la parroquia de Gran Tarajal: [Festivales de España](https://www.festivalesdeespana.com/festival/fiestas-de-nuestra-senora-de-la-candelaria-gran-tarajal-tuineje).
+
+## Betancuria (Fuerteventura)
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/betancuria.ts`, sin
+modelos ni texturas nuevas. La iglesia de Santa María, la plaza, el barranco, el
+Museo Arqueológico, la ermita de San Diego y las ruinas del convento de San
+Buenaventura se situaron con la ortofoto PNOA (© IGN y productores del PNOA,
+CC BY 4.0, scne.es) y las coordenadas de OpenStreetMap (© colaboradores de
+OpenStreetMap, ODbL), y se comprimieron a escala de juego con el norte hacia −z.
+Datos históricos (fundación hacia 1404, capitalidad hasta 1834, convento de 1416,
+saqueo de Xabán Arráez en 1593, obispado de 1424 a 1431) contrastados en
+[Wikipedia, Betancuria](https://es.wikipedia.org/wiki/Betancuria),
+[elDiario.es, visita a Betancuria](https://www.eldiario.es/viajes/visita-betancuria-pueblo-bonito-fuerteventura-canarias_1_8447247.html)
+y [Turespaña, iglesia de Santa María](https://www.spain.info/es/destino/betancuria).
+El mapa de tiles `betancuria.tmj` se conserva para la misión del queso majorero:
+lo abre el rincón «Camino del malpaís» mientras la misión no está completada.
+
+Licencias de composición: los unos 400 m entre la iglesia y el convento se
+reducen a un paseo corto; la iglesia se simplifica a una nave con capilla mayor
+y sacristía (la real tiene tres naves); la torre se pone junto a la portada de
+poniente, al noroeste, y su remate se inventa a partir de las torres canarias de
+cantería; el cauce se encauza entre muros rectos y se ensancha; la ermita de San
+Diego se acerca a la puerta del convento; las casas de alrededor son genéricas.
