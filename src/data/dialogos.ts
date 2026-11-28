@@ -214,6 +214,10 @@ export const VISITAS = {
     nombre: 'Los Gigantes', zona: 'Santiago del Teide · Tenerife',
     descripcion: 'Pasea por el puerto deportivo hasta la playa de arena negra, al pie de unos acantilados de cientos de metros.',
   },
+  'gran-tarajal': {
+    nombre: 'Gran Tarajal', zona: 'Tuineje · Fuerteventura',
+    descripcion: 'Pasea por la playa de arena negra y su paseo de palmeras, del puerto a la iglesia de la Candelaria.',
+  },
 };
 
 /** Portada y pantalla de carga. */

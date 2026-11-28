@@ -696,3 +696,24 @@ ninguna imagen al juego: las fotografías y ortofotos solo sirvieron de referenc
 - Historia del pueblo de pescadores, llegada del turismo en los años setenta, peatonalización de la calle principal y patrona: [Wikipedia, Corralejo (La Oliva)](https://es.wikipedia.org/wiki/Corralejo_(La_Oliva)). Conciertos de verano en la plaza Patricio Calero y el Muelle Chico como origen del pueblo: [Capture the Atlas](https://capturetheatlas.com/es/que-ver-en-corralejo/) (resultados de búsqueda). Barcos a Lobos y playas del pueblo: [Capture the Atlas](https://capturetheatlas.com/es/playas-en-corralejo).
 - Parque Natural de Corralejo (2.668,7 ha, arena organógena de conchas, hasta la Montaña Roja): [spain.info](https://www.spain.info/es/naturaleza/parque-natural-dunas-corralejo/).
 - Fotografías de referencia en Wikimedia Commons: calle de la Iglesia, calle del Muelle y muelle del ferry, de Frank Vincentz (CC BY-SA 3.0); costa y Lobos, de Matt Cannella (dominio público); Corralejo desde Bayuyo, de Andy Mitchell (CC BY-SA 2.0); Lanzarote y Lobos desde las Grandes Playas, de Rita Siklosi (CC BY-SA 4.0).
+
+## Gran Tarajal (Tuineje, Fuerteventura)
+
+Trazado sobre la ortofoto PNOA con el norte hacia −z y sin girar, a unos 20 m
+por unidad en planta: la marina tras el contradique, la explanada del puerto y
+el dique con su codo, la playa de arena negra con la avenida Paco Hierro, la
+plaza de la Candelaria con su fuente, la iglesia y la boca del barranco, entre
+la montaña de poniente y el morro de levante. Licencias de composición: la
+fachada del mar, que en la realidad corre en diagonal del puerto a la plaza, se
+endereza de oeste a este; la playa se dibuja más ancha y con la orilla recta; el
+barranco desemboca en el extremo este de la playa, más al este que el real; la
+iglesia mira al sur, hacia el paseo; las calles del pueblo siguen una
+cuadrícula alineada con los ejes, y las lomas del este se acercan al pueblo. Los
+recortes PNOA, entre (−14.040, 28.195) y (−14.005, 28.225), se usaron solo como
+consulta y no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) ([scne.es](https://www.scne.es/)).
+- Fotografías de Wikimedia Commons consultadas para formas y colores: la [iglesia de Nuestra Señora de Candelaria y su plaza](https://commons.wikimedia.org/wiki/File:Tuineje_Gran_Tarajal_-_Plaza_de_la_Candelaria_-_Iglesia_de_Nuestra_Se%C3%B1ora_de_Candelaria_05_ies.jpg), [su campanario](https://commons.wikimedia.org/wiki/File:Tuineje_Gran_Tarajal_-_Plaza_de_la_Candelaria_-_Iglesia_de_Nuestra_Se%C3%B1ora_de_Candelaria_03_ies.jpg), [la fuente de la plaza](https://commons.wikimedia.org/wiki/File:Tuineje_Gran_Tarajal_-_Plaza_de_la_Candelaria_01_ies.jpg), [la avenida Paco Hierro](https://commons.wikimedia.org/wiki/File:Tuineje_Gran_Tarajal_-_Avenida_Paco_Hierro_08_ies.jpg) y [el puerto](https://commons.wikimedia.org/wiki/File:Tuineje_Gran_Tarajal_-_Calle_Mat%C3%ADas_L%C3%B3pez_-_port_01_ies.jpg), de Frank Vincentz (CC BY-SA 3.0); la [playa desde el oeste](https://commons.wikimedia.org/wiki/File:Gran_Tarajal_(from_the_west).jpg) y [la marina](https://commons.wikimedia.org/wiki/File:Puerto_de_Gran_Tarajal_(marina_area_wide).jpg), de Addshore (CC BY-SA 4.0). Solo se usaron como referencia; no se incluyen en el juego.
+- Playa de arena negra y fina de unos 800 m: [Hello Canary Islands](https://www.hellocanaryislands.com/beaches/fuerteventura/gran-tarajal/) y [guía de Barceló](https://www.barcelo.com/guia-turismo/es/espana/fuerteventura/que-ver/gran-tarajal/), que también cuenta el origen del nombre en el tarajal y el desembarco inglés de octubre de 1740.
+- El barranco lleno de tarajales a mediados del siglo XIX: [Tesoro de los diccionarios históricos, RAE, «tarajal»](https://www.rae.es/tdhle/tarajal).
+- Fiestas de la Candelaria en febrero en la parroquia de Gran Tarajal: [Festivales de España](https://www.festivalesdeespana.com/festival/fiestas-de-nuestra-senora-de-la-candelaria-gran-tarajal-tuineje).

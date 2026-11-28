@@ -13,7 +13,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -31,7 +31,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -2909,6 +2909,142 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: 28.4,
         texto: 'El muro alto abriga el muelle del mar del norte. Desde aquí se ven Lanzarote, al otro lado de La Bocaina, y el islote de Lobos.',
         vista: -2,
+      },
+    ],
+  },
+  // Fuerteventura, costa sureste (Tuineje). Trazado sobre la ortofoto PNOA con el norte hacia −z, sin
+  // girar: la bahía mira al sur, al Atlántico abierto. De oeste a este: la marina tras el contradique,
+  // el puerto con su largo dique, la playa de arena negra con la avenida Paco Hierro, la plaza y la
+  // iglesia de la Candelaria, y la boca del barranco al pie de los montes del este. Trazado en
+  // `src/puerto/sitios/gran-tarajal.ts`.
+  'gran-tarajal': {
+    nombre: 'Gran Tarajal',
+    isla: 'fuerteventura',
+    municipio: 'Tuineje',
+    poi: 'gran-tarajal',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'gran-tarajal',
+      costa: 8.4,
+      foco: [-6, 6],
+      bruma: [60, 190],
+      palmeras: [
+        // Avenida Paco Hierro, entre las farolas.
+        [-9, -0.9, 4.4],
+        [-3, -0.9, 4],
+        [9.5, -0.9, 4.6],
+        [15.5, -0.9, 4.1],
+        [21.5, -0.9, 4.5],
+        [27.5, -0.9, 4],
+        [32, -0.9, 4.3],
+        // Plaza de la Candelaria, alrededor de la fuente.
+        [-1, -5.4, 4.8],
+        [5.2, -5.4, 4.2],
+        [-1.2, -10.6, 4.4],
+        [5.6, -10.4, 5],
+        // Puerto y vega del barranco.
+        [-30.5, -2.9, 4],
+        [-14, -2.9, 4.4],
+        [27, -40, 4.2],
+        [30.5, -43.5, 4.8],
+        [25.5, -47, 3.9],
+        [40.5, -41, 4.4],
+        [33, -52, 4.1],
+      ],
+      suelos: [
+        { r: [-12, -3.5, 33, 0] }, // avenida Paco Hierro
+        { r: [-10, 0, 38, 8], y: 0, y2: -0.78 }, // playa de Gran Tarajal, que baja hacia el agua
+        { r: [-10, -12.5, 7, -3.5] }, // plaza de la Candelaria y atrio de la iglesia
+        { r: [33, -16, 38, 0] }, // cauce del barranco
+        { r: [-32, -3.5, -12, 7] }, // explanada del puerto
+        { r: [-16.5, 7, -12.5, 28] }, // dique
+        { r: [-24, 28, -12.5, 31] }, // codo del dique
+        { r: [-52, -3.5, -32, 1] }, // calle del puerto hacia la marina
+        { r: [-52, 1, -47, 21] }, // muelle de poniente de la marina
+        { r: [-52, 21, -30, 23.5] }, // contradique
+        { r: [-27.6, 7, -26.4, 9], y: 0, y2: -0.45 }, // pasarela al pantalán
+        { r: [-27.6, 9, -26.4, 18], y: -0.45 }, // pantalán
+      ],
+      vallas: [
+        [0.6, -9.4, 3.4, -6.6], // fuente de la plaza
+        [-9.4, -1.3, -8.6, -0.5], // alcorques de las palmeras de la avenida
+        [-3.4, -1.3, -2.6, -0.5],
+        [9.1, -1.3, 9.9, -0.5],
+        [15.1, -1.3, 15.9, -0.5],
+        [21.1, -1.3, 21.9, -0.5],
+        [27.1, -1.3, 27.9, -0.5],
+        [31.6, -1.3, 32.4, -0.5],
+        [-1.4, -5.8, -0.6, -5], // y de la plaza
+        [4.8, -5.8, 5.6, -5],
+        [-1.6, -11, -0.8, -10.2],
+        [5.2, -10.8, 6, -10],
+        [24.6, 2, 29, 4.6], // parque infantil de la playa
+        [-27, -2.6, -19, 0.6], // nave del puerto
+        [-30.9, -3.3, -30.1, -2.5], // palmeras del puerto
+        [-14.4, -3.3, -13.6, -2.5],
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 2, z: -1.6 },
+    rincones: [
+      {
+        nombre: 'Avenida Paco Hierro',
+        x: 17,
+        z: -1.8,
+        texto: 'El paseo marítimo bordea toda la playa entre árboles, palmeras y terrazas, con casas de tres y cuatro plantas detrás.',
+      },
+      {
+        nombre: 'Playa de Gran Tarajal',
+        x: 14,
+        z: 5,
+        texto: 'Una playa urbana de arena negra y muy fina, de unos ochocientos metros, abierta al Atlántico.',
+        vista: 0.4,
+      },
+      {
+        nombre: 'Plaza de la Candelaria',
+        x: 2,
+        z: -4.6,
+        texto: 'Una plaza a la sombra de palmeras y laureles, con una fuente de piedra de varias tazas en el centro.',
+      },
+      {
+        nombre: 'Iglesia de la Candelaria',
+        x: -6,
+        z: -11.4,
+        texto: 'Iglesia blanca con pilastras anaranjadas y campanario de dos campanas. Sus fiestas, en honor a la Candelaria, son en febrero.',
+        vista: 0,
+      },
+      {
+        nombre: 'Orilla del desembarco',
+        x: -6,
+        z: 5.6,
+        texto: 'En octubre de 1740 desembarcaron en esta playa soldados británicos. Los vecinos los vencieron tierra adentro, en Tamasite.',
+      },
+      {
+        nombre: 'Muelle de Gran Tarajal',
+        x: -22,
+        z: 5.6,
+        texto: 'Barcos de pesca y una marina deportiva comparten el puerto, al abrigo de un largo dique de hormigón y escollera.',
+      },
+      {
+        nombre: 'Pantalán de la marina',
+        x: -27,
+        z: 17,
+        texto: 'Veleros y lanchas amarran en los pantalanes. Enfrente, la baliza roja del contradique marca la entrada.',
+      },
+      {
+        nombre: 'Punta del dique',
+        x: -22.5,
+        z: 29.5,
+        texto: 'Desde la punta del dique se ve toda la bahía: la playa negra, el pueblo y los montes pelados del barranco.',
+        vista: 0,
+      },
+      {
+        nombre: 'Barranco de Gran Tarajal',
+        x: 35.5,
+        z: -10,
+        texto: 'Se dice que el pueblo toma su nombre de los tarajales que llenaban este barranco, que casi todo el año baja seco.',
       },
     ],
   },
