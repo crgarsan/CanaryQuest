@@ -475,3 +475,24 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+## Santa Cruz de Tenerife
+
+La capital 3D (`src/puerto/sitios/santa-cruz.ts`, con su plano en
+`santa-cruz-plano.ts`) se ha modelado con las piezas de la maqueta del puerto: la
+plaza de España con su lago redondo y el Monumento a los Caídos, el Palacio Insular
+con su torre del reloj, la plaza de la Candelaria con el Triunfo, la calle del
+Castillo, la iglesia de la Concepción con su torre, el muelle de Ribera con el
+ferry, la dársena, el dique del Este, el parque García Sanabria con su reloj de
+flores, el Auditorio de Tenerife, el castillo de San Juan y los montes de Anaga.
+El Auditorio y el castillo de San Juan, que están un kilómetro al sur, y el parque
+García Sanabria se han acercado al centro por composición. No se ha copiado
+ninguna imagen al juego: las ortofotos y fotografías solo sirvieron de referencia.
+
+### Referencias del trazado de Santa Cruz de Tenerife
+
+- Ortofoto PNOA máxima actualidad © IGN y productores PNOA, [CC BY 4.0](https://www.scne.es/). Recortes del WMS consultados entre (−16.262, 28.452) y (−16.236, 28.478).
+- Monumento a los Caídos (1947, unos 25 m): [Wikipedia](https://en.wikipedia.org/wiki/Monument_to_the_Fallen_(Santa_Cruz_de_Tenerife)) y la prensa local sobre el debate de los vestigios franquistas ([eldiario.es](https://www.eldiario.es/canariasahora/tenerifeahora/sociedad/mapa-listado-completo-vestigios-franquistas-santa-cruz-tenerife_1_8732939.html), [Diario de Avisos](https://diariodeavisos.elespanol.com/2026/06/memoria-democratica-retirada-monumento-a-franco-de-santa-cruz/)).
+- Palacio Insular (José Enrique Marrero Regalado, 1935–1940, reloj de la torre de 1950): [Wikipedia](https://en.wikipedia.org/wiki/Palacio_Insular_de_Tenerife) y el [Cabildo de Tenerife](https://www.tenerife.es/portalcabtfe/en/the-council-of-tenerife/la-institucion/la-sede).
+- Iglesia de la Concepción (cinco naves, torre de 1786): [Wikipedia](https://en.wikipedia.org/wiki/Iglesia_de_la_Concepci%C3%B3n_(Santa_Cruz_de_Tenerife)) y [inSpain](https://www.inspain.org/es/tenerife/santa-cruz-de-tenerife/iglesia-de-la-concepcion-en-santa-cruz/).
+- Muelle de Ribera como terminal de Fred. Olsen: [fredolsen.es](https://www.fredolsen.es/en/destinations/tenerife).

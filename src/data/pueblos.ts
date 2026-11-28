@@ -11,8 +11,9 @@ import {
   enMuelle,
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
+import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'santa-cruz';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +31,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'santa-cruz';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -1745,6 +1746,103 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         x: 4,
         z: 28.8,
         texto: 'En la cima se han hallado aras donde los antiguos gomeros quemaban ofrendas. Los arqueólogos creen que fue el gran santuario de la isla.',
+      },
+    ],
+  },
+  // Tenerife, la capital: la plaza de España con su lago y el Monumento a los Caídos, el Palacio
+  // Insular, la Candelaria y la calle del Castillo, la Concepción, el muelle de Ribera con el ferry
+  // de Agaete y, hacia el norte, el parque García Sanabria y los montes de Anaga. El Auditorio, que
+  // está un kilómetro al sur, se acerca al paseo. Trazado en `src/puerto/sitios/santa-cruz.ts`.
+  'santa-cruz': {
+    nombre: 'Santa Cruz de Tenerife',
+    isla: 'tenerife',
+    poi: 'tf-santa-cruz',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'santa-cruz',
+      // La ciudad se extiende tierra adentro: la cámara sigue de cerca al viajero.
+      cuesta: { desnivel: 0, picado: 0.5 },
+      costa: 9,
+      bruma: [60, 190],
+      foco: [-2, -6],
+      palmeras: SANTA_CRUZ.PALMERAS,
+      suelos: SANTA_CRUZ.SUELOS,
+      vallas: SANTA_CRUZ.VALLAS,
+    },
+    salidas: { mar: 'ferry' },
+    casas: [],
+    inicio: { x: 8, z: 0.5 },
+    embarcadero: { x: 17, z: 12.2 },
+    rincones: [
+      {
+        nombre: 'Plaza de España',
+        x: 7.4,
+        z: -2,
+        texto: 'La gran plaza abierta al puerto, con su lago redondo. Bajo ella se conservan restos del castillo de San Cristóbal.',
+        vista: 1.2,
+      },
+      {
+        nombre: 'Monumento a los Caídos',
+        x: -6,
+        z: 1,
+        texto: 'Torre de piedra de unos 25 metros, de 1947, dedicada a los muertos de un bando de la Guerra Civil. Hoy se debate qué hacer con ella.',
+        vista: 0,
+      },
+      {
+        nombre: 'Palacio Insular',
+        x: -8.3,
+        z: -6.5,
+        texto: 'La sede del Cabildo, obra de José Enrique Marrero Regalado, levantada entre 1935 y 1940. Su torre del reloj preside la plaza.',
+        vista: 0.9,
+      },
+      {
+        nombre: 'Plaza de la Candelaria',
+        x: -3,
+        z: -9,
+        texto: 'El Triunfo de la Candelaria, de mármol, honra a la patrona de Canarias. En sus esquinas, cuatro menceyes guanches.',
+      },
+      {
+        nombre: 'Calle del Castillo',
+        x: -3.5,
+        z: -30,
+        texto: 'La calle comercial del centro, peatonal. Su nombre recuerda el castillo de San Cristóbal, que la cerraba junto al mar.',
+        vista: 0,
+      },
+      {
+        nombre: 'Iglesia de la Concepción',
+        x: -18,
+        z: -16.5,
+        texto: 'La iglesia matriz de la ciudad, la única de Canarias con cinco naves. Su torre, de 1786, se ve desde el puerto.',
+        vista: 1.57,
+      },
+      {
+        nombre: 'Muelle de Ribera',
+        x: 30,
+        z: 11.6,
+        texto: 'De este muelle salen los ferris a Agaete, en Gran Canaria, y a otras islas. Al fondo se alzan los montes de Anaga.',
+        vista: -0.5,
+      },
+      {
+        nombre: 'Auditorio de Tenerife',
+        x: -38,
+        z: 5,
+        texto: 'Obra de Santiago Calatrava, inaugurada en 2003. Su ola de hormigón blanco se levanta junto al mar.',
+        vista: 0.3,
+      },
+      {
+        nombre: 'Parque García Sanabria',
+        x: 10,
+        z: -24,
+        texto: 'El gran jardín del centro, con árboles frondosos, fuentes y un reloj de flores junto a la entrada.',
+        vista: 0.6,
+      },
+      {
+        nombre: 'Montes de Anaga',
+        x: 40,
+        z: 6,
+        texto: 'Al norte se alzan los montes de Anaga, de crestas afiladas y laurisilva. Son Reserva de la Biosfera desde 2015.',
+        vista: -1.3,
       },
     ],
   },
