@@ -95,7 +95,7 @@ export const ISLAS: Record<IslaId, Isla> = {
       { id: 'gc-aeropuerto', nombre: 'Aeropuerto de Gran Canaria', tipo: 'aeropuerto', mapa: proyectarLugar(geografia['gran-canaria']['gc-aeropuerto']) },
     ],
     mapaMundo: puntoCarta(-15.6, 27.96),
-    zonas: [{ mapa: 'las-canteras', etiqueta: 'Las Canteras' }],
+    zonas: [{ mapa: 'las-canteras', etiqueta: 'Las Canteras' }, { mapa: 'teror', etiqueta: 'Teror' }],
   },
   fuerteventura: {
     id: 'fuerteventura',

@@ -182,6 +182,10 @@ export const VISITAS = {
     nombre: 'Parque Nacional de Garajonay', zona: 'Cumbre · La Gomera',
     descripcion: 'Camina por la laurisilva entre musgo y niebla, de la Laguna Grande al Alto de Garajonay.',
   },
+  teror: {
+    nombre: 'Teror', zona: 'Medianías del norte · Gran Canaria',
+    descripcion: 'Pasea de la basílica del Pino y su Torre Amarilla a la calle Real, entre balcones de madera, y baja a la Fuente Agria.',
+  },
 };
 
 /** Portada y pantalla de carga. */
