@@ -682,6 +682,7 @@ export function trazarPlayaBlanca(t: Taller): Sitio {
       [0, -15.2, -0.3, 3, 1.4],
       [2, -10.3, -0.25, 2.7, 1.9],
     ],
-    ferry: ferry(-30, 18, Math.PI / 2),
+    // El Volcán de Tindaya de Baleària (antes Armas), que cruza a Corralejo junto al de Fred. Olsen.
+    ferry: ferry(-30, 18, Math.PI / 2, 'balearia'),
   };
 }

@@ -454,7 +454,8 @@ export function trazarAgaete(t: Taller): Sitio {
       [0, -5.3, -0.25, 2.6, 1.75],
       [2, -5.6, -0.2, 6.8, 1.4],
     ],
-    // El ferry amarrado al costado del muelle, con la popa hacia la rampa.
-    ferry: ferry(18.5, 11.25, Math.PI / 2),
+    // El fast ferry de Fred. Olsen, única naviera de Agaete, amarrado al costado del muelle con la
+    // popa hacia la rampa.
+    ferry: ferry(18.5, 11.25, Math.PI / 2, 'fred-olsen'),
   };
 }

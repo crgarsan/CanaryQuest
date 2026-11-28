@@ -18,7 +18,7 @@ interface DatosViaje {
 
 /**
  * Mapa del archipiélago para elegir destino desde un puerto (líneas reales de
- * Fred. Olsen, Naviera Armas, Líneas Romero) o un aeropuerto (Binter).
+ * Fred. Olsen, Baleària, Líneas Romero) o un aeropuerto (Binter).
  */
 export class TravelMapScene extends Phaser.Scene {
   private datos!: DatosViaje;

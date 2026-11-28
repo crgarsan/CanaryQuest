@@ -956,7 +956,8 @@ export function trazarSanSebastian(t: Taller): Sitio {
       [2, -18.5, -0.45, 11, 2.4],
       [0, -16.6, -0.42, 10.6, 2],
     ],
-    // Ferry de Los Cristianos amarrado al dique, con la popa hacia la rampa de los coches.
-    ferry: ferry(19.4, 32, 0),
+    // Fast ferry de Fred. Olsen a Los Cristianos, la naviera con más salidas diarias (también cruza
+    // Baleària), amarrado al dique con la popa hacia la rampa de los coches.
+    ferry: ferry(19.4, 32, 0, 'fred-olsen'),
   };
 }

@@ -10,13 +10,13 @@ export const ESCALA_VEHICULO = 0.5;
 
 /** Textura del ferry según la naviera de la línea (nombres de RUTAS_BARCO). */
 const FERRY_DE: Record<string, string> = {
-  'Naviera Armas': 'ferry-armas',
+  'Baleària': 'ferry-balearia',
   'Fred. Olsen Express': 'ferry-fred-olsen',
   'Líneas Romero': 'ferry-romero',
 };
 
 export function texturaFerry(naviera: string, alOeste: boolean): string {
-  return (FERRY_DE[naviera] ?? 'ferry-armas') + (alOeste ? '-oeste' : '');
+  return (FERRY_DE[naviera] ?? 'ferry-balearia') + (alOeste ? '-oeste' : '');
 }
 
 type Ctx = CanvasRenderingContext2D;
@@ -82,28 +82,22 @@ function lienzo(
 }
 
 /**
- * Ro-ro de Naviera Armas (Volcán de Taburiente, Volcán de Tagoro): casco blanco
- * con la proa y la popa rojas barridas de gris, «ARMAS» en rojo a toda la banda,
- * botes salvavidas naranjas y la contraseña azul y amarilla en la chimenea.
+ * Ro-ro de Baleària Canarias (antes Naviera Armas: Volcán de Tamadaba, Volcán de
+ * Tinamar): casco blanco con la obra viva roja, la popa y la parte alta de la
+ * chimenea en verde azulado, el filete del mismo color bajo la cubierta, botes
+ * salvavidas naranjas y «BALEÀRIA» a toda la banda, como el Abel Matutes.
  */
-function ferryArmas(c: Ctx, rotulo: Rotulo): void {
-  const rojo = '#e10a2f';
-  const gris = '#a7b2b5';
+function ferryBalearia(c: Ctx, rotulo: Rotulo): void {
+  const verde = '#1f8a94';
+  const oscuro = '#17606a';
   sombraAgua(c, 46, 31.4, 42);
-  // Chimenea blanca con hollín y la contraseña de la casa (cuartelada, con el emblema rojo)
+  // Chimenea blanca con la parte alta verde azulado y el disco blanco de la casa
   poli(c, '#e3e8ea', 20, 13, 21.5, 3.5, 29, 3.5, 30, 13);
   poli(c, '#2b3035', 21.4, 4.2, 21.6, 2.6, 28.8, 2.6, 29, 4.2);
-  poli(c, '#1f4fa3', 22.4, 6, 25.4, 6, 25.4, 7.8, 22.4, 7.8);
-  poli(c, '#f2c400', 25.4, 6, 28.4, 6, 27.2, 7.8, 25.4, 7.8);
-  poli(c, '#f2c400', 22.4, 7.8, 25.4, 7.8, 25.4, 9.6, 22.4, 9.6);
-  poli(c, '#1f4fa3', 25.4, 7.8, 27.2, 7.8, 28.4, 9.6, 25.4, 9.6);
+  poli(c, verde, 21.5, 3.5, 29, 3.5, 29.4, 8.6, 21, 8.6);
   c.fillStyle = '#ffffff';
   c.beginPath();
-  c.arc(25.4, 7.8, 1.1, 0, Math.PI * 2);
-  c.fill();
-  c.fillStyle = rojo;
-  c.beginPath();
-  c.arc(25.4, 7.8, 0.6, 0, Math.PI * 2);
+  c.arc(25.2, 6.1, 1.3, 0, Math.PI * 2);
   c.fill();
   // Palo con el radar sobre el puente
   c.fillStyle = '#59636b';
@@ -128,39 +122,21 @@ function ferryArmas(c: Ctx, rotulo: Rotulo): void {
     c.roundRect(x, 11.4, 6, 1.9, 0.9);
     c.fill();
   }
-  // Casco blanco con proa lanzada y popa de rampa
+  // Casco blanco con proa lanzada y popa de rampa, la popa verde azulado
   poli(c, BLANCO, 3, 19.5, 82, 19.5, 88, 18.2, 81.5, 31, 5.5, 31, 3, 25);
-  // Popa roja con su franja gris
-  poli(c, rojo, 3, 19.5, 12.5, 19.5, 8.5, 31, 5.5, 31, 3, 25);
-  poli(c, gris, 12.5, 19.5, 15.2, 19.5, 11.2, 31, 8.5, 31);
-  // Proa roja barrida, con la ola gris del logotipo detrás
-  c.fillStyle = gris;
-  c.beginPath();
-  c.moveTo(53, 19.5);
-  c.lineTo(57.5, 19.5);
-  c.quadraticCurveTo(63, 26.5, 74, 31);
-  c.lineTo(69.5, 31);
-  c.quadraticCurveTo(59.5, 26.5, 53, 19.5);
-  c.fill();
-  c.fillStyle = rojo;
-  c.beginPath();
-  c.moveTo(57.5, 19.5);
-  c.lineTo(82, 19.5);
-  c.lineTo(88, 18.2);
-  c.lineTo(81.5, 31);
-  c.lineTo(74, 31);
-  c.quadraticCurveTo(63, 26.5, 57.5, 19.5);
-  c.fill();
-  // Línea de flotación roja y filete bajo la cubierta
-  c.fillStyle = rojo;
+  poli(c, verde, 3, 13, 9.5, 13, 9.5, 31, 5.5, 31, 3, 25);
+  // Obra viva roja y filete verde azulado bajo la cubierta
+  c.fillStyle = '#c0322b';
   c.fillRect(5, 29.8, 76, 1.2);
-  c.fillRect(12, 20.4, 46, 0.5);
-  rotulo('ARMAS', 34.5, 28.1, `italic 900 8.6px ${FUENTE}`, rojo, 1.5);
+  c.fillStyle = verde;
+  c.fillRect(12, 20.4, 66, 0.6);
+  rotulo('BALEÀRIA', 44, 28.1, `900 8px ${FUENTE}`, oscuro, 0.8);
 }
 
 /**
- * Trimarán de Fred. Olsen Express (Benchijigua, Bencomo): casco blanco con la
- * proa perforadora oscura, franja azul, superestructura amarilla y el nombre en azul.
+ * Fast ferry de Fred. Olsen Express (el trimarán Benchijigua, los catamaranes
+ * Bencomo y Bentago): casco blanco con la proa perforadora oscura, franja azul,
+ * superestructura amarilla, «FRED. OLSEN» en azul y «Express» en rojo.
  */
 function ferryFredOlsen(c: Ctx, rotulo: Rotulo): void {
   const amarillo = '#f4c414';
@@ -185,7 +161,8 @@ function ferryFredOlsen(c: Ctx, rotulo: Rotulo): void {
   c.quadraticCurveTo(70, 28.5, 89, 23.5);
   c.lineTo(86, 31);
   c.fill();
-  rotulo('FRED. OLSEN', 33, 27.4, `900 6.4px ${FUENTE}`, '#1b3a7a', 0.3);
+  rotulo('FRED. OLSEN', 31, 27.4, `900 6.4px ${FUENTE}`, '#1b3a7a', 0.3);
+  rotulo('Express', 63, 27.4, `italic 700 5.4px ${FUENTE}`, '#cf2232');
 }
 
 /**
@@ -338,7 +315,7 @@ function espuma(c: Ctx): void {
 }
 
 export function crearTexturasVehiculos(scene: Phaser.Scene): void {
-  lienzo(scene, 'ferry-armas', 90, 34, 0.78, ferryArmas);
+  lienzo(scene, 'ferry-balearia', 90, 34, 0.78, ferryBalearia);
   lienzo(scene, 'ferry-fred-olsen', 90, 34, 0.72, ferryFredOlsen);
   lienzo(scene, 'ferry-romero', 64, 27, 0.72, ferryRomero);
   lienzo(scene, 'avion', 66, 64, 0.9, avionBinter);

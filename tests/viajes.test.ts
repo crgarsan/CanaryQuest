@@ -71,6 +71,11 @@ describe('destinosDesde', () => {
     ]);
   });
 
+  it('las líneas de Armas son ya de Baleària', () => {
+    const navieras = new Set(RUTAS_BARCO.map((r) => r.naviera));
+    expect([...navieras].sort()).toEqual(['Baleària', 'Fred. Olsen Express', 'Líneas Romero']);
+  });
+
   it('a La Gomera se va desde Los Cristianos, no desde Santa Cruz', () => {
     expect(islasDe('tf-los-cristianos')).toContain('la-gomera');
     expect(islasDe('tf-santa-cruz')).not.toContain('la-gomera');
