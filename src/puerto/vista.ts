@@ -89,6 +89,9 @@ export async function abrirPuerto(
     sol.shadow.mapSize.set(1024, 1024);
   }
   sol.shadow.normalBias = 0.035;
+  sol.shadow.radius = 1.65;
+  sol.shadow.autoUpdate = false;
+  sol.shadow.needsUpdate = true;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   escena.add(ambiente, sol, sol.target);
@@ -145,13 +148,14 @@ export async function abrirPuerto(
     estrellas = new T.PointsMaterial({ size: 1.7, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false });
     exterior.add(new T.Points(geo, estrellas));
   }
-  const luces = [-8.5, -3, 3, 8.5].map((x) => {
+  const luces = (plano.sinFaroles ? [] : [-8.5, -3, 3, 8.5]).map((x) => {
     const luz = new T.PointLight(0xffab52, 0, 6, 1.7);
     luz.position.set(x, 1.96, 3.35);
     escena.add(luz);
     return luz;
   });
   const { jugador, pastor, barcos, cristal, fachadas } = crearMaqueta(exterior, recursos, pueblo);
+  const barcosVisibles = barcos.filter((barco) => barco.visible);
   escena.add(jugador);
   if (llegada) jugador.position.set(llegada.x, 0, llegada.z);
   jugador.visible = !escaparate;
@@ -255,6 +259,7 @@ export async function abrirPuerto(
     puntoRetorno = umbral(c);
     casaActual = c;
     habitacion.decorar(c);
+    sol.shadow.needsUpdate = true;
     habitacion.grupo.visible = true;
     exterior.visible = false;
     selector.hidden = true;
@@ -272,6 +277,7 @@ export async function abrirPuerto(
     angulo=anguloCalle;
     casaActual = undefined;
     habitacion.grupo.visible = false;
+    sol.shadow.needsUpdate = true;
     exterior.visible = true;
     selector.hidden = false;
     root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!.hidden=false;
@@ -326,7 +332,10 @@ export async function abrirPuerto(
       };
     refrescar();
   }
-  for (const r of barrio.rincones) lugares.push({ nombre: r.nombre, punto: r, activar: () => contar(r), gesto: r.npc ? 'hablar' : 'mirar' });
+  for (const r of barrio.rincones) {
+    if (r.cartel) carteles.push({ indice: lugares.length, texto: r.nombre });
+    lugares.push({ nombre: r.nombre, punto: r, activar: () => contar(r), gesto: r.npc ? 'hablar' : 'mirar' });
+  }
   // El rastro de la misión, con su cartel: al leerlo se sigue a las cabras.
   const { rastro } = barrio;
   if (rastro && seguirRastro) {
@@ -668,18 +677,22 @@ export async function abrirPuerto(
   );
   window.addEventListener('keyup', (e) => teclas.delete(e.code), opts);
   window.addEventListener('blur', () => teclas.clear(), opts);
+  let ancho = 0,
+    alto = 0;
   function tamano() {
-    const w = root.clientWidth,
-      h = root.clientHeight;
+    ancho = root.clientWidth;
+    alto = root.clientHeight;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
-    renderer.setSize(w, h, false);
-    camara.aspect = w / h;
+    renderer.setSize(ancho, alto, false);
+    camara.aspect = ancho / alto;
     camara.updateProjectionMatrix();
   }
   window.addEventListener('resize', tamano, opts);
   tamano();
   refrescar();
   const pulsada = (...codigos: string[]) => Number(codigos.some((c) => teclas.has(c)));
+  const posicionSombra = new T.Vector3();
+  let giroSombra = 0;
   function frame(ahora: number) {
     const dt = Math.min(0.06, (ahora - previo) / 1000);
     previo = ahora;
@@ -730,7 +743,7 @@ export async function abrirPuerto(
       (dx || dz ? Math.abs(Math.sin(tiempo * 11)) * 0.055 : 0);
     marca.position.y = 1.83 + Math.sin(tiempo * 2.4) * 0.07;
     marca.rotation.y = tiempo;
-    barcos.forEach((b, i) => {
+    barcosVisibles.forEach((b, i) => {
       b.position.y = -1.03 + 0.045 * Math.sin(tiempo * 1.6 + i);
       b.rotation.z = 0.035 * Math.sin(tiempo + i);
       b.rotation.y = b.userData.rumbo ?? 1.15 + i * 0.55;
@@ -739,7 +752,7 @@ export async function abrirPuerto(
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
     if (estrellas) estrellas.opacity = luz;
-    for (const farol of luces) farol.intensity = plano.sinFaroles ? 0 : luz * 11;
+    for (const farol of luces) farol.intensity = luz * 11;
     cristal.emissiveIntensity = 0.2 + luz * 2.2;
     ambiente.intensity = 1.42 - luz * 1.05;
     sol.intensity = 2.45 - luz * 2.12;
@@ -783,11 +796,15 @@ export async function abrirPuerto(
       centro.z + Math.cos(giro) * radio,
     );
     camara.lookAt(centro);
+    // Los barcos y el viajero son los únicos objetos animados que proyectan sombra.
+    if ((!casaActual && barcosVisibles.length) || (jugador.visible && (!posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y))) {
+      sol.shadow.needsUpdate = true;
+      posicionSombra.copy(pos);
+      giroSombra = jugador.rotation.y;
+    }
     renderer.render(escena, camara);
     if (hablante && !bocadillo.hidden) {
       const p = hablante.clone().setY(hablante.y + 2.3).project(camara);
-      const ancho = root.clientWidth,
-        alto = root.clientHeight;
       bocadillo.style.left = `${Math.min(ancho - 170, Math.max(170, ((p.x + 1) / 2) * ancho))}px`;
       bocadillo.style.top = `${Math.min(alto - 40, Math.max(120, ((1 - p.y) / 2) * alto))}px`;
     }

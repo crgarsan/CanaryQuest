@@ -237,7 +237,22 @@ export function trazarValverde(t: Taller): Sitio {
       a += w + 0.04;
     }
   }
-  hilera('e', -16.4, -24, 9.8, 3.6, undefined, true); // calle principal, acera de poniente
+  hilera('e', -16.4, -24, -15.2, 3.6, undefined, true); // acera de poniente, al norte del bar
+  const cotaBar = calle(-14.2, -13);
+  vivienda({ x: -18.2, z: -13, w: 4.35, d: 3.6, h: 3.1, base: cotaBar, frente: 'e', tinte: '#675144', azotea: true });
+  fachada(-18.2, -13, 1.8, cotaBar, 'e').pieza('#50354e', 0, 2.45, 0.09, 2.65, 0.34, 0.14);
+  hilera('e', -16.4, -10.8, 9.8, 3.6, undefined, true);
+
+  // Instituto: pabellón largo con una fila de ventanas de aulas y acceso desde la calle.
+  const cotaInstituto = calle(-8.8, 24.6);
+  ocupado.push([-12.2, 26.3, -2.4, 32.4]);
+  bloque(muros, -7.3, cotaInstituto + 1.5, 29.35, 9.8, 5, 6.1);
+  pieza(caja, '#a08a78', -7.3, cotaInstituto + 4.07, 29.35, 10, 0.18, 6.3);
+  const instituto = fachada(-7.3, 29.35, 3.05, cotaInstituto, 'n');
+  for (const u of [-3.5, -1.2, 1.2, 3.5]) ventana(instituto, u, 2.94, '#4f6769');
+  for (const u of [-3.5, -1.2, 3.5]) ventana(instituto, u, 1.3, '#4f6769');
+  puerta(instituto, 1.5, '#4f6769');
+  instituto.pieza('#4f6769', 1.5, 2.23, 0.42, 2.2, 0.14, 0.85);
   hilera('s', 13.6, -28, -16.4, 3.4); // calle de las Quinteras, lado norte
   hilera('n', 17.9, -35.6, -12.4, 3.4, undefined, true); // calle de las Quinteras y cruce alto, lado sur
   hilera('o', -12.1, -17.1, -11.2); // calle principal, acera de la iglesia, bajando del Cabildo

@@ -6,6 +6,7 @@ import { PUEBLOS, type Pueblo } from '../data/pueblos';
 import { INICIO, PASTOR, alturaPaseo } from './paseo';
 import { trazarRestinga } from './sitios/restinga';
 import { trazarOrchilla } from './sitios/orchilla';
+import { trazarElPinar } from './sitios/el-pinar';
 import { trazarValverde } from './sitios/valverde';
 import { trazarCaleta } from './sitios/caleta';
 import { trazarAgaete } from './sitios/agaete';
@@ -408,6 +409,7 @@ export function crearMaqueta(
   };
   if (plano.sitio === 'restinga') sitio = trazarRestinga(taller);
   else if (plano.sitio === 'orchilla') sitio = trazarOrchilla(taller);
+  else if (plano.sitio === 'el-pinar') sitio = trazarElPinar(taller);
   else if (plano.sitio === 'valverde') sitio = trazarValverde(taller);
   else if (plano.sitio === 'caleta') sitio = trazarCaleta(taller);
   else if (plano.sitio === 'agaete') sitio = trazarAgaete(taller);

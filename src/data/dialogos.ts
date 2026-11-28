@@ -143,6 +143,10 @@ export const VISITAS = {
     nombre: 'Las Palmas de Gran Canaria', zona: 'Vegueta · Gran Canaria',
     descripcion: 'Cruza la plaza de Santa Ana entre la catedral y las Casas Consistoriales.',
   },
+  'el-pinar': {
+    nombre: 'El Pinar de El Hierro', zona: 'Taibique · El Hierro',
+    descripcion: 'Recorre la Travesía del Pino, desde los bares de Taibique hasta la plaza del Mentidero.',
+  },
   valverde: {
     nombre: 'Valverde', zona: 'Capital · El Hierro',
     descripcion: 'Sube por las calles empinadas hasta la iglesia de la Concepción, entre casas encaladas y bruma.',

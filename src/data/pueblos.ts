@@ -13,7 +13,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz';
+export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -31,7 +31,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz';
+  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -108,6 +108,8 @@ function casa(
 /** Lugar del pueblo al que se puede pasear y que se describe al llegar. */
 export interface Rincon {
   nombre: string;
+  /** Muestra un cartel interactivo en la maqueta. */
+  cartel?: boolean;
   x: number;
   z: number;
   texto: string;
@@ -467,6 +469,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [-36, 12, -28, 17.5], y: 4.4 }, // plazoleta de las Quinteras
         { r: [-12.5, -20, -0.5, -17.5], y: -2.36 }, // calle baja
         { r: [-3, -17.5, -0.5, -9], y: -2.36, y2: 0 }, // callejón que sube a la plaza
+        { r: [-16, 17.5, -12.5, 26], y: 2.4, y2: 3.6 }, // subida al instituto
+        { r: [-12.5, 23, -5, 26], y: 3.4 }, // entrada del instituto
       ],
       vallas: [
         [-5.1, -8, -3.9, -6.8], // laureles del atrio
@@ -485,6 +489,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Plaza y Ayuntamiento', x: -4.5, z: 8.4, texto: 'La casa consistorial y su balcón de madera. Se levantó en piedra tras el incendio de 1899, que se llevó el archivo de la villa.' },
       { nombre: 'Cabildo de El Hierro', x: -14.2, z: -7.6, texto: 'Aquí se gobierna la isla. Valverde es la única capital canaria que vive de espaldas al mar, a salvo de los piratas.' },
       { nombre: 'Casa de las Quinteras', x: -32, z: 13.6, texto: 'Una casa de familia convertida en centro etnográfico: el telar, la fragua, la loza y los aperos del campo herreño.' },
+      { nombre: 'IES Garoé', cartel: true, x: -8.8, z: 24.6, texto: 'El instituto de Valverde lleva el nombre del árbol sagrado de los bimbaches.' },
+      { nombre: 'Bar El Chavelazo', cartel: true, x: -14.2, z: -13, texto: 'Un bar de la villa con música y pista de baile.' },
       { nombre: 'Mirador del barranco', x: 16, z: 1.8, texto: 'Bajo la plaza se abre el barranco. Cuando levanta la bruma se ve el mar del nordeste y, en los días claros, La Gomera.' },
     ],
   },
@@ -3316,6 +3322,35 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'Al fondo del valle de La Orotava se alza el Teide. Con 3.718 metros es el pico más alto de España.',
         vista: -0.1,
       },
+    ],
+  },
+  'el-pinar': {
+    nombre: 'El Pinar de El Hierro',
+    isla: 'el-hierro',
+    municipio: 'El Pinar de El Hierro',
+    poi: 'el-pinar',
+    plano: {
+      sitio: 'el-pinar',
+      orillas: [],
+      canales: [],
+      palmeras: [],
+      sinMar: true,
+      sinFaroles: true,
+      bruma: [32, 120],
+      suelos: [
+        { r: [-2.6, -18, 2.6, 0], y: 2.25, y2: 0 },
+        { r: [-2.6, 0, 2.6, 17], y: 0, y2: -2.1 },
+        { r: [2.6, -5, 13, 4], y: 0 },
+      ],
+      vallas: [[9.9, -3.6, 12.1, -1.4]],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 5.8, z: 1.9 },
+    rincones: [
+      { nombre: 'Plaza del Mentidero', cartel: true, x: 7, z: 0, texto: 'En esta plaza de Taibique se juntan los vecinos y los caminos que cruzan El Pinar.' },
+      { nombre: 'Bar Chachi', cartel: true, x: -1.8, z: -6, texto: 'En el número 48 de la Travesía del Pino sirven arepas y carne en vueltas.' },
+      { nombre: 'Bar El Mentidero', cartel: true, x: -1.8, z: -1.4, texto: 'Uno de los bares más antiguos de la isla. Aquí se para a tomar un café o un bocadillo antes de seguir camino.' },
     ],
   },
 };
