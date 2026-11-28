@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -2420,6 +2420,145 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Barranco de Pájara', x: 5, z: -22, texto: 'El barranco pasa junto al pueblo, entre palmeras. Casi siempre está seco: solo lleva agua cuando llueve fuerte.' },
       { nombre: 'Casas del casco', x: -30, z: 9, texto: 'Casas bajas, encaladas o pintadas de ocre, casi todas de azotea. Algunas lucen esquinas y marcos de piedra.' },
       { nombre: 'Lomas peladas', x: -3.5, z: 23.5, texto: 'Lomas pardas y desnudas cierran el valle. El pueblo está en el interior de la isla, a unos 200 metros de altitud.', vista: 3.1 },
+    ],
+  },
+  // Tenerife, la Isla Baja. Villa de Garachico trazada sobre la ortofoto PNOA y OpenStreetMap, girada
+  // para que el mar abierto quede al norte, delante de la cámara (+z), y el oeste a la derecha (+x):
+  // el castillo de San Miguel y El Caletón junto a la avenida, el muelle al oeste, la plaza de la
+  // Libertad con Santa Ana y San Francisco, la calle de balcones que baja a la Puerta de Tierra y,
+  // detrás, el risco con la colada de 1706. Trazado en `sitios/garachico.ts`.
+  garachico: {
+    nombre: 'Garachico',
+    isla: 'tenerife',
+    municipio: 'Garachico',
+    poi: 'garachico',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'garachico',
+      cuesta: { desnivel: 0, picado: 0.46 },
+      costa: 19,
+      foco: [-12, -6],
+      bruma: [60, 190],
+      palmeras: [
+        // Avenida junto al Caletón y explanada del castillo.
+        [-6.6, -9, 4.6],
+        [-6.6, 6, 4.2],
+        [-2.4, -9.8, 4],
+        [6.8, -10, 4.8],
+        // Plaza de la Libertad y glorieta de San Francisco.
+        [-28.4, 5.4, 5],
+        [-19.6, -3.4, 4.4],
+        [-30.3, -11.4, 4.6],
+        // Avenida de la costa norte.
+        [-12, 16.4, 4.4],
+        [-22, 16.4, 4.8],
+        [-38, 16.4, 4.2],
+        [-48, 16.4, 4.6],
+        // Parque de la Puerta de Tierra.
+        [-6.8, -32.4, 4.8],
+      ],
+      suelos: [
+        { r: [-13, -13, 16, -10.5] }, // avenida del oeste, del muelle a la calle de balcones
+        { r: [-6, -10.5, -3, 20] }, // avenida junto al Caletón
+        { r: [-52, 17, -3, 20] }, // avenida de la costa norte
+        { r: [-3, -10.5, 7.5, -7.2] }, // explanada del castillo
+        { r: [-3, 0.5, 7.5, 2.5] }, // pasarela del Caletón, al norte del castillo
+        { r: [5.5, -7.2, 7.5, 15] }, // pasarela sobre la lava, junto al mar
+        { r: [-3, 13, 7.5, 15] }, // pasarela del norte, de vuelta a la avenida
+        { r: [13.5, -10.5, 16.5, 2] }, // muelle
+        { r: [-19, -1, -6, 1.5] }, // calle de la plaza
+        { r: [-29, -4, -19, 6] }, // plaza de la Libertad
+        { r: [-29, -6.5, -13, -4] }, // costado de Santa Ana
+        { r: [-13, -25, -10.5, 1.5] }, // calle de balcones, hasta la Puerta de Tierra
+        { r: [-31.5, -12, -29, 17] }, // glorieta de San Francisco
+        { r: [-17, -33, -6, -25] }, // parque de la Puerta de Tierra
+      ],
+      vallas: [
+        // Laureles de Indias de la plaza.
+        [-27.7, 3.3, -26.7, 4.3],
+        [-24.5, 3.3, -23.5, 4.3],
+        [-21.3, 3.3, -20.3, 4.3],
+        [-27.7, -2.3, -26.7, -1.3],
+        [-21.3, -2.3, -20.3, -1.3],
+        [-25, -0.6, -23, 1.4], // quiosco
+        [-27.9, 0, -27.1, 0.8], // estatua de Simón Bolívar
+        // Puerta de Tierra: los dos muros a los lados del arco, y el lagar.
+        [-15, -29.3, -12.35, -28.7],
+        [-11.15, -29.3, -8.5, -28.7],
+        [-16.6, -32.6, -12.1, -30],
+        [-15.1, -26.9, -14.1, -25.9], // laureles del jardín
+        [-7.9, -27.7, -6.9, -26.7],
+        [-9.6, -31, -7.8, -29.2], // parterre
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: -4.5, z: -4 },
+    rincones: [
+      {
+        nombre: 'Castillo de San Miguel',
+        x: 2.2,
+        z: -8.6,
+        texto: 'Fortaleza de planta cuadrada del siglo XVI, de tiempos de Felipe II. Resistió la erupción de 1706, pero perdió el puerto que defendía.',
+        vista: 2.7,
+      },
+      {
+        nombre: 'El Caletón',
+        x: 6.5,
+        z: 7.5,
+        texto: 'Piscinas naturales que se formaron cuando la lava de 1706 llegó al mar y se enfrió. Pasarelas y escaleras bajan al agua.',
+        vista: 1.2,
+      },
+      {
+        nombre: 'Roque de Garachico',
+        x: -26,
+        z: 18.5,
+        texto: 'El islote frente a la villa es su símbolo. Es monumento natural, refugio de aves marinas, y no se puede desembarcar en él.',
+        vista: 3.05,
+      },
+      {
+        nombre: 'Plaza de la Libertad',
+        x: -22.5,
+        z: 1.2,
+        texto: 'El corazón del casco, a la sombra de laureles de Indias. Una estatua de Simón Bolívar recuerda los lazos de la villa con Venezuela.',
+        vista: -0.35,
+      },
+      {
+        nombre: 'Iglesia de Santa Ana',
+        x: -18.5,
+        z: -5.3,
+        texto: 'Fundada hacia 1520. La lava de 1706 la dañó y se rehízo en el siglo XVIII. Guarda un Cristo de caña de maíz hecho en México.',
+        vista: 0.35,
+      },
+      {
+        nombre: 'Convento de San Francisco',
+        x: -30.2,
+        z: -2,
+        texto: 'Fundado en 1524, tiene dos claustros con galerías de madera de tea. Hoy es la Casa de la Cultura, con biblioteca y museo.',
+        vista: 1.25,
+      },
+      {
+        nombre: 'Casas de balcones',
+        x: -11.75,
+        z: -17.5,
+        texto: 'Casas de dos plantas con portadas de piedra y balcones de tea. El casco histórico de Garachico es Bien de Interés Cultural.',
+        vista: 0.55,
+      },
+      {
+        nombre: 'Puerta de Tierra',
+        x: -11.75,
+        z: -27.6,
+        texto: 'Por esta puerta pasaban las mercancías del antiguo puerto. La lava lo cubrió en 1706 y hoy la puerta queda en un jardín, lejos del mar.',
+        vista: 0.2,
+      },
+      {
+        nombre: 'Colada de 1706',
+        x: -8.5,
+        z: -32.4,
+        texto: 'El 5 de mayo de 1706 bajaron por este risco las coladas del volcán de Trevejo. Sepultaron el puerto y buena parte de la villa; no murió nadie.',
+        vista: 0.6,
+      },
     ],
   },
 };

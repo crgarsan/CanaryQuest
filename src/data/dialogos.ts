@@ -206,6 +206,10 @@ export const VISITAS = {
     nombre: 'Pájara', zona: 'Interior · Fuerteventura',
     descripcion: 'Descansa bajo los laureles de la plaza, junto a la vieja noria, y mira la portada labrada de la iglesia.',
   },
+  garachico: {
+    nombre: 'Garachico', zona: 'Isla Baja · Tenerife',
+    descripcion: 'Del castillo de San Miguel y las piscinas de El Caletón, pasea hasta la plaza de la Libertad entre casas de balcones de madera.',
+  },
 };
 
 /** Portada y pantalla de carga. */

@@ -610,3 +610,25 @@ a (−14.101, 28.356), se usaron solo como consulta y no están en el repositori
 - [Pájara, Wikipedia](https://es.wikipedia.org/wiki/P%C3%A1jara): el casco a 196 m de altitud y el municipio, el más extenso de Canarias.
 - [Pájara, Fuerteventura Guide](https://www.fuerteventuraguide.com/?p=948): la plaza arbolada, la noria de tiro de camello o burro, el Ayuntamiento entre la iglesia y el Centro Cultural.
 - Fotografías de Wikimedia Commons consultadas para formas y colores: [la iglesia desde la plaza](https://commons.wikimedia.org/wiki/File:Fuerteventura-P%C3%A1jara-Nuestra_Se%C3%B1ora_de_Regla-02-2015-gje.jpg), [la portada](https://commons.wikimedia.org/wiki/File:Fuerteventura-P%C3%A1jara-Nuestra_Se%C3%B1ora_de_Regla-04-Portal-2015-gje.jpg), [la fachada con la torre](https://commons.wikimedia.org/wiki/File:P%C3%A1jara_village_-_Plaza_de_Nuestra_Se%C3%B1ora_de_Regla-FV-30_-_Iglesia_ex_01_ies.jpg), [el detalle de los relieves](https://commons.wikimedia.org/wiki/File:Aztekische_Kirche.jpg), [la noria y el Ayuntamiento](https://commons.wikimedia.org/wiki/File:P%C3%A1jara_village_-_Plaza_de_Nuestra_Se%C3%B1ora_de_Regla-FV-30_-_Ayuntamiento%2BNoria_01_ies.jpg) y [la noria bajo los laureles](https://commons.wikimedia.org/wiki/File:P%C3%A1jara_village_-_Plaza_de_Nuestra_Se%C3%B1ora_de_Regla-FV-30_-_Noria_01_ies.jpg). Solo se usaron como referencia; no se incluyen en el juego.
+
+## Garachico (Tenerife)
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/garachico.ts`, sin
+assets nuevos. El trazado sigue la ortofoto PNOA y las posiciones de
+OpenStreetMap, girado 180° para que el mar abierto quede al norte, delante de la
+cámara, y comprimido a escala de juego: el castillo de San Miguel junto a la
+avenida, las piscinas de El Caletón sobre la lava de 1706, el muelle del oeste,
+la plaza de la Libertad con sus laureles de Indias, el quiosco y la estatua de
+Simón Bolívar, la iglesia de Santa Ana con su torre, el convento de San
+Francisco con sus dos claustros y la iglesia de los Ángeles, la calle de casas
+de balcones, el parque de la Puerta de Tierra con su lagar, el risco con la
+lengua de la colada de 1706 y el Roque de Garachico mar adentro. Los recortes
+PNOA, de (−16.778, 28.365) a (−16.758, 28.383), se usaron solo como consulta y
+no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://www.scne.es/).
+- Posiciones del castillo, El Caletón, el Roque, la plaza, Santa Ana, San Francisco y la Puerta de Tierra: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, consultadas con Nominatim.
+- Castillo de San Miguel (planta cuadrada de unos 15 m, puerta única al sur, pretil almenado con dos garitones, 1575–1587, sin daños en 1706): [Hispanopedia](https://es.hispanopedia.com/wiki/Castillo_de_San_Miguel_(Garachico)) y [Los Pueblos Más Bonitos de España](https://lospueblosmasbonitosdeespana.org/pueblos/garachico/pois/castillo-de-san-miguel).
+- Erupción del 5 de mayo de 1706 (volcán de Trevejo, el puerto sepultado, sin víctimas), El Caletón y el Roque: [Garachico, Wikipedia](https://es.wikipedia.org/wiki/Garachico).
+- Santa Ana (hacia 1520, rehecha tras 1706, Cristo de caña de maíz), San Francisco (1524, dos claustros de tea, Casa de la Cultura), la Puerta de Tierra y su lagar, el Roque y la espadaña del castillo: [La Maleta Inquieta](https://lamaletainquieta.com/garachico/) e [Iglesia de Santa Ana, Wikipedia](https://es.wikipedia.org/wiki/Iglesia_de_Santa_Ana_(Garachico)).
+- Plaza de la Libertad (laureles de Indias y estatua de Simón Bolívar): [Lonely Planet](https://www.lonelyplanet.com/points-of-interest/plaza-de-la-libertad/1614933) y [Los Pueblos Más Bonitos de España](https://lospueblosmasbonitosdeespana.org/pueblos/garachico/pois/plaza-de-la-libertad?lang=en).
