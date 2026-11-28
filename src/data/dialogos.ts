@@ -222,6 +222,10 @@ export const VISITAS = {
     nombre: 'Betancuria', zona: 'Interior · Fuerteventura',
     descripcion: 'Pasea por la primera capital de la isla, de la iglesia de Santa María a las ruinas del convento, entre montañas pardas.',
   },
+  'puerto-de-la-cruz': {
+    nombre: 'Puerto de la Cruz', zona: 'Casco y costa · Tenerife',
+    descripcion: 'Pasea del muelle de las barcas a la plaza del Charco y al Lago Martiánez, con el Teide al fondo del valle.',
+  },
 };
 
 /** Portada y pantalla de carga. */

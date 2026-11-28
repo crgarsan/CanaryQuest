@@ -740,3 +740,23 @@ y sacristía (la real tiene tres naves); la torre se pone junto a la portada de
 poniente, al noroeste, y su remate se inventa a partir de las torres canarias de
 cantería; el cauce se encauza entre muros rectos y se ensancha; la ermita de San
 Diego se acerca a la puerta del convento; las casas de alrededor son genéricas.
+
+## Puerto de la Cruz
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/puerto-de-la-cruz.ts`,
+sin assets nuevos. El casco y la orilla siguen la ortofoto PNOA, girados media
+vuelta para que el mar quede delante y comprimidos a escala de juego (los
+extremos, la playa Jardín y el Lago Martiánez, más que el centro): el muelle
+pesquero con sus barcas varadas, el dique de bloques y su explanada, la Casa de
+la Aduana con su balcón de tea, la plaza de Europa con sus cañones y el
+Ayuntamiento, la plaza del Charco con sus laureles de Indias, la calle Quintana,
+la iglesia de la Peña de Francia con su torre de tres cuerpos, el paseo y la
+ermita de San Telmo, el Lago Martiánez, el castillo de San Felipe y la playa
+Jardín, y al fondo el valle de La Orotava y el Teide. Los recortes PNOA, de
+(−16.564, 28.408) a (−16.535, 28.4215), se usaron solo como consulta y no están en
+el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://www.scne.es/).
+- Puerto de la Cruz (Casa de la Real Aduana fundada en 1620; castillo de San Felipe del siglo XVII contra los piratas; Lago Martiánez de César Manrique, inaugurado en 1977; playa Jardín de Manrique; ermita de San Telmo): [Wikipedia](https://es.wikipedia.org/wiki/Puerto_de_la_Cruz).
+- Iglesia de Nuestra Señora de la Peña de Francia (1697, tres naves de teja, torre de tres cuerpos adosada a la fachada): [Wikipedia](https://es.wikipedia.org/wiki/Iglesia_de_Nuestra_Se%C3%B1ora_de_la_Pe%C3%B1a_de_Francia_(Puerto_de_la_Cruz)).
+- Plaza del Charco («del Charco de los Camarones») y sus laureles de Indias traídos de Cuba, que el juego cuenta como tradición: [CIT Puerto de la Cruz](https://citpuertodelacruz.com/plaza-del-charco-2/) y [Web Tenerife](https://www.webtenerife.co.uk/tenerife/the-island/municipalities/puerto-cruz/places-interest/plaza-charco).

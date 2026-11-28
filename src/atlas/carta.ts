@@ -29,6 +29,7 @@ export const SITIOS = {
   'los-gigantes': { isla: 'tenerife', carta: proyectarLugar(geografia.tenerife['los-gigantes']) },
   'gran-tarajal': { isla: 'fuerteventura', carta: proyectarLugar(geografia.fuerteventura['gran-tarajal']) },
   betancuria: { isla: 'fuerteventura', carta: proyectarLugar(geografia.fuerteventura.betancuria) },
+  'puerto-de-la-cruz': { isla: 'tenerife', carta: proyectarLugar(geografia.tenerife['puerto-de-la-cruz']) },
 } as const;
 export type Sitio = keyof typeof SITIOS;
 
