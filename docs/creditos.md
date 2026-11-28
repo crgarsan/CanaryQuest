@@ -526,3 +526,19 @@ No se ha copiado ninguna imagen al juego: las fotografías y ortofotos solo sirv
 - Iglesia del Carmen (ermita de 1924, parroquia en 1963, templo actual inaugurado el 23 de diciembre de 1990): [Hispanopedia](https://es.hispanopedia.com/wiki/Iglesia_de_Nuestra_Se%C3%B1ora_del_Carmen_(Los_Cristianos)); fachada según la fotografía «Church white Tenerife.JPG» de Wikimedia Commons.
 - Montaña de Guaza (Monumento Natural, unos 424 m): [Cabildo de Tenerife](https://www.tenerife.es/portalcabtfe/en/component/content/article/46-temas/medio-ambiente-de-tenerife/1007-la-montana-de-guaza?Itemid=277) y [Komoot](https://www.komoot.com/highlight/118761).
 - Playa de Las Vistas, artificial y protegida por diques: [spain.info](https://www.spain.info/es/playa/vistas/) y [Webtenerife](https://www.webtenerife.co.uk/what-see/beaches/las+vistas.htm).
+
+## Ajuy y sus cuevas (Fuerteventura)
+
+`src/puerto/sitios/ajuy.ts` traza el caserío, la playa de arena negra del
+Puerto de la Peña, el sendero del acantilado con los hornos de cal y la Caleta
+Negra con sus cuevas sobre recortes de la ortofoto PNOA entre (−14.162, 28.394)
+y (−14.150, 28.4065). El mapa se gira para que el mar quede delante (el norte
+real apunta a −x) y se comprime: de la playa a las cuevas hay unos 500 m y el
+acantilado se queda en unos pocos metros de maqueta. Los recortes se usaron solo
+como consulta y no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) ([scne.es](https://www.scne.es/)).
+- [Cuevas de Ajuy, Hello Canary Islands](https://www.hellocanaryislands.com/nature-spaces/fuerteventura/cuevas-de-ajuy/): rocas sedimentarias de fondo oceánico del Cretácico, las más antiguas de Canarias; duna fósil y hornos de cal junto al mar.
+- [Caleta Negra, Showcaves](https://showcaves.com/english/es/caves/CaletaNegra.html): sendero desde el extremo norte de la bahía, cal embarcada sobre todo hacia Gran Canaria hasta el siglo XIX, cuevas sin luz.
+- [Ajuy, Wikipedia](https://en.wikipedia.org/wiki/Ajuy,_P%C3%A1jara): el Puerto de la Peña como puerto de Betancuria y el desembarco de Béthencourt cerca de Ajuy en 1402.
+- Steiner et al., «Mesozoic sequence of Fuerteventura (Canary Islands): witness of Early Jurassic sea-floor spreading in the central Atlantic», *GSA Bulletin* 110 (1998), y Renz, Bernoulli y Hottinger (1992): basaltos de dorsal oceánica y sedimentos del Jurásico y el Cretácico del Complejo Basal de Fuerteventura.

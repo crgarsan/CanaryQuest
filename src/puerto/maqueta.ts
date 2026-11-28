@@ -26,6 +26,7 @@ import { trazarAridane } from './sitios/aridane';
 import { trazarGarajonay } from './sitios/garajonay';
 import { trazarTeror } from './sitios/teror';
 import { trazarLosCristianos } from './sitios/los-cristianos';
+import { trazarAjuy } from './sitios/ajuy';
 
 /** Piezas del taller con las que se monta cualquier lugar: las usan los trazados de `sitios/`. */
 export interface Taller {
@@ -417,6 +418,7 @@ export function crearMaqueta(
   else if (plano.sitio === 'garajonay') sitio = trazarGarajonay(taller);
   else if (plano.sitio === 'teror') sitio = trazarTeror(taller);
   else if (plano.sitio === 'los-cristianos') sitio = trazarLosCristianos(taller);
+  else if (plano.sitio === 'ajuy') sitio = trazarAjuy(taller);
   else decorarCanales();
   // Lo que acompaña a un pueblo de orillas y canales: torres, toldos, puentes engalanados, costa.
   function decorarCanales() {

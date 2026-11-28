@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -2006,6 +2006,101 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: 14.3,
         texto: 'Un antiguo volcán de más de 400 metros cierra la bahía por el este. Es Monumento Natural y la cruzan varios senderos.',
         vista: -1.57,
+      },
+    ],
+  },
+  // Fuerteventura, costa oeste de Pájara. El caserío de pescadores en la boca del barranco de Ajuy,
+  // la playa de arena negra del Puerto de la Peña y, al norte, el sendero que sube por el acantilado
+  // blanco, pasa junto a los hornos de cal y baja por una escalera a la Caleta Negra, donde se abren
+  // las cuevas. Trazado sobre la ortofoto PNOA, girado para que el mar quede delante (el norte real
+  // apunta a −x y el oeste a +z) y comprimido: de la playa a las cuevas hay unos 500 m.
+  // Trazado en `sitios/ajuy.ts`.
+  ajuy: {
+    nombre: 'Ajuy',
+    isla: 'fuerteventura',
+    municipio: 'Pájara',
+    poi: 'ajuy',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'ajuy',
+      estilo: 'blanca',
+      costa: 6,
+      cuesta: { desnivel: 2, picado: 0.46 },
+      foco: [-10, 0],
+      palmeras: [
+        [13.4, -14.2, 4.6],
+        [18.4, -4.6, 4.2],
+      ],
+      suelos: [
+        { r: [8, -1.5, 29, 5.5], y: 0, y2: -0.55 }, // playa de arena negra, que baja hacia el agua
+        { r: [8, -4, 30, -1.5] }, // paseo frente a la playa
+        { r: [14.5, -17, 17.5, -4] }, // calle que sube del paseo a la carretera
+        { r: [8, -9.6, 28, -8.1] }, // calle trasera
+        { r: [-4, -3.5, 8, 0.5], y: 4.5, y2: 0, eje: 'x' }, // escalones que suben al acantilado blanco
+        { r: [-30, -1, -4, 2.5], y: 4.5 }, // sendero por lo alto del acantilado
+        { r: [-9, 2, -4, 6], y: 4.5 }, // mirador sobre la playa
+        { r: [-38, -1, -30, 1.5], y: 0.3, y2: 4.5, eje: 'x' }, // escalera de la Caleta Negra
+        { r: [-48, -3, -38, 1.5], y: 0.3 }, // rasa al pie de las cuevas
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 16, z: -15 },
+    rincones: [
+      {
+        nombre: 'Playa de Ajuy',
+        x: 18,
+        z: 3,
+        texto: 'Arena negra en la boca del barranco. Se cuenta que por esta costa desembarcó Jean de Béthencourt en 1402.',
+      },
+      {
+        nombre: 'Puerto de la Peña',
+        x: 9.5,
+        z: 2.5,
+        texto: 'Fue el puerto de Betancuria, la antigua capital. Hoy las barcas de los pescadores se varan en la arena.',
+        vista: -0.5,
+      },
+      {
+        nombre: 'Caserío de Ajuy',
+        x: 16,
+        z: -8.8,
+        texto: 'Unas pocas casas blancas de pescadores y restaurantes de pescado, mirando a la playa.',
+      },
+      {
+        nombre: 'Mirador de la Peña',
+        x: -6.5,
+        z: 4.5,
+        texto: 'La roca blanca son arenas de antiguas playas y dunas, hoy piedra, con conchas fósiles. De ella se sacaba la cal.',
+        vista: 0.6,
+      },
+      {
+        nombre: 'Hornos de cal',
+        x: -16,
+        z: 2,
+        texto: 'Aquí se cocía la piedra caliza. La cal salía por mar, sobre todo hacia Gran Canaria, hasta el siglo XIX.',
+        vista: 0.3,
+      },
+      {
+        nombre: 'Escalera de la Caleta Negra',
+        x: -31,
+        z: 0.2,
+        texto: 'Los peldaños bajan por el acantilado hasta la Caleta Negra, una cala de roca oscura donde rompe el Atlántico.',
+        vista: 0.8,
+      },
+      {
+        nombre: 'Cuevas de Ajuy',
+        x: -44,
+        z: -1.8,
+        texto: 'Grandes cuevas que el mar abrió en la roca más blanda. Dentro no hay luz: se entra con linterna y con marea baja.',
+        vista: -0.35,
+      },
+      {
+        nombre: 'Las rocas más antiguas',
+        x: -39.5,
+        z: 0.8,
+        texto: 'Estas capas fueron fondo del Atlántico hace más de 100 millones de años y subieron con la isla: son las rocas más antiguas de Canarias.',
+        vista: -0.7,
       },
     ],
   },

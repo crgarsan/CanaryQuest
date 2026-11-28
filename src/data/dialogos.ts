@@ -194,6 +194,10 @@ export const VISITAS = {
     nombre: 'Teror', zona: 'Medianías del norte · Gran Canaria',
     descripcion: 'Pasea de la basílica del Pino y su Torre Amarilla a la calle Real, entre balcones de madera, y baja a la Fuente Agria.',
   },
+  ajuy: {
+    nombre: 'Ajuy', zona: 'Pájara · Fuerteventura',
+    descripcion: 'Baja a la playa de arena negra y sigue el acantilado de capas blancas hasta los hornos de cal y las cuevas.',
+  },
 };
 
 /** Portada y pantalla de carga. */
