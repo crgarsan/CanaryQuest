@@ -85,6 +85,10 @@ export function crearVistaTramo(
     const practica = partida.inventario.includes(PREMIOS_TRAMO[lugar]);
     const progreso = partida.tramoCanario ?? {};
     function contexto<T>(estado: T | undefined, actualizar: (nuevo: T) => void): ContextoReto<T> {
+      const actualizarProgreso = (nuevo: T) => {
+        actualizar(nuevo);
+        partida.tramoCanario = progreso;
+      };
       return {
         cuerpo: contenido,
         estado,
@@ -96,12 +100,14 @@ export function crearVistaTramo(
         },
         guardar(nuevo) {
           if (practica) return;
-          actualizar(nuevo);
-          partida.tramoCanario = progreso;
+          actualizarProgreso(nuevo);
           guardarPartida();
         },
-        completar() {
-          if (premiarTramo(lugar, partida.inventario)) guardarPartida();
+        completar(nuevo) {
+          if (premiarTramo(lugar, partida.inventario)) {
+            if (nuevo !== undefined) actualizarProgreso(nuevo);
+            guardarPartida();
+          }
           actualizarHerramientas();
         },
         cerrar,

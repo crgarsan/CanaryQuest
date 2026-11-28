@@ -21,11 +21,12 @@ describe('La primera picada', () => {
     expect(avanzarMogan(conGuia, { tipo: 'identificar', especie: 'Bocinegro' })).toBe(conGuia);
   });
 
-  it('solo completa después de identificar la vieja y soltarla', () => {
-    expect(avanzarMogan(captura, { tipo: 'soltar' })).toBe(captura);
+  it.each(['soltar', 'guardar'] as const)('solo permite %s la vieja después de identificarla', (destino) => {
+    expect(avanzarMogan(captura, { tipo: destino })).toBe(captura);
     const identificada = avanzarMogan(captura, { tipo: 'identificar', especie: 'Vieja' });
     expect(identificada).toEqual({ fase: 'soltar' });
-    expect(avanzarMogan(identificada, { tipo: 'soltar' })).toBe('completada');
-    expect(avanzarMogan('completada', { tipo: 'soltar' })).toBe('completada');
+    const completada = avanzarMogan(identificada, { tipo: destino });
+    expect(completada).toEqual({ fase: 'completada', destino });
+    expect(avanzarMogan(completada, { tipo: destino })).toBe(completada);
   });
 });

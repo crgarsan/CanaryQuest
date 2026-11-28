@@ -273,7 +273,7 @@ export const MOGAN = {
   personaje: 'Lidia',
   encargo: [
     'Vera me espera en Agaete con una foto antigua. Quiere mi catalejo para encontrar el sitio desde donde se hizo. Si vas para allá, ¿se lo llevas?',
-    'Antes, échame una mano con la guía de peces del puerto. Vamos al espigón. Si sacamos uno, tú le pones nombre y lo soltamos.',
+    'Antes, échame una mano con la guía de peces del puerto. Vamos al espigón. Si sacamos uno, tú le pones nombre y eliges qué hacer con él.',
   ],
   masTarde: 'Aquí estaré, al lado de la lonja.',
   reanudar: 'En el espigón dejé la caña. Cuando quieras, seguimos.',
@@ -292,10 +292,11 @@ export const MOGAN = {
     'El color puede despistar. Amplía la boca y mira qué forma tiene.',
     'En la guía hay un pez con dientes unidos en placas, como un pico de loro. Busca esa pista en las cuatro fichas.',
   ],
-  acierto: '¡Una vieja! El pico es la mejor pista. Esta es una hembra. Dale al botón y la devolvemos al agua.',
+  acierto: '¡Una vieja! El pico es la mejor pista. Esta es una hembra. ¿La devolvemos al agua o te la quedas para comer?',
   despedida: 'Me quedo con el dibujo para la guía. Toma el catalejo. Vera te enseñará a usarlo. Dile que mire primero la base del roque.',
   premio: 'Has conseguido el Catalejo de la pescadora.',
   agua: 'El pez vuelve al agua.',
+  guardado: 'Te quedas con la vieja para la comida.',
   viaje: 'La lancha sale del embarcadero. En el paseo, busca «Tomar la lancha a Agaete».',
   memoria: 'Aquí hubo una fábrica de salazón. Hoy las barcas de pesca comparten el puerto con la marina y sus puentes. Si tienes tiempo, fíjate en cómo se usan las dos orillas.',
   botones: {
@@ -315,6 +316,7 @@ export const MOGAN = {
     pista: 'Pista',
     otraPista: 'Otra pista',
     soltar: 'Soltar el pez',
+    guardar: 'Quedarse con el pez para comer',
     embarcadero: 'Tomar la lancha a Agaete',
     viaje: '¿Cómo llego?',
     memoria: 'Cuéntame cómo era el puerto',
@@ -323,6 +325,7 @@ export const MOGAN = {
     espigon: 'Espigón de Mogán. Dos puntos de pesca: círculo en agua abierta y rombo junto a las piedras.',
     captura: 'Ilustración lateral de la captura',
     hocico: 'Detalle del hocico de la captura',
+    catalejo: 'Catalejo de la pescadora, con tubos de latón, empuñadura de cuero y lente azul',
   },
 } as const;
 

@@ -121,3 +121,81 @@ export function dibujarCaptura(lienzo: HTMLCanvasElement, ampliar: boolean, resa
   }
   ctx.restore();
 }
+
+function tuboLaton(ctx: CanvasRenderingContext2D, desde: number, hasta: number, radio: number) {
+  const metal = ctx.createLinearGradient(0, -radio, 0, radio);
+  metal.addColorStop(0, '#9b542a');
+  metal.addColorStop(0.22, '#f9d684');
+  metal.addColorStop(0.45, '#daa447');
+  metal.addColorStop(0.75, '#b27535');
+  metal.addColorStop(1, '#663d2c');
+  ctx.fillStyle = metal;
+  ctx.fillRect(desde, -radio, hasta - desde, 2 * radio);
+  ctx.beginPath();
+  ctx.ellipse(hasta, 0, 4, radio, 0, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+/** Ilustración de la recompensa: catalejo extensible con empuñadura de cuero. */
+export function dibujarCatalejo(lienzo: HTMLCanvasElement) {
+  const ctx = lienzo.getContext('2d');
+  if (!ctx) return;
+  agua(ctx);
+  const luz = ctx.createRadialGradient(200, 91, 18, 200, 91, 165);
+  luz.addColorStop(0, '#e8bd642f');
+  luz.addColorStop(1, '#e8bd6400');
+  ctx.fillStyle = luz;
+  ctx.fillRect(0, 0, ANCHO, ALTO);
+
+  ctx.save();
+  ctx.translate(199, 95);
+  ctx.rotate(-0.25);
+  ctx.save();
+  ctx.shadowBlur = 13;
+  ctx.shadowColor = '#0b2032';
+  ctx.fillStyle = '#10293aab';
+  ctx.beginPath();
+  ctx.ellipse(0, 16, 132, 14, 0, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.restore();
+
+  tuboLaton(ctx, -132, -105, 7);
+  tuboLaton(ctx, -133, -123, 10);
+  tuboLaton(ctx, -109, -58, 11);
+  tuboLaton(ctx, -65, -20, 15);
+  tuboLaton(ctx, -31, 117, 19);
+  tuboLaton(ctx, -35, -26, 20);
+
+  const cuero = ctx.createLinearGradient(0, -18, 0, 18);
+  cuero.addColorStop(0, '#49352d');
+  cuero.addColorStop(0.28, '#a86d4c');
+  cuero.addColorStop(0.58, '#71462f');
+  cuero.addColorStop(1, '#35282b');
+  forma(ctx, 'M-19 -18 H79 Q84 0 79 18 H-19 Q-24 0 -19 -18Z', cuero);
+  ctx.strokeStyle = '#deb180a6';
+  ctx.lineWidth = 1.15;
+  ctx.beginPath();
+  for (let x = -14; x < 77; x += 7) {
+    ctx.moveTo(x, 11);
+    ctx.lineTo(x + 3, 13);
+  }
+  ctx.stroke();
+
+  tuboLaton(ctx, 83, 117, 22);
+  tuboLaton(ctx, 104, 121, 24);
+  ctx.fillStyle = '#6f432c';
+  ctx.beginPath();
+  ctx.ellipse(121, 0, 8, 23, 0, 0, 2 * Math.PI);
+  ctx.fill();
+  const cristal = ctx.createLinearGradient(0, -20, 0, 20);
+  cristal.addColorStop(0, '#d4efe4');
+  cristal.addColorStop(0.36, '#6cb9c2');
+  cristal.addColorStop(0.68, '#2d6b87');
+  cristal.addColorStop(1, '#193a52');
+  ctx.fillStyle = cristal;
+  ctx.beginPath();
+  ctx.ellipse(123, 0, 5.5, 18, 0, 0, 2 * Math.PI);
+  ctx.fill();
+  forma(ctx, 'M120 -12 Q124 -20 125 -9 L124 -5 Q121 -10 120 -12Z', '#ecfff3b3');
+  ctx.restore();
+}

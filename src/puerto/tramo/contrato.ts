@@ -5,7 +5,7 @@ export interface ContextoReto<T> {
   enEspigon?: boolean;
   irAlEspigon?(): void;
   guardar(estado: T): void;
-  completar(): void;
+  completar(estado?: T): void;
   cerrar(): void;
   navegar(destino: 'agaete' | 'las-canteras' | 'isleta'): void;
 }

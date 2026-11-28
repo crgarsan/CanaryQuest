@@ -1,23 +1,24 @@
 import { ESPECIES_MOGAN, MOGAN } from '../../data/dialogos';
-import { dibujarCaptura, dibujarEspigon, lienzoMogan } from './arteMogan';
+import { dibujarCaptura, dibujarCatalejo, dibujarEspigon, lienzoMogan } from './arteMogan';
 import type { ContextoReto } from './contrato';
 
 type PuntoPesca = 'abierta' | 'piedras';
 type Especie = typeof ESPECIES_MOGAN[number]['nombre'];
+type DestinoCaptura = 'soltar' | 'guardar';
 
 export type EstadoMogan =
   | { fase: 'espigon' }
   | { fase: 'identificar'; pistas: 0 | 1 | 2 }
-  | { fase: 'soltar' };
+  | { fase: 'soltar' }
+  | { fase: 'completada'; destino: DestinoCaptura };
 
-type ProgresoMogan = EstadoMogan | 'completada' | undefined;
+type ProgresoMogan = EstadoMogan | undefined;
 type AccionMogan =
-  | { tipo: 'aceptar' | 'pista' | 'soltar' }
+  | { tipo: 'aceptar' | 'pista' | DestinoCaptura }
   | { tipo: 'recoger'; punto: PuntoPesca | undefined; ondas: number }
   | { tipo: 'identificar'; especie: Especie };
 
 export function avanzarMogan(estado: ProgresoMogan, accion: AccionMogan): ProgresoMogan {
-  if (estado === 'completada') return estado;
   if (!estado) return accion.tipo === 'aceptar' ? { fase: 'espigon' } : estado;
   switch (estado.fase) {
     case 'espigon':
@@ -30,7 +31,12 @@ export function avanzarMogan(estado: ProgresoMogan, accion: AccionMogan): Progre
       if (estado.pistas === 2) return estado;
       return { fase: 'identificar', pistas: estado.pistas === 0 ? 1 : 2 };
     case 'soltar':
-      return accion.tipo === 'soltar' ? 'completada' : estado;
+      if (accion.tipo === 'soltar' || accion.tipo === 'guardar') {
+        return { fase: 'completada', destino: accion.tipo };
+      }
+      return estado;
+    case 'completada':
+      return estado;
   }
 }
 
@@ -72,7 +78,7 @@ export function abrirMogan(ctx: ContextoReto<EstadoMogan>): void {
     if (siguiente === estado) return;
     estado = siguiente;
     if (!ctx.practica) {
-      if (siguiente === 'completada') ctx.completar();
+      if (siguiente?.fase === 'completada') ctx.completar(siguiente);
       else if (siguiente) ctx.guardar(siguiente);
     }
     if (accion.tipo === 'aceptar' && ctx.irAlEspigon && !ctx.enEspigon) ctx.irAlEspigon();
@@ -200,16 +206,24 @@ export function abrirMogan(ctx: ContextoReto<EstadoMogan>): void {
     mostrar(...elementos, controles(zoom, pedir), opciones);
   }
 
-  function soltar() {
+  function elegirDestino() {
     const lienzo = lienzoMogan(MOGAN.visual.captura);
     dibujarCaptura(lienzo, false, false);
-    mostrar(lienzo, parrafo(MOGAN.acierto), controles(boton(b.soltar, () => paso({ tipo: 'soltar' }))));
+    mostrar(lienzo, parrafo(MOGAN.acierto), controles(
+      boton(b.soltar, () => paso({ tipo: 'soltar' })),
+      boton(b.guardar, () => paso({ tipo: 'guardar' })),
+    ));
   }
 
-  function despedida() {
-    const lienzo = lienzoMogan(MOGAN.agua);
-    dibujarCaptura(lienzo, false, false, 1);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  function despedida(destino: DestinoCaptura) {
+    const mensaje = destino === 'soltar' ? MOGAN.agua : MOGAN.guardado;
+    const lienzo = lienzoMogan(destino === 'soltar' ? MOGAN.agua : MOGAN.visual.captura);
+    const mostrarCatalejo = () => {
+      lienzo.setAttribute('aria-label', MOGAN.visual.catalejo);
+      dibujarCatalejo(lienzo);
+    };
+    if (destino === 'soltar' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      dibujarCaptura(lienzo, false, false);
       let inicio: number | undefined;
       const animar = (tiempo: number) => {
         if (!lienzo.isConnected) return;
@@ -217,17 +231,19 @@ export function abrirMogan(ctx: ContextoReto<EstadoMogan>): void {
         const avance = Math.min(1, (tiempo - inicio) / 620);
         dibujarCaptura(lienzo, false, false, avance);
         if (avance < 1) window.requestAnimationFrame(animar);
+        else if (!ctx.practica) mostrarCatalejo();
       };
       window.requestAnimationFrame(animar);
-    }
+    } else if (!ctx.practica) mostrarCatalejo();
+    else dibujarCaptura(lienzo, false, false, destino === 'soltar' ? 1 : 0);
     const informacion = parrafo('');
     informacion.setAttribute('role', 'status');
-    const resultado = parrafo(ctx.practica ? MOGAN.agua : MOGAN.premio);
+    const resultado = parrafo(ctx.practica ? mensaje : MOGAN.premio);
     resultado.setAttribute('role', 'status');
     mostrar(
       lienzo,
       resultado,
-      ...(ctx.practica ? [] : [parrafo(MOGAN.despedida)]),
+      ...(ctx.practica ? [] : [parrafo(mensaje), parrafo(MOGAN.despedida)]),
       informacion,
       controles(
         boton(b.embarcadero, () => ctx.navegar('agaete')),
@@ -239,7 +255,7 @@ export function abrirMogan(ctx: ContextoReto<EstadoMogan>): void {
   }
 
   function renderizar() {
-    if (estado === 'completada') despedida();
+    if (estado?.fase === 'completada') despedida(estado.destino);
     else if (!estado) encargo();
     else if (ctx.irAlEspigon && !ctx.enEspigon) {
       mostrar(
@@ -247,7 +263,7 @@ export function abrirMogan(ctx: ContextoReto<EstadoMogan>): void {
         controles(boton(b.irAlPunto, ctx.irAlEspigon), boton(b.masTarde, ctx.cerrar)),
       );
     } else if (estado.fase === 'identificar') identificar(estado.pistas);
-    else if (estado.fase === 'soltar') soltar();
+    else if (estado.fase === 'soltar') elegirDestino();
     else pesca();
   }
 
