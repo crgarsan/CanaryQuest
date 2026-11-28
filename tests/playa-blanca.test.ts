@@ -10,7 +10,7 @@ describe('Playa Blanca', () => {
   it('es terminal del ferry, como Agaete: se entra en el pueblo y se desembarca en su muelle', () => {
     expect(puebloDeTerminal('gc-agaete')).toBe('agaete');
     expect(puebloDeTerminal('lz-playa-blanca')).toBe('playa-blanca');
-    expect(puebloDeTerminal('fv-corralejo')).toBeUndefined();
+    expect(puebloDeTerminal('fv-corralejo')).toBe('corralejo');
     expect(puebloDeTerminal('lz-arrecife')).toBeUndefined();
     expect(PUEBLOS['playa-blanca'].salidas.mar).toBe('ferry');
     expect(destinosDesde('lz-playa-blanca').map((d) => d.terminal.id)).toEqual(['fv-corralejo']);

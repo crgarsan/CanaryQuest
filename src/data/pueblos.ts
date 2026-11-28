@@ -13,7 +13,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -31,7 +31,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -2750,6 +2750,165 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: 6,
         texto: 'Al norte se alzan los montes de Anaga, de crestas afiladas y laurisilva. Son Reserva de la Biosfera desde 2015.',
         vista: -1.3,
+      },
+    ],
+  },
+  // Fuerteventura, la punta norte: el pueblo de pescadores que se hizo ciudad turística. Trazado sobre
+  // la ortofoto PNOA con el mar hacia +z, que aquí es el este, de modo que el norte cae hacia +x: de
+  // sur a norte, la playa grande y el mirador de las dunas, la avenida, la playita y el Muelle Chico,
+  // las calles del barrio marinero con su plaza, el molino, la marina y el dique del ferry. Enfrente,
+  // Lobos; al norte, al otro lado de La Bocaina, Lanzarote. Trazado en `sitios/corralejo.ts`.
+  corralejo: {
+    nombre: 'Corralejo',
+    isla: 'fuerteventura',
+    municipio: 'La Oliva',
+    poi: 'fv-corralejo',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'corralejo',
+      estilo: 'blanca',
+      bruma: [60, 190],
+      costa: 1.5,
+      // Desde Corralejo el mar abierto va del noroeste al sureste: al otro lado quedan las dunas y los volcanes.
+      marAbierto: 0.8,
+      foco: [-4, 4],
+      palmeras: [
+        [-12, -2.15, 4],
+        [-24.5, -2.15, 4.3],
+        [-8, -2.15, 3.8],
+        [13, -1.5, 4.2],
+        [-4.4, -13.4, 4.6],
+        [3.4, -13.4, 4.2],
+        [-27, -10.4, 4],
+        [-16, -10.4, 4.4],
+      ],
+      suelos: [
+        { r: [-31, -2.5, 11, 0] }, // Avenida Marítima, el paseo del borde del mar
+        { r: [-0.8, 0, 1.2, 5.5] }, // Muelle Chico
+        { r: [-6.5, 0, -1.6, 4.4], y: 0, y2: -0.85 }, // playita del Muelle Chico
+        { r: [-28, 0, -18, 4.6], y: 0, y2: -0.85 }, // la playa grande, al sur
+        { r: [11, -9, 17.5, 4.5] }, // explanada del puerto
+        { r: [16, 4.5, 20, 29] }, // muelle del ferry, al abrigo del dique
+        { r: [12.5, 4.5, 16, 11.5] }, // rampa del ferry, donde atraca de popa
+        { r: [9.5, 4, 12, 9.5] }, // pantalán de los barcos de Lobos
+        { r: [-1.4, -8.5, 1.4, -2.5] }, // calle del Muelle
+        { r: [-5, -14, 4, -8.5] }, // plaza Patricio Calero
+        { r: [-31, -12.5, -5, -10] }, // avenida Nuestra Señora del Carmen
+        { r: [-21.5, -10, -19.5, -2.5] }, // calle que baja de la avenida al paseo
+        { r: [4, -9.5, 11, -7] }, // calle de la Iglesia
+        { r: [5.5, -14.5, 10, -9.5] }, // plaza del molino
+      ],
+      vallas: [
+        [-12.4, -2.55, -11.6, -1.75], // alcorques de las palmeras
+        [-24.9, -2.55, -24.1, -1.75],
+        [-8.4, -2.55, -7.6, -1.75],
+        [12.6, -1.9, 13.4, -1.1],
+        [-4.8, -13.8, -4, -13],
+        [3, -13.8, 3.8, -13],
+        [-27.4, -10.8, -26.6, -10],
+        [-16.4, -10.8, -15.6, -10],
+        [3.15, -0.95, 3.85, -0.25], // Monumento al Marinero
+        [4.45, -0.95, 5.15, -0.25], // La mujer del pescador
+        [-2.6, -11.9, -1.4, -10.7], // laureles de la plaza
+        [1.4, -11.9, 2.6, -10.7],
+        [6.5, -14.4, 9, -11.9], // el molino
+        [12.4, 1.4, 13.4, 2.4], // taquillas de los barcos
+        [14.2, 1.4, 15.2, 2.4],
+        [12.5, 10.5, 13.1, 11.1], // pórtico de la rampa del ferry
+        [15.4, 10.5, 16, 11.1],
+      ],
+    },
+    salidas: { mar: 'ferry' },
+    casas: [
+      casa('Bar del Muelle Chico', -4.2, -4.3, 3.6, 2.7, 3.4, '#2a5f9e'),
+      casa('Casa de comidas', 3.2, -4.3, 2.8, 3.4, 3.4, '#2a5f9e'),
+      casa('Casa del patrón', 7, -4.3, 3.4, 3.4, 3.4, '#2f6e3b'),
+      casa('Pescadería', 9.6, -4.3, 1.6, 2.7, 3.4, '#2a5f9e'),
+      casa('Heladería del paseo', -8.6, -4.3, 3.6, 3.4, 3.4, '#2a5f9e'),
+      casa('Tienda de surf', -13, -4.3, 3.6, 4.2, 3.4, '#6b4a32'),
+      casa('Restaurante de la playa', -17.3, -4.3, 3.4, 2.7, 3.4, '#2a5f9e'),
+      casa('Apartamentos del paseo', -26, -4.6, 6, 5.1, 4, '#2f6e3b'),
+      casa('Estación marítima', 15, -5.5, 4.4, 2.9, 3, '#2a5f9e'),
+      casa('Zapatería', -9, -14.3, 3.4, 3.4, 3.4, '#2a5f9e'),
+      casa('Tienda de artesanía', -13.4, -14.3, 3.6, 2.7, 3.4, '#2f6e3b'),
+      casa('Farmacia', -22, -14.3, 3.6, 4.2, 3.4, '#2f6e3b'),
+      casa('Casa de la plaza', 0, -15.8, 3.6, 3.4, 3.4, '#2a5f9e'),
+    ],
+    inicio: { x: 2, z: -1.2 },
+    embarcadero: { x: 17.6, z: 19 },
+    rincones: [
+      {
+        nombre: 'Muelle Chico',
+        x: 0.2,
+        z: 5,
+        texto: 'El muelle viejo. Aquí empezó Corralejo, una caleta de pescadores que creció con el turismo desde los años setenta.',
+      },
+      {
+        nombre: 'Playita del Muelle Chico',
+        x: -4,
+        z: 2.4,
+        texto: 'Una playita de arena en pleno casco, al pie de las terrazas del paseo y con el agua mansa del puerto.',
+      },
+      {
+        nombre: 'Estatuas del paseo',
+        x: 4.15,
+        z: -1.6,
+        texto: 'El Monumento al Marinero y La mujer del pescador recuerdan a las familias que vivían del mar.',
+        vista: -0.3,
+      },
+      {
+        nombre: 'Calle de la Iglesia',
+        x: 7.5,
+        z: -8.25,
+        texto: 'Bajo un cristal en el suelo se ven redes, boyas y un remo: un recuerdo de la pesca que dio vida al pueblo.',
+      },
+      {
+        nombre: 'Molino de Corralejo',
+        x: 7.75,
+        z: -10.6,
+        texto: 'Los molinos de viento de Fuerteventura molían el grano tostado para hacer gofio.',
+        vista: 0,
+      },
+      {
+        nombre: 'Plaza Patricio Calero',
+        x: -0.5,
+        z: -9.6,
+        texto: 'El corazón del casco viejo, entre calles peatonales. En verano acoge conciertos al aire libre.',
+      },
+      {
+        nombre: 'Avenida Nuestra Señora del Carmen',
+        x: -13,
+        z: -11.25,
+        texto: 'La calle principal, peatonal desde hace pocos años, con tiendas y terrazas. Lleva el nombre de la patrona.',
+      },
+      {
+        nombre: 'Mirador de las Grandes Playas',
+        x: -30.5,
+        z: -1.2,
+        texto: 'Al sureste, las dunas blancas del Parque Natural de Corralejo: arena de conchas molidas que llega hasta la Montaña Roja.',
+        vista: 1.85,
+      },
+      {
+        nombre: 'Barcos a Lobos',
+        x: 10.75,
+        z: 9,
+        texto: 'De aquí salen los barcos al islote de Lobos, a unos dos kilómetros: un parque natural con faro y una montaña volcánica.',
+        vista: -3.04,
+      },
+      {
+        nombre: 'Muelle del ferry',
+        x: 18,
+        z: 14.5,
+        texto: 'De aquí salen los ferris a Playa Blanca, en Lanzarote, que se ve enfrente: unos trece kilómetros de mar por La Bocaina.',
+        vista: -1.7,
+      },
+      {
+        nombre: 'Punta del dique',
+        x: 18,
+        z: 28.4,
+        texto: 'El muro alto abriga el muelle del mar del norte. Desde aquí se ven Lanzarote, al otro lado de La Bocaina, y el islote de Lobos.',
+        vista: -2,
       },
     ],
   },

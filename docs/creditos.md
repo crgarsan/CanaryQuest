@@ -674,3 +674,25 @@ ninguna imagen al juego: las ortofotos y fotografías solo sirvieron de referenc
 - Palacio Insular (José Enrique Marrero Regalado, 1935–1940, reloj de la torre de 1950): [Wikipedia](https://en.wikipedia.org/wiki/Palacio_Insular_de_Tenerife) y el [Cabildo de Tenerife](https://www.tenerife.es/portalcabtfe/en/the-council-of-tenerife/la-institucion/la-sede).
 - Iglesia de la Concepción (cinco naves, torre de 1786): [Wikipedia](https://en.wikipedia.org/wiki/Iglesia_de_la_Concepci%C3%B3n_(Santa_Cruz_de_Tenerife)) y [inSpain](https://www.inspain.org/es/tenerife/santa-cruz-de-tenerife/iglesia-de-la-concepcion-en-santa-cruz/).
 - Muelle de Ribera como terminal de Fred. Olsen: [fredolsen.es](https://www.fredolsen.es/en/destinations/tenerife).
+
+## Corralejo (Fuerteventura)
+
+El pueblo 3D de Corralejo (`src/puerto/sitios/corralejo.ts`) se ha modelado
+para el juego con las piezas de la maqueta del puerto: el dique del ferry con su
+muro alto, la rampa y el ferry compartido (`src/puerto/sitios/ferry.ts`), la
+marina, el pantalán de los barcos de Lobos, el Muelle Chico con su playita, las
+estatuas del Monumento al Marinero y La mujer del pescador en la Avenida
+Marítima, la calle de la Iglesia con su vitrina de aperos en el suelo, la plaza
+Patricio Calero, la avenida Nuestra Señora del Carmen, un molino, la playa
+grande del sur y, al fondo, las dunas blancas del Parque Natural de Corralejo,
+la Montaña Roja, los volcanes de Bayuyo, el islote de Lobos con La Caldera y el
+faro de Martiño, y Lanzarote con Los Ajaches y Playa Blanca. No se ha copiado
+ninguna imagen al juego: las fotografías y ortofotos solo sirvieron de referencia.
+
+### Referencias del trazado de Corralejo
+
+- Ortofoto PNOA máxima actualidad © IGN y productores PNOA, [CC BY 4.0](https://www.scne.es/). Recortes del WMS consultados entre (−13.90, 28.69) y (−13.80, 28.77).
+- Posiciones de las playas, las calles peatonales, las plazas Patricio Calero y Félix Estévez, las estatuas del paseo, el molino y los diques: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, consultados con la API Overpass.
+- Historia del pueblo de pescadores, llegada del turismo en los años setenta, peatonalización de la calle principal y patrona: [Wikipedia, Corralejo (La Oliva)](https://es.wikipedia.org/wiki/Corralejo_(La_Oliva)). Conciertos de verano en la plaza Patricio Calero y el Muelle Chico como origen del pueblo: [Capture the Atlas](https://capturetheatlas.com/es/que-ver-en-corralejo/) (resultados de búsqueda). Barcos a Lobos y playas del pueblo: [Capture the Atlas](https://capturetheatlas.com/es/playas-en-corralejo).
+- Parque Natural de Corralejo (2.668,7 ha, arena organógena de conchas, hasta la Montaña Roja): [spain.info](https://www.spain.info/es/naturaleza/parque-natural-dunas-corralejo/).
+- Fotografías de referencia en Wikimedia Commons: calle de la Iglesia, calle del Muelle y muelle del ferry, de Frank Vincentz (CC BY-SA 3.0); costa y Lobos, de Matt Cannella (dominio público); Corralejo desde Bayuyo, de Andy Mitchell (CC BY-SA 2.0); Lanzarote y Lobos desde las Grandes Playas, de Rita Siklosi (CC BY-SA 4.0).

@@ -33,6 +33,7 @@ import { trazarPuertoDelRosario } from './sitios/puerto-del-rosario';
 import { trazarGarachico } from './sitios/garachico';
 import { trazarGigantes } from './sitios/gigantes';
 import { trazarSantaCruz } from './sitios/santa-cruz';
+import { trazarCorralejo } from './sitios/corralejo';
 
 /** Piezas del taller con las que se monta cualquier lugar: las usan los trazados de `sitios/`. */
 export interface Taller {
@@ -431,6 +432,7 @@ export function crearMaqueta(
   else if (plano.sitio === 'garachico') sitio = trazarGarachico(taller);
   else if (plano.sitio === 'gigantes') sitio = trazarGigantes(taller);
   else if (plano.sitio === 'santa-cruz') sitio = trazarSantaCruz(taller);
+  else if (plano.sitio === 'corralejo') sitio = trazarCorralejo(taller);
   else decorarCanales();
   // Lo que acompaña a un pueblo de orillas y canales: torres, toldos, puentes engalanados, costa.
   function decorarCanales() {
