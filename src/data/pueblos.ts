@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'canadas';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'canadas';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -1745,6 +1745,114 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         x: 4,
         z: 28.8,
         texto: 'En la cima se han hallado aras donde los antiguos gomeros quemaban ofrendas. Los arqueólogos creen que fue el gran santuario de la isla.',
+      },
+    ],
+  },
+  // Tenerife, Las Cañadas del Teide: el suelo de la caldera, a unos 2.100 metros, con los Roques de
+  // García, el Llano de Ucanca, el Parador y la ermita de las Nieves junto a la TF-21. Trazado sobre la
+  // ortofoto PNOA y OpenStreetMap, girado para que la cámara mire de entrada al Teide (−z apunta al
+  // nornoroeste) y comprimido: una unidad son unos 16 m. El Teide y Pico Viejo, a más de 4 km, se han
+  // acercado para que dominen la vista. Trazado en `sitios/canadas.ts`.
+  canadas: {
+    nombre: 'Las Cañadas del Teide',
+    isla: 'tenerife',
+    poi: 'canadas',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'canadas',
+      sinMar: true,
+      sinFaroles: true,
+      cumbre: true,
+      cuesta: { desnivel: 16, picado: 0.12 },
+      bruma: [80, 260],
+      foco: [4, -8],
+      palmeras: [],
+      suelos: [
+        { r: [-4, -3, 4, 3] }, // mirador de La Ruleta, junto a la rotonda
+        { r: [4, -1, 14, 3] }, // aparcamiento de los Roques, hasta la TF-21
+        { r: [14, -1, 30, 12] }, // explanada del Parador y de la ermita
+        { r: [3, -30, 6, -3] }, // sendero de los Roques, por el este
+        { r: [-14, -33, 6, -30] }, // recodo norte, al pie de las coladas
+        { r: [-14, -30, -11, 4], y: 0, y2: -3 }, // sendero del oeste, que baja junto a La Catedral
+        { r: [-24, 4, -8, 10], y: -3 }, // mirador del Llano de Ucanca
+        { r: [-8, 1, -4, 5], y: -3, y2: 0, eje: 'x' }, // escalones de vuelta a La Ruleta
+      ],
+      vallas: [
+        [-1.1, -1.6, 1.1, 0.6], // isleta de la rotonda
+        [5.3, -1, 6.7, -0.2], // coches aparcados
+        [7.8, -1, 9.2, -0.2],
+        [10.3, -1, 11.7, -0.2],
+        [19.6, -1, 29.4, 3.6], // Parador
+        [15.3, 5.8, 17.7, 9.2], // ermita de las Nieves
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 0, z: 2 },
+    rincones: [
+      {
+        nombre: 'Mirador de La Ruleta',
+        x: -2.5,
+        z: -2,
+        vista: -0.37,
+        texto: 'Tras los Roques de García se alza el Teide, el pico más alto de España, con más de 3.700 metros.',
+      },
+      {
+        nombre: 'Roque Cinchado',
+        x: 4.5,
+        z: -8,
+        vista: 0.1,
+        texto: 'Lo llaman Árbol de Piedra o Dedo de Dios. Su base, de roca más blanda, se gasta antes que la cabeza.',
+      },
+      {
+        nombre: 'Tajinastes rojos',
+        x: 4.5,
+        z: -20,
+        vista: -1.2,
+        texto: 'En primavera el tajinaste rojo levanta espigas de flores de hasta tres metros. Solo crece en las cumbres de Tenerife y La Palma.',
+      },
+      {
+        nombre: 'Coladas y Pico Viejo',
+        x: -6,
+        z: -31.5,
+        vista: 0.33,
+        texto: 'A la izquierda del Teide, Pico Viejo y su gran cráter. En 1798 se abrieron en su ladera las Narices del Teide.',
+      },
+      {
+        nombre: 'La Catedral',
+        x: -12.5,
+        z: -14,
+        vista: 1.57,
+        texto: 'La Catedral es el mayor de los Roques de García. Sus paredes verticales rematadas en agujas le dan el nombre.',
+      },
+      {
+        nombre: 'Llano de Ucanca',
+        x: -20,
+        z: 7,
+        vista: 1.77,
+        texto: 'Una llanura de arena y grava que el agua arrastra desde las paredes de la caldera. Tras las lluvias fuertes puede encharcarse.',
+      },
+      {
+        nombre: 'Carretera TF-21',
+        x: 13,
+        z: 1,
+        vista: -0.76,
+        texto: 'La TF-21 cruza Las Cañadas. Hacia el norte sube a la base del teleférico, que lleva casi hasta la cima del Teide.',
+      },
+      {
+        nombre: 'Parador de Las Cañadas',
+        x: 24,
+        z: 6,
+        vista: 0,
+        texto: 'El Parador es el único hotel dentro del parque nacional. A su lado, el centro de visitantes de Cañada Blanca.',
+      },
+      {
+        nombre: 'Ermita de las Nieves',
+        x: 16.5,
+        z: 10.5,
+        vista: 0,
+        texto: 'Pequeña ermita de una sola nave, dedicada a la Virgen de las Nieves. Se tiene por el templo a más altura de España.',
       },
     ],
   },

@@ -182,6 +182,10 @@ export const VISITAS = {
     nombre: 'Parque Nacional de Garajonay', zona: 'Cumbre · La Gomera',
     descripcion: 'Camina por la laurisilva entre musgo y niebla, de la Laguna Grande al Alto de Garajonay.',
   },
+  canadas: {
+    nombre: 'Las Cañadas del Teide', zona: 'Parque Nacional del Teide · Tenerife',
+    descripcion: 'Rodea los Roques de García al pie del Teide y baja al Llano de Ucanca, entre coladas negras y tajinastes rojos.',
+  },
 };
 
 /** Portada y pantalla de carga. */
