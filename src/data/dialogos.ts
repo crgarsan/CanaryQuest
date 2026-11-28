@@ -242,3 +242,12 @@ export const PORTADA = {
   error: 'No se pudo cargar',
   cargando: 'Cargando',
 };
+
+/** Selector para saltar a cualquier lugar 3D. */
+export const LUGARES = {
+  boton: 'Lugares',
+  ver: 'Ver los lugares',
+  titulo: 'Elige un lugar',
+  intro: 'Salta a cualquier rincón de las islas.',
+  cerrar: 'Cerrar',
+};

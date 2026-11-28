@@ -141,3 +141,21 @@
     animation: none;
   }
 }
+.portada-lugares {
+  margin-top: 16px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff0ce;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #fff0ce88;
+  padding: 4px 2px;
+  cursor: pointer;
+  text-shadow: 0 1px 6px #0b2a30;
+}
+.portada-lugares:hover,
+.portada-lugares:focus-visible {
+  color: #f2c45a;
+  border-color: #f2c45a;
+  outline: none;
+}

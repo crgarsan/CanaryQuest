@@ -1,0 +1,67 @@
+dialog.lugares {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px clamp(16px, 4vw, 30px) 26px;
+  border: 1px solid #f8efd25e;
+  border-radius: 22px;
+  background: #143e44f2;
+  color: #fff9eb;
+  font:
+    500 15px/1.4 'Avenir Next',
+    'Trebuchet MS',
+    sans-serif;
+  box-shadow: 0 24px 60px #0b2a3099;
+}
+dialog.lugares::backdrop {
+  background: #0b2a30a8;
+  backdrop-filter: blur(3px);
+}
+dialog.lugares header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+dialog.lugares h2 {
+  margin: 0;
+  font: 600 30px/1.1 Georgia, serif;
+}
+dialog.lugares header p {
+  margin: 4px 0 0;
+  opacity: 0.8;
+}
+dialog.lugares h3 {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f2c45a;
+}
+dialog.lugares section div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+dialog.lugares button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid #f8efd25e;
+  background: #0b2a3080;
+}
+dialog.lugares section button:hover,
+dialog.lugares section button:focus-visible {
+  background: #fff0ce;
+  color: #143e44;
+  outline: none;
+}
+dialog.lugares .lugares-cerrar {
+  width: 42px;
+  padding: 0;
+  flex: none;
+}

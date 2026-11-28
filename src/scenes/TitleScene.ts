@@ -5,6 +5,8 @@ import { ISLAS } from '../data/islas';
 import { PORTADA as t } from '../data/dialogos';
 import { Musica } from '../sistemas/Musica';
 import { iniciarOrquestador } from '../sistemas/Orquestador';
+import { LUGARES } from '../data/dialogos';
+import { abrirLugares } from '../lugares';
 import './portada.css';
 
 /** Lugares que lucen de fondo en la portada: cada visita, uno al azar. */
@@ -53,6 +55,7 @@ export class TitleScene extends Phaser.Scene {
         <h1><span class="rosa" aria-hidden="true">✥</span>${t.marca}</h1>
         <p class="portada-lema">${t.lema}</p>
         <nav>${opciones.map((o, i) => `<button data-i="${i}">${o}</button>`).join('')}</nav>
+        <button class="portada-lugares">${LUGARES.ver} →</button>
       </div>
       <footer>
         <p class="portada-lugar" hidden>${t.desde}: <b>${lugar.nombre}</b> · ${ISLAS[lugar.isla].nombre}</p>
@@ -70,6 +73,7 @@ export class TitleScene extends Phaser.Scene {
       b.addEventListener('click', () => this.elegir(i));
     });
     this.seleccionar(0);
+    portada.querySelector('.portada-lugares')!.addEventListener('click', abrirLugares);
 
     const sonido = portada.querySelector<HTMLButtonElement>('.portada-sonido')!;
     const pintarSonido = () => {

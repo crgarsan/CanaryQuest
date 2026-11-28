@@ -1,8 +1,7 @@
 import type Phaser from 'phaser';
 import { ISLAS, type IslaId } from '../data/islas';
 import { PUEBLOS } from '../data/pueblos';
-import { iniciarOrquestador } from '../sistemas/Orquestador';
-import { SaveManager } from '../sistemas/SaveManager';
+import { irA } from '../sistemas/saltar';
 
 /** Mapas de detalle en tiles y la isla desde la que se entra a cada uno. */
 const MAPAS: [string, IslaId][] = [
@@ -15,30 +14,11 @@ const MAPAS: [string, IslaId][] = [
   ['betancuria', 'fuerteventura'],
 ];
 
-/** Escenas que necesitan el HUD de Phaser; las vistas 3D lo duermen ellas mismas. */
-const CON_HUD = new Set(['Island', 'Detail', 'TravelMap']);
-
 /**
  * Salta a cualquier localización sin pasar por el juego: para desarrollo y pruebas.
  * También queda en `window.irA(escena, datos)` para los agentes.
  */
 export function montarMenu(game: Phaser.Game): void {
-  function irA(escena: string, datos: object): void {
-    // Mientras se cargan los recursos no hay adónde saltar.
-    if (game.scene.isActive('Boot') || game.scene.isActive('Preload')) return;
-    // Desde el título aún no hay partida ni orquestador.
-    if (!game.registry.get('partida')) {
-      game.registry.set('partida', SaveManager.cargar() ?? SaveManager.nueva());
-      iniciarOrquestador(game);
-    }
-    for (const s of game.scene.getScenes(true)) if (s.scene.key !== 'UI') game.scene.stop(s.scene.key);
-    if (CON_HUD.has(escena)) {
-      if (game.scene.isSleeping('UI')) game.scene.wake('UI');
-      else if (!game.scene.isActive('UI')) game.scene.run('UI');
-    }
-    game.scene.start(escena, datos);
-  }
-
   const destinos: Record<string, [string, () => void][]> = {
     'Pueblos 3D': Object.entries(PUEBLOS).map(([id, p]) => [p.nombre, () => irA('Puerto', { pueblo: id })]),
     Islas: Object.values(ISLAS).map((i) => [i.nombre, () => irA('Island', { islaId: i.id })]),

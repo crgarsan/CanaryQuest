@@ -12,12 +12,13 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { PUERTO as t, PASEO as guia } from '../data/dialogos';
+import { LUGARES, PUERTO as t, PASEO as guia } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
 import { crearInterior, sueloInterior } from './interior';
 import { CURSOR, type Gesto } from '../cursores';
+import { abrirLugares } from '../lugares';
 import './puerto.css';
 
 export async function abrirPuerto(
@@ -45,7 +46,7 @@ export async function abrirPuerto(
   const root = document.createElement('section');
   root.className = escaparate ? 'puerto escaparate' : 'puerto';
   root.innerHTML = `<header><div class="marca"><span class="rosa" aria-hidden="true">✥</span>${t.marca}</div>
-    <div class="acciones"><button data-accion="luz" aria-label="${t.luz}">☀ ${t.dia}</button><button data-accion="mapa">${t.mapa} ↗</button>
+    <div class="acciones"><button data-accion="luz" aria-label="${t.luz}">☀ ${t.dia}</button><button data-accion="lugares">${LUGARES.boton}</button><button data-accion="mapa">${t.mapa} ↗</button>
     <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div></header>
     <aside><small>${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
@@ -418,6 +419,9 @@ export async function abrirPuerto(
           break;
         case 'mapa':
           salir();
+          break;
+        case 'lugares':
+          abrirLugares();
           break;
         case 'luz': {
           destinoLuz = 1 - destinoLuz;
