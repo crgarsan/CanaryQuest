@@ -26,6 +26,7 @@ export const SITIOS = {
   canadas: { isla: 'tenerife', carta: proyectarLugar(geografia.tenerife.canadas) },
   pajara: { isla: 'fuerteventura', carta: proyectarLugar(geografia.fuerteventura.pajara) },
   garachico: { isla: 'tenerife', carta: proyectarLugar(geografia.tenerife.garachico) },
+  'los-gigantes': { isla: 'tenerife', carta: proyectarLugar(geografia.tenerife['los-gigantes']) },
 } as const;
 export type Sitio = keyof typeof SITIOS;
 

@@ -632,3 +632,24 @@ no están en el repositorio.
 - Erupción del 5 de mayo de 1706 (volcán de Trevejo, el puerto sepultado, sin víctimas), El Caletón y el Roque: [Garachico, Wikipedia](https://es.wikipedia.org/wiki/Garachico).
 - Santa Ana (hacia 1520, rehecha tras 1706, Cristo de caña de maíz), San Francisco (1524, dos claustros de tea, Casa de la Cultura), la Puerta de Tierra y su lagar, el Roque y la espadaña del castillo: [La Maleta Inquieta](https://lamaletainquieta.com/garachico/) e [Iglesia de Santa Ana, Wikipedia](https://es.wikipedia.org/wiki/Iglesia_de_Santa_Ana_(Garachico)).
 - Plaza de la Libertad (laureles de Indias y estatua de Simón Bolívar): [Lonely Planet](https://www.lonelyplanet.com/points-of-interest/plaza-de-la-libertad/1614933) y [Los Pueblos Más Bonitos de España](https://lospueblosmasbonitosdeespana.org/pueblos/garachico/pois/plaza-de-la-libertad?lang=en).
+
+
+## Los Gigantes
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/gigantes.ts`, sin
+assets nuevos. El trazado sigue la ortofoto PNOA a unos 7 m por unidad, girado
+135° para que el mar abierto del noroeste quede delante: la dársena con sus
+pantalanes, el dique con su escollera de bloques y el espigón de la gasolinera,
+el muelle de las excursiones, el edificio de soportales y tejas rojas que cierra
+la dársena, la playa de Los Guíos, el pueblo de apartamentos blancos en terrazas
+y el gran bloque escalonado contra el escarpe. Los acantilados son una pared de
+coladas por capas de unos 30 a 62 unidades (de 210 a 430 m a escala de planta,
+por debajo de los 300–600 m reales para que quepan en el encuadre), que dobla mar
+adentro hacia el norte, más comprimida que en la realidad. La Gomera asoma en el
+horizonte del oeste. Los recortes PNOA, de (−16.856, 28.240) a (−16.826, 28.270),
+se usaron solo como consulta y no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://www.scne.es/).
+- Acantilados de Los Gigantes (basalto, entre 300 y más de 600 m, el nombre guanche de «Muralla del Infierno» o «del Diablo», los barrancos que acaban en calas): [Wikipedia](https://es.wikipedia.org/wiki/Acantilados_de_Los_Gigantes).
+- Playa de Los Guíos (arena negra y rocas, junto al dique que cierra el puerto deportivo): [Spain.info](https://www.spain.info/es/playa/guios/) y [Canarias Lovers](https://canarias-lovers.com/es/mejores-playas-los-gigantes-tenerife).
+- Excursiones de avistamiento de cetáceos desde el puerto: [Capture the Atlas](https://capturetheatlas.com/es/los-gigantes-tenerife/).

@@ -210,6 +210,10 @@ export const VISITAS = {
     nombre: 'Garachico', zona: 'Isla Baja · Tenerife',
     descripcion: 'Del castillo de San Miguel y las piscinas de El Caletón, pasea hasta la plaza de la Libertad entre casas de balcones de madera.',
   },
+  'los-gigantes': {
+    nombre: 'Los Gigantes', zona: 'Santiago del Teide · Tenerife',
+    descripcion: 'Pasea por el puerto deportivo hasta la playa de arena negra, al pie de unos acantilados de cientos de metros.',
+  },
 };
 
 /** Portada y pantalla de carga. */

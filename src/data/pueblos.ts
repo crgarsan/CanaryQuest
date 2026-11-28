@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -2558,6 +2558,99 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: -32.4,
         texto: 'El 5 de mayo de 1706 bajaron por este risco las coladas del volcán de Trevejo. Sepultaron el puerto y buena parte de la villa; no murió nadie.',
         vista: 0.6,
+      },
+    ],
+  },
+  // Tenerife, costa oeste. Puerto deportivo de Los Gigantes trazado sobre la ortofoto PNOA y girado para
+  // que el mar abierto del noroeste quede delante (+z): el nordeste real apunta a −x y el suroeste a +x.
+  // A la izquierda, la playa de Los Guíos y los acantilados; en medio, la dársena; detrás, el pueblo.
+  // Trazado en `sitios/gigantes.ts`.
+  'los-gigantes': {
+    nombre: 'Los Gigantes',
+    isla: 'tenerife',
+    municipio: 'Santiago del Teide',
+    poi: 'los-gigantes',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'gigantes',
+      estilo: 'blanca',
+      // El océano abierto, con La Gomera, queda al oeste: delante y a la derecha.
+      marAbierto: 0.6,
+      bruma: [60, 200],
+      foco: [-8, 2],
+      palmeras: [
+        [-10, -2.6, 4.4],
+        [-4, -2.6, 3.8],
+        [7, -2.6, 4.6],
+        [13, -2.6, 4],
+        [17, -1.5, 4.8],
+        [20.5, 2.5, 4.2],
+        [21.5, -2, 3.8],
+      ],
+      suelos: [
+        { r: [-15, -3.2, 15.5, 2.5] }, // paseo del puerto, ante los soportales
+        { r: [-15, 2.5, -11.5, 17.5] }, // muelle de las excursiones
+        { r: [12, 2.5, 15.5, 20.5] }, // muelle de poniente
+        { r: [-21, 20.5, 15.5, 23.5] }, // dique
+        { r: [-24, 19.5, -21, 24] }, // morro del dique
+        { r: [-24, -6.5, -15, -2] }, // arena seca de la playa de Los Guíos
+        { r: [-24, -2, -15, 1.5], y: 0, y2: -0.7 }, // la arena que baja a la orilla
+        { r: [15.5, -3.2, 22, 3.5] }, // explanada de poniente
+        { r: [1.5, -8.5, 5, -3.2] }, // pasaje entre los soportales
+        { r: [1.5, -24, 5, -8.5], y: 4.5, y2: 0 }, // calle que sube entre los apartamentos
+        { r: [-6, -28, 12, -24], y: 4.5 }, // calle alta, ante las terrazas
+      ],
+      vallas: [
+        [-15.3, -2, -15, 1.5], // muro del paseo: la arena queda más baja
+      ],
+    },
+    salidas: {},
+    casas: [
+      casa('Taquilla de las excursiones', -13.2, -4.6, 3, 2.4, 2.4, '#1f6f9a'),
+      casa('Bar de la playa', -20, -8.2, 3.6, 2.6, 2.4, '#2a7f8c'),
+    ],
+    inicio: { x: -11, z: 0.5 },
+    rincones: [
+      {
+        nombre: 'Playa de Los Guíos',
+        x: -19.5,
+        z: -3,
+        texto: 'Una playa pequeña de arena negra entre el dique del puerto y el pie del acantilado.',
+        vista: 1.2,
+      },
+      {
+        nombre: 'Acantilados de Los Gigantes',
+        x: -22.5,
+        z: 21.8,
+        texto: 'Paredes de basalto de 300 a más de 600 metros caen a pico al mar. Se cuenta que los guanches las llamaban Muralla del Infierno.',
+        vista: 1.9,
+      },
+      {
+        nombre: 'Muelle de las excursiones',
+        x: -13.2,
+        z: 13,
+        texto: 'De aquí salen los barcos que van a ver calderones y delfines, que viven todo el año frente a esta costa.',
+      },
+      {
+        nombre: 'Dique del puerto',
+        x: 4,
+        z: 22,
+        texto: 'Bloques de hormigón frenan el oleaje del Atlántico. Los días claros se ve La Gomera al oeste, sobre el mar.',
+        vista: -1.57,
+      },
+      {
+        nombre: 'Soportales del puerto',
+        x: 3.25,
+        z: -5.5,
+        texto: 'Tiendas y restaurantes bajo los tejados rojos del edificio que cierra la dársena.',
+      },
+      {
+        nombre: 'Calle alta',
+        x: 3,
+        z: -26,
+        texto: 'Los bloques de apartamentos blancos suben en terrazas por la ladera, entre el acantilado y el mar.',
+        vista: 0.4,
       },
     ],
   },
