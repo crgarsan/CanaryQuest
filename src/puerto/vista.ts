@@ -201,11 +201,21 @@ export async function abrirPuerto(
     alLlegar: (() => void) | undefined,
     quienHabla = t.pastor,
     dialogo: string[] = [],
-    finDialogo: (() => void) | undefined;
+    finDialogo: (() => void) | undefined,
+    /** Dónde está quien habla: su diálogo sale en un bocadillo encima. Sin él, en el panel. */
+    hablante: T.Vector3 | undefined,
+    /** El último personaje de rincón al que se ha ido a ver. */
+    npcRincon: T.Vector3 | undefined;
   const centro = new T.Vector3(0, 2.2, -1.9);
   const accion = root.querySelector<HTMLButtonElement>('[data-accion="accion"]')!;
   const parrafo = root.querySelector('article p')!,
     titulo = root.querySelector('h2')!;
+  const bocadillo = document.createElement('div');
+  bocadillo.className = 'bocadillo';
+  bocadillo.hidden = true;
+  bocadillo.innerHTML = '<small></small><p></p><span aria-hidden="true">▸</span>';
+  root.append(bocadillo);
+  bocadillo.addEventListener('click', () => interactuar(), opts);
   let casaActual: CasaPuerto | undefined,
     puntoRetorno: PuntoPuerto = { x: 0, z: 0 };
   const nombre = root.querySelector('h1')!,
@@ -279,6 +289,7 @@ export async function abrirPuerto(
     if (r.vista !== undefined) giroRincon = angulo + Math.atan2(Math.sin(r.vista - angulo), Math.cos(r.vista - angulo));
     // Su personaje responde con sus propias líneas; un punto de misión cuenta al cerrar el texto.
     const { npc, poi } = r;
+    npcRincon = npc ? new T.Vector3(r.x, 0, r.z) : undefined;
     if (npc) avisar?.('npc-hablar', { npc });
     else if (poi)
       finDialogo = () => {
@@ -338,7 +349,15 @@ export async function abrirPuerto(
     }, -1);
   function refrescar() {
     const i = cercano();
-    titulo.textContent = dialogo.length
+    if (!dialogo.length) hablante = undefined;
+    const enBocadillo = !!hablante;
+    bocadillo.hidden = !enBocadillo;
+    if (enBocadillo) {
+      bocadillo.querySelector('small')!.textContent = quienHabla;
+      bocadillo.querySelector('p')!.textContent = dialogo[0];
+      bocadillo.querySelector('span')!.hidden = dialogo.length < 2;
+    }
+    titulo.textContent = dialogo.length && !enBocadillo
       ? quienHabla
       : casaActual
         ? casaActual.nombre
@@ -348,7 +367,7 @@ export async function abrirPuerto(
             ? barrio.nombre
             : guia.muelle;
     parrafo.textContent =
-      dialogo[0] ??
+      (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
         ? guia.enCasa
         : pastor.visible
@@ -380,6 +399,13 @@ export async function abrirPuerto(
     const l = lugares[i];
     if (cercano() === i) l.activar();
     else ir(l.punto, l.activar);
+  }
+  function cerrarDialogo() {
+    dialogo = [];
+    const fin = finDialogo;
+    finDialogo = undefined;
+    fin?.();
+    refrescar();
   }
   function interactuar() {
     if (dialogo.length) {
@@ -548,7 +574,9 @@ export async function abrirPuerto(
   canvas.addEventListener(
     'pointerup',
     (e) => {
-      if (!canvas.hasPointerCapture(e.pointerId) || arrastre || dialogo.length) return;
+      if (!canvas.hasPointerCapture(e.pointerId) || arrastre) return;
+      // Tocar fuera del diálogo lo cierra del todo; no se retoma.
+      if (dialogo.length) return cerrarDialogo();
       apuntar(e).hacer?.();
     },
     opts,
@@ -681,6 +709,13 @@ export async function abrirPuerto(
     );
     camara.lookAt(centro);
     renderer.render(escena, camara);
+    if (hablante && !bocadillo.hidden) {
+      const p = hablante.clone().setY(hablante.y + 2.3).project(camara);
+      const ancho = root.clientWidth,
+        alto = root.clientHeight;
+      bocadillo.style.left = `${Math.min(ancho - 170, Math.max(170, ((p.x + 1) / 2) * ancho))}px`;
+      bocadillo.style.top = `${Math.min(alto - 40, Math.max(120, ((1 - p.y) / 2) * alto))}px`;
+    }
     animacion = requestAnimationFrame(frame);
   }
   animacion = requestAnimationFrame(frame);
@@ -690,6 +725,11 @@ export async function abrirPuerto(
       alLlegar = undefined;
       // Fuera de Mogán habla quien espera en el rincón, que ya da nombre al panel.
       quienHabla = casaActual?.anfitrion?.nombre ?? (pastor.visible ? t.pastor : quienHabla);
+      hablante = casaActual
+        ? undefined
+        : pastor.visible && pos.distanceTo(pastor.position) < 3
+          ? pastor.position.clone()
+          : npcRincon?.clone();
       dialogo = [...lineas];
       finDialogo = alTerminar;
       refrescar();

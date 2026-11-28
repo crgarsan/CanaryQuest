@@ -1,118 +1,74 @@
-/** Textos de diálogo, en español canario suave. Clave → líneas. */
+/**
+ * Textos de diálogo. Breves: una o dos líneas por personaje.
+ * Castellano normal y, como mucho, algún canarismo documentado (Diccionario básico de canarismos
+ * de la Academia Canaria de la Lengua); nada de muletillas inventadas ni tópicos.
+ */
 export const DIALOGOS: Record<string, string[]> = {
   'pastor-encargo': [
-    '¡Chacho! Menos mal que apareces, mi niño.',
-    'Se me han escapado tres cabras por las dunas de Maspalomas.',
-    'Y hay una alimaña rondando que las tiene asustadas…',
-    'Tráeme las tres cabras y espántame ese bicho, ¿va?',
+    'Se me escaparon tres cabras por las dunas de Maspalomas, y anda un bicho asustándolas.',
+    '¿Me las traes y espantas al bicho?',
   ],
-  'pastor-en-curso-cabras': [
-    '¿Ya las tienes? Las cabras, mi niño, las cabras…',
-    'Andan por las dunas de Maspalomas, al sur. Entra en el sitio marcado en el mapa.',
-  ],
-  'pastor-en-curso-alimana': [
-    '¡Ya casi lo tienes! Ahora espántame esa alimaña que ronda las dunas.',
-    'Con la espada, mi niño: pulsa ESPACIO o el botón de ataque.',
-    '¿Que no tienes espada? Sube a la cumbre, que la abuela de la casa-cueva guarda una.',
-  ],
+  'pastor-en-curso-cabras': ['Las cabras siguen por las dunas de Maspalomas, al sur.'],
+  'pastor-en-curso-alimana': ['Ya solo falta espantar al bicho de las dunas.'],
   'pastor-gracias': [
-    '¡Mis niñas! Sanas y salvas. De buena gana te daría un queso…',
-    'Pero mejor te doy esto: el símbolo guanche de Gran Canaria.',
-    'Dicen que reuniendo los ocho símbolos despierta el espíritu del Teide…',
-    'Búscate un barco en el puerto o un avión de Binter, ¡y suerte!',
+    '¡Mis cabras! Toma, el símbolo guanche de Gran Canaria.',
+    'Con los ocho, dicen, despierta el espíritu del Teide.',
   ],
-  'pastor-completada': [
-    'Gracias de nuevo, mi niño. Las cabras están más gordas que nunca.',
-  ],
+  'pastor-completada': ['Las cabras están mejor que nunca. Gracias, mi niño.'],
   'abuela-encargo': [
-    '¡Ay, mi niño! Es peligroso ir solo por el pinar… Toma, coge esto.',
-    'En ese cofre guardaba mi difunto la espada de cuando era cabrero.',
-    'Unas culebras reales se han colado en la cumbre. Vinieron de fuera y se están comiendo los lagartos.',
-    'Espántame cinco de esas bichas y vuelve, que te hago un regalito.',
+    'Unas culebras reales se están comiendo los lagartos de la cumbre.',
+    'En ese cofre está la espada de mi difunto. Espántame cinco.',
   ],
-  'alimanas-del-pinar-en-curso': [
-    'Las culebras andan por el pinar, entre los pinos y la presa.',
-    'Si no has cogido la espada, está en el cofre de aquí al lado, mi niño.',
-  ],
+  'alimanas-del-pinar-en-curso': ['Las culebras andan por el pinar, entre los pinos y la presa.'],
   'abuela-gracias': [
-    '¡Qué valiente! Los lagartos de la cumbre te lo agradecen.',
-    'La culebra real es una especie invasora: en Gran Canaria se la caza para salvar la fauna de aquí.',
-    'Toma, un trocito de mi corazón… ¡Ahora aguantarás más golpes!',
+    'La culebra real vino de fuera; aquí se la caza para salvar a los lagartos.',
+    'Toma, un corazón más: aguantarás más golpes.',
   ],
-  'alimanas-del-pinar-completada': [
-    'Pasa cuando quieras, mi niño. Siempre hay gofio para ti.',
-  ],
-  'cofre-espada': [
-    '¡Has conseguido la ESPADA DEL CABRERO!',
-    'Pulsa ESPACIO (o el botón de ataque) para dar tajos.',
-  ],
+  'alimanas-del-pinar-completada': ['Pasa cuando quieras, que siempre hay gofio.'],
+  'cofre-espada': ['¡La espada del cabrero! ESPACIO para dar tajos.'],
   // Lanzarote — El agua de los Jameos
   'guardiana-encargo': [
-    'Bienvenido a los Jameos del Agua, el tubo volcánico que César Manrique convirtió en arte.',
-    'En este lago vive el jameíto, un cangrejito ciego y blanco que no existe en ningún otro lugar del mundo.',
-    'Necesito que lleves un poco de su agua al cráter de Timanfaya. El volcán y el mar tienen que volver a saludarse.',
-    'Está en el cofre del fondo. ¡Y ni se te ocurra tirar monedas al lago, que los jameítos se mueren!',
+    'En este lago vive el jameíto, un cangrejo ciego que solo existe aquí.',
+    'Lleva un poco de su agua al cráter de Timanfaya. Está en el cofre del fondo.',
   ],
-  'agua-de-los-jameos-en-curso': [
-    'Lleva el agua al cráter de Timanfaya, en las Montañas del Fuego. Sigue la Ruta de los Volcanes.',
-    'Cuidado con la lava… y con los murciélagos.',
-  ],
-  'cofre-agua-jameos': ['¡Has conseguido AGUA DE LOS JAMEOS!', 'Huele a mar y a volcán.'],
+  'agua-de-los-jameos-en-curso': ['Lleva el agua al cráter de Timanfaya, en las Montañas del Fuego.'],
+  'cofre-agua-jameos': ['¡Agua de los Jameos! Huele a mar y a volcán.'],
   'agua-de-los-jameos-fin': [
-    'Viertes el agua en el cráter… ¡FSSSSSHH! Sale un chorro de vapor, como un géiser.',
-    'En Timanfaya, a pocos metros del suelo, la tierra está a más de 400 grados.',
-    '¡Has conseguido el símbolo guanche de Lanzarote!',
+    'El agua cae en el cráter y sale un chorro de vapor: ahí abajo hay más de 400 grados.',
+    '¡El símbolo guanche de Lanzarote!',
   ],
-  'agua-de-los-jameos-completada': ['Los jameítos y el volcán te dan las gracias.'],
+  'agua-de-los-jameos-completada': ['El volcán y el lago quedan en paz.'],
 
   // La Gomera — El silbo del bosque
   'silbo-leccion-1': [
-    '¡Fiiiu-fiu! Así saludamos en La Gomera. Es el silbo gomero.',
-    'Es un idioma silbado: se usaba para hablar de barranco a barranco, a kilómetros de distancia.',
-    'La UNESCO lo declaró Patrimonio de la Humanidad. Háblame otra vez y te enseño la segunda lección.',
+    'Esto es el silbo gomero: un idioma silbado para hablar de barranco a barranco.',
+    'Vuelve a hablarme y te enseño la segunda lección.',
   ],
   'silbo-leccion-2': [
-    'Con los dedos en la boca, el silbo cambia el tono para imitar las vocales: agudo, grave…',
-    'Ahora ve al corazón de Garajonay, al norte, y silba. El bosque te responderá.',
-    'Garajonay es laurisilva: un bosque de laureles que cubría Europa hace millones de años.',
+    'El tono sube y baja para imitar las vocales.',
+    'Ve al corazón del bosque, al norte, y silba.',
   ],
-  'silbo-del-bosque-en-curso': ['Sigue el sendero hacia el norte, hasta el corazón del bosque. ¡Fiiiu!'],
+  'silbo-del-bosque-en-curso': ['Sigue el sendero al norte, hasta el corazón del bosque.'],
   'silbo-del-bosque-fin': [
-    'Silbas en el corazón de Garajonay… y la niebla te devuelve el silbido, barranco a barranco.',
-    'La humedad del alisio que se queda en las hojas es la que da vida a este bosque.',
-    '¡Has conseguido el símbolo guanche de La Gomera!',
+    'Silbas, y la niebla te devuelve el silbido.',
+    '¡El símbolo guanche de La Gomera!',
   ],
-  'silbo-del-bosque-completada': ['Ya silbas casi como un gomero. ¡Fiu-fiu!'],
+  'silbo-del-bosque-completada': ['Ya silbas casi como un gomero.'],
 
   // Fuerteventura — El queso majorero robado
   'quesera-encargo': [
-    '¡Ay, mi niño! Me han robado los quesos majoreros que llevaba a Betancuria.',
-    'Queso de cabra majorera, con denominación de origen… ¡el mejor de Canarias!',
-    'Un cabrero de por el camino del este vio algo. Pregúntale.',
+    'Me robaron los quesos majoreros que llevaba a Betancuria.',
+    'Un cabrero del camino del este vio algo. Pregúntale.',
   ],
-  'testigo-pista': [
-    'Sí, vi a unos tipos verdes corriendo con quesos hacia Betancuria, la villa del norte.',
-    'Betancuria fue la primera capital de Canarias, fundada en 1404. ¡Y ahora es guarida de ladrones!',
-  ],
-  'queso-majorero-en-curso': [
-    'Mis quesos… Ve a Betancuria, al norte, y dale un escarmiento a esos ladrones.',
-  ],
-  'quesera-gracias': [
-    '¡Mis quesos! Con su pimentón y su gofio, como Dios manda.',
-    'Toma, llévate el símbolo guanche de Fuerteventura. Te lo has ganado.',
-  ],
-  'queso-majorero-completada': ['¿Un trocito de queso majorero? ¡Invita la casa!'],
+  'testigo-pista': ['Vi a unos tipos corriendo con quesos hacia Betancuria, al norte.'],
+  'queso-majorero-en-curso': ['Mis quesos están en Betancuria, al norte.'],
+  'quesera-gracias': ['¡Mis quesos! Toma, el símbolo guanche de Fuerteventura.'],
+  'queso-majorero-completada': ['¿Un trocito de queso? Invita la casa.'],
 
-  'proximamente': [
-    'Esta isla estará disponible próximamente.',
-    'Vuelve a Gran Canaria, ¡que allí hay faena!',
-  ],
+  'proximamente': ['Esta isla llegará pronto.'],
   'comico-chistera': [
-    '¡Buenas noches, La Isleta! ¿Cómo estamos?',
-    'Dicen que en Canarias hay ocho islas… y en el escenario, un solo chiste bueno cada media hora.',
-    '¿Viniste en Binter o en ferry? Da igual: el chiste del retraso es el mismo en los dos.',
-    'Si ves un pastor buscando cabras por las dunas… dile que aquí el único que se pierde soy yo entre mis chistes.',
-    '¡Gracias, La Chistera! Propina en aplausos, porfa.',
+    '¿Vinieron en Binter o en barco? Da igual: el chiste del retraso es el mismo.',
+    '¡Gracias, Chistera! La propina, en aplausos.',
   ],
 };
 
@@ -137,7 +93,7 @@ export const AYUDA: string[] = [
 export const PUERTO = {
   titulo: 'Puerto de Mogán', lugar: 'Gran Canaria', marca: 'CanaryQuest',
   jornada: 'Diario de viaje', encargo: 'El rebaño del Roque Nublo',
-  buscar: 'Busca al pastor junto al puente.', acercar: 'Acercarse al pastor',
+  buscar: 'El pastor espera junto al puente.', acercar: 'Acercarse al pastor',
   hablar: 'Hablar con el pastor', pastor: 'El pastor', seguir: 'Continuar', cerrar: 'Cerrar',
   objetivo: 'Encuentra las cabras en las dunas de Maspalomas.',
   alimana: 'Espanta a la alimaña de las dunas.', entrega: 'Vuelve a hablar con el pastor.', completada: 'Has reunido al rebaño.',

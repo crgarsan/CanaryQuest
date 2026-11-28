@@ -247,3 +247,48 @@
 .puerto.escaparate canvas {
   pointer-events: none;
 }
+
+/* Bocadillo sobre quien habla, como en una aventura gráfica. */
+.puerto .bocadillo {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 10px 14px 12px;
+  border-radius: 16px;
+  background: #fff9eb;
+  color: #143e44;
+  box-shadow: 0 10px 28px #0b2a3070;
+  cursor: pointer;
+}
+.puerto .bocadillo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  margin-left: -9px;
+  border: 9px solid transparent;
+  border-bottom: 0;
+  border-top-color: #fff9eb;
+}
+.puerto .bocadillo small {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b0702a;
+}
+.puerto .bocadillo p {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.puerto .bocadillo span {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  font-size: 12px;
+  color: #b0702a;
+}
