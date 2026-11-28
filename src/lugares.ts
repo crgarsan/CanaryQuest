@@ -5,7 +5,7 @@ import { irA } from './sistemas/saltar';
 import './lugares.css';
 
 /** Ventana con todos los lugares 3D por isla: un toque y se salta allí. */
-export function abrirLugares(): void {
+export function abrirLugares(): HTMLDialogElement {
   document.querySelector('dialog.lugares')?.remove();
   const ventana = document.createElement('dialog');
   ventana.className = 'lugares';
@@ -39,4 +39,5 @@ export function abrirLugares(): void {
   ventana.addEventListener('close', () => ventana.remove());
   document.body.append(ventana);
   ventana.showModal();
+  return ventana;
 }

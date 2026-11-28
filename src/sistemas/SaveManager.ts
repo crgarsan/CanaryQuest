@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import type { ProgresoTramo } from './TramoCanario';
 
 export interface EstadoMision {
   estado: 'pendiente' | 'activa' | 'completada';
@@ -14,6 +15,7 @@ export interface Partida {
   pueblo?: Pueblo;
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
+  tramoCanario?: ProgresoTramo;
   inventario: string[];
   corazones: number;
 }

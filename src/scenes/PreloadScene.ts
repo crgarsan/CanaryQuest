@@ -114,6 +114,7 @@ export class PreloadScene extends Phaser.Scene {
     }
     this.registry.set('partida', SaveManager.nueva());
     iniciarOrquestador(this.game);
+    document.getElementById('carga')?.remove();
     this.scene.start('Puerto');
   }
 

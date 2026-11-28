@@ -11,13 +11,16 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { LUGARES, PUERTO as t, PASEO as guia } from '../data/dialogos';
+import { LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
 import { crearInterior, sueloInterior } from './interior';
 import { CURSOR, type Gesto } from '../cursores';
 import { abrirLugares } from '../lugares';
+import type { Partida } from '../sistemas/SaveManager';
+import { esLugarTramo } from '../sistemas/TramoCanario';
+import { crearVistaTramo } from './tramo/vista';
 import './puerto.css';
 
 export async function abrirPuerto(
@@ -33,6 +36,7 @@ export async function abrirPuerto(
   avisar?: (evento: 'npc-hablar' | 'llegar', datos: { npc: string } | { poi: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate = false,
+  datosTramo?: { partida: Partida; guardar: () => void },
 ) {
   const barrio = PUEBLOS[pueblo];
   const { plano, salidas } = barrio;
@@ -287,6 +291,31 @@ export async function abrirPuerto(
   // Salidas del pueblo, cada una con su cartel: el barco del muelle y la carretera.
   const carteles: { indice: number; texto: string }[] = [];
   let indiceBarco = -1;
+  let indiceTramo = -1;
+  let indiceEspigon = -1;
+  function sugerirLugar(destino: Pueblo) {
+    abrirLugares().querySelector<HTMLButtonElement>(`[data-pueblo="${destino}"]`)?.focus();
+  }
+  const tramo = datosTramo && esLugarTramo(pueblo) ? crearVistaTramo(
+    pueblo,
+    datosTramo.partida,
+    () => { datosTramo.guardar(); refrescar(); },
+    (destino) => {
+      if (destino === 'agaete' && pueblo === 'mogan' && indiceBarco >= 0) visitar(indiceBarco);
+      else sugerirLugar(destino);
+    },
+    sugerirLugar,
+    () => { if (indiceEspigon >= 0) visitar(indiceEspigon); },
+  ) : undefined;
+  const pistaTramo = document.createElement('p');
+  const botonTramo = document.createElement('button');
+  if (tramo) {
+    pistaTramo.className = 'tramo-siguiente';
+    botonTramo.type = 'button';
+    botonTramo.dataset.accion = 'tramo';
+    botonTramo.textContent = TRAMO.nombre;
+    root.querySelector('article')?.append(pistaTramo, botonTramo);
+  }
   const { mar: porMar, tierra } = salidas;
   if (porMar) {
     indiceBarco = lugares.length;
@@ -324,7 +353,27 @@ export async function abrirPuerto(
       };
     refrescar();
   }
-  for (const r of barrio.rincones) lugares.push({ nombre: r.nombre, punto: r, activar: () => contar(r), gesto: r.npc ? 'hablar' : 'mirar' });
+  for (const r of barrio.rincones) {
+    if (r.tramo && !tramo) continue;
+    if (r.tramo === 'encargo') {
+      indiceTramo = lugares.length;
+      carteles.push({ indice: indiceTramo, texto: r.nombre });
+    }
+    if (r.tramo === 'espigon') indiceEspigon = lugares.length;
+    lugares.push({
+      nombre: r.nombre,
+      punto: r,
+      activar: () => {
+        if (r.tramo && tramo) {
+          teclas.clear();
+          ruta = [];
+          alLlegar = undefined;
+          tramo.abrir(r.tramo === 'espigon');
+        } else contar(r);
+      },
+      gesto: r.npc || r.tramo === 'encargo' ? 'hablar' : 'mirar',
+    });
+  }
   // El rastro de la misión, con su cartel: al leerlo se sigue a las cabras.
   const { rastro } = barrio;
   if (rastro && seguirRastro) {
@@ -420,6 +469,10 @@ export async function abrirPuerto(
             ? `${t.hablar} ${personaje.nombre.toLowerCase()}`
             : textoLugares;
     selector.disabled = !!dialogo.length;
+    if (tramo) {
+      pistaTramo.textContent = tramo.objetivo();
+      botonTramo.disabled = !!dialogo.length || !!casaActual;
+    }
   }
   function ir(p: PuntoPuerto, luego?: () => void) {
     ruta = rutaPuerto(pos, p, pueblo);
@@ -479,6 +532,9 @@ export async function abrirPuerto(
           break;
         case 'lugares':
           abrirLugares();
+          break;
+        case 'tramo':
+          if (indiceTramo >= 0) visitar(indiceTramo);
           break;
         case 'luz': {
           destinoLuz = 1 - destinoLuz;
@@ -615,7 +671,7 @@ export async function abrirPuerto(
   window.addEventListener(
     'keydown',
     (e) => {
-      if (e.target === selector || escaparate) return;
+      if (e.target === selector || escaparate || tramo?.abierta) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();
       teclas.add(e.code);
@@ -767,6 +823,7 @@ export async function abrirPuerto(
       refrescar();
     },
     destruir() {
+      tramo?.cerrar();
       cancelAnimationFrame(animacion);
       abort.abort();
       const materiales = new Set<T.Material>();

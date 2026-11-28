@@ -1,4 +1,5 @@
 import type { IslaId } from './islas';
+import { TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -110,6 +111,7 @@ export interface Rincon {
   x: number;
   z: number;
   texto: string;
+  tramo?: 'encargo' | 'espigon';
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
@@ -218,6 +220,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     rincones: [
       { nombre: 'Playa de Mogán', x: -23, z: 1.6, texto: 'La arena dorada baja mansa hasta el agua, al abrigo del espigón.' },
       { nombre: 'Faro del espigón', x: 24.9, z: 12.2, texto: 'Desde la punta del espigón se ve todo el puerto, con sus arcos de buganvilla.' },
+      { nombre: TRAMO.lonja, x: 7.3, z: 2.05, texto: TRAMO.destinos.mogan, tramo: 'encargo' },
+      { nombre: TRAMO.espigon, x: 24.9, z: 10.6, texto: TRAMO.espigon, tramo: 'espigon' },
     ],
   },
   // Gran Canaria, costa noroeste. Trazado sobre la ortofoto PNOA y girado para que el mar abierto quede
@@ -312,6 +316,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: 0.75,
         texto: 'El muelle de piedra del puerto antiguo. Desde su punta se ve el Dedo de Dios y, los días claros, el Teide al otro lado del mar.',
       },
+      { nombre: TRAMO.muelle, x: 6.4, z: 0.75, texto: TRAMO.destinos.agaete, tramo: 'encargo' },
       {
         nombre: 'Playa de las Nieves',
         x: 6,
@@ -748,6 +753,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     carretera: { x: -54.2, z: -16.5 },
     rincones: [
       { nombre: 'La Puntilla', x: -50.8, z: 2.6, vista: -1.3, texto: 'El último refugio de los pescadores de la playa: barcas varadas en la arena, entre nasas de alambre.' },
+      { nombre: TRAMO.puntilla, x: -49.35, z: 2.6, vista: -1.3, texto: TRAMO.destinos['las-canteras'], tramo: 'encargo' },
       { nombre: 'Paseo de Las Canteras', x: -12, z: -5.4, texto: 'El paseo recorre la playa entera, del Auditorio a La Puntilla, entre palmeras, terrazas y una muralla de hoteles.' },
       { nombre: 'La Barra', x: 2, z: 5.6, vista: 1.2, texto: 'Un arrecife de arenisca de unos dos kilómetros frena las olas y hace del agua una laguna mansa. De sus canteras le viene el nombre.' },
       { nombre: 'Playa Chica', x: 27.5, z: 2.2, vista: 1, texto: 'Una playa pequeña dentro de la grande, entre rocas y charcos. Es la zona de las familias y de los que bucean entre viejas y pejeverdes.' },
