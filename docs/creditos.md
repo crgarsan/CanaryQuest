@@ -475,3 +475,23 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+## Los Cristianos (Arona, Tenerife)
+
+El pueblo 3D de Los Cristianos (`src/puerto/sitios/los-cristianos.ts`) se ha
+modelado para el juego con las piezas de la maqueta del puerto: el muelle largo
+del ferry con su escollera, la baliza del morro y el mural del muro del dique, la
+dársena de los pescadores, la playa de Los Cristianos con su paseo, la plaza y la
+iglesia de Nuestra Señora del Carmen (soportal de tres arcos, cimborrio y torre
+del reloj), la playa de Las Vistas con sus diques y el islote de la fuente, el cono
+de la montaña Chayofita con su sendero en espiral, la montaña de Guaza y, al oeste
+sobre el mar, La Gomera. El ferry es el compartido de `src/puerto/sitios/ferry.ts`.
+No se ha copiado ninguna imagen al juego: las fotografías y ortofotos solo sirvieron de referencia.
+
+### Referencias del trazado de Los Cristianos
+
+- Ortofoto PNOA máxima actualidad © IGN y productores PNOA, [CC BY 4.0](https://www.scne.es/). Recortes del WMS consultados entre (−16.738, 28.036) y (−16.698, 28.064).
+- Historia (aldea de pescadores, primer muelle de 1909, línea diaria a La Gomera desde 1975, primeros turistas suecos), mural de más de 2.500 m² del dique y líneas a San Sebastián, La Estaca y Santa Cruz de La Palma: [Wikipedia, Los Cristianos](https://es.wikipedia.org/wiki/Los_Cristianos).
+- Iglesia del Carmen (ermita de 1924, parroquia en 1963, templo actual inaugurado el 23 de diciembre de 1990): [Hispanopedia](https://es.hispanopedia.com/wiki/Iglesia_de_Nuestra_Se%C3%B1ora_del_Carmen_(Los_Cristianos)); fachada según la fotografía «Church white Tenerife.JPG» de Wikimedia Commons.
+- Montaña de Guaza (Monumento Natural, unos 424 m): [Cabildo de Tenerife](https://www.tenerife.es/portalcabtfe/en/component/content/article/46-temas/medio-ambiente-de-tenerife/1007-la-montana-de-guaza?Itemid=277) y [Komoot](https://www.komoot.com/highlight/118761).
+- Playa de Las Vistas, artificial y protegida por diques: [spain.info](https://www.spain.info/es/playa/vistas/) y [Webtenerife](https://www.webtenerife.co.uk/what-see/beaches/las+vistas.htm).

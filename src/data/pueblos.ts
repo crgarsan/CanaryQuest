@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'los-cristianos';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'los-cristianos';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -1745,6 +1745,141 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         x: 4,
         z: 28.8,
         texto: 'En la cima se han hallado aras donde los antiguos gomeros quemaban ofrendas. Los arqueólogos creen que fue el gran santuario de la isla.',
+      },
+    ],
+  },
+  // Tenerife, el puerto del sur: el muelle largo de los ferris a La Gomera, La Palma y El Hierro, la
+  // dársena de los pescadores, la playa de Los Cristianos con su paseo, la iglesia del Carmen y, al
+  // oeste del muelle, la playa de Las Vistas. Detrás, la montaña Chayofita; al este, la de Guaza.
+  // Trazado en `src/puerto/sitios/los-cristianos.ts`.
+  'los-cristianos': {
+    nombre: 'Los Cristianos',
+    isla: 'tenerife',
+    poi: 'tf-los-cristianos',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'los-cristianos',
+      estilo: 'blanca',
+      bruma: [60, 190],
+      // El mar abierto mira al suroeste: por allí, sobre el océano, asoma La Gomera.
+      marAbierto: -0.4,
+      costa: 5,
+      foco: [2, 6],
+      palmeras: [
+        [4.2, 0.1, 4.2],
+        [12, 0.1, 4.6],
+        [19, 0.1, 4],
+        [25, 0.1, 4.4],
+        [8, -4, 4.8],
+        [14.2, -4, 4.3],
+        [-9, -4.9, 4.2],
+        [-17, -4.9, 4.6],
+        [-24, -4.9, 4],
+        [-5.4, -3.6, 4.4],
+        [28.4, 6, 4.2],
+      ],
+      suelos: [
+        { r: [-6, -4.5, 1.5, 9] }, // explanada del puerto
+        { r: [-3.5, 9, 1.5, 28] }, // muelle del ferry
+        { r: [1.5, -2.5, 29, 0.5] }, // paseo del puerto y de la playa
+        { r: [8, 0.5, 9.5, 10] }, // muelle de los pescadores
+        { r: [5.5, 8.6, 9.5, 10] }, // su morro
+        { r: [9.8, 0.5, 22, 5.5], y: 0, y2: -0.85 }, // playa de Los Cristianos
+        { r: [7, -9.5, 15, -2.5] }, // plaza del Carmen
+        { r: [26, 0.5, 29, 13] }, // paseo de levante, al pie de Guaza
+        { r: [26, 13, 33, 15.5] }, // mirador de Guaza
+        { r: [-28, -7, -4, -4.5] }, // paseo de Las Vistas
+        { r: [-26, -4.5, -6.5, 1], y: 0, y2: -0.85 }, // playa de Las Vistas
+      ],
+      vallas: [
+        [3.8, -0.3, 4.6, 0.5], // alcorques de las palmeras del paseo
+        [11.6, -0.3, 12.4, 0.5],
+        [18.6, -0.3, 19.4, 0.5],
+        [24.6, -0.3, 25.4, 0.5],
+        [7.6, -4.4, 8.4, -3.6], // y de la plaza
+        [13.8, -4.4, 14.6, -3.6],
+        [-9.4, -5.3, -8.6, -4.5], // y de Las Vistas
+        [-17.4, -5.3, -16.6, -4.5],
+        [-24.4, -5.3, -23.6, -4.5],
+        [-5.8, -4, -5, -3.2],
+        [28, 5.6, 28.8, 6.4],
+        [-1.2, 7.2, 0.6, 8.2], // taquillas de las navieras
+      ],
+    },
+    salidas: { mar: 'ferry' },
+    casas: [
+      casa('Estación marítima', -3, 3, 6, 2.9, 3.4, '#2a5f9e'),
+      casa('Casa de los pescadores', 5.5, -4.2, 3.6, 2.7, 3, '#2f6e3b'),
+      casa('Restaurante del paseo', 18.5, -4.2, 3.6, 3.4, 3, '#2a5f9e'),
+      casa('Apartamentos de la playa', 23.5, -4.4, 4.2, 5.1, 3.4, '#6b4a32'),
+      casa('Heladería de Las Vistas', -11, -8.5, 3.4, 2.7, 3, '#2f6e3b'),
+      casa('Hotel de Las Vistas', -20, -8.8, 5, 5.1, 3.4, '#2a5f9e'),
+      casa('Kiosco del mirador', 32, 11, 3, 2.7, 3, '#2f6e3b'),
+    ],
+    inicio: { x: -1, z: 6.5 },
+    embarcadero: { x: 0.8, z: 19.5 },
+    rincones: [
+      {
+        nombre: 'Muelle del ferry',
+        x: 0.8,
+        z: 22,
+        texto: 'De aquí salen los ferris a La Gomera, La Palma y El Hierro. La línea diaria a San Sebastián de La Gomera empezó en 1975.',
+        vista: -0.4,
+      },
+      {
+        nombre: 'Mural del dique',
+        x: -2.9,
+        z: 14,
+        texto: 'El muro del dique luce un mural de más de 2.500 metros cuadrados con peces, algas y otros seres del fondo del mar.',
+        vista: -1.57,
+      },
+      {
+        nombre: 'La Gomera en el horizonte',
+        x: -2,
+        z: 27.2,
+        texto: 'Al oeste, a unos cuarenta kilómetros de mar, se alza La Gomera, la isla redonda a la que cruza el ferry cada día.',
+        vista: 1.9,
+      },
+      {
+        nombre: 'Muelle de los pescadores',
+        x: 7,
+        z: 9.3,
+        texto: 'Los Cristianos nació como una aldea de pescadores de Arona. Su primer muelle se construyó en 1909.',
+      },
+      {
+        nombre: 'Playa de Los Cristianos',
+        x: 16,
+        z: 2.5,
+        texto: 'Arena dorada al abrigo del puerto. Los primeros turistas, sobre todo suecos, llegaron en el siglo XX atraídos por el clima.',
+      },
+      {
+        nombre: 'Iglesia del Carmen',
+        x: 11,
+        z: -8.6,
+        texto: 'Blanca, con soportal de arcos y torre del reloj. Se inauguró en 1990 donde estuvo la ermita de 1924, dedicada a la Virgen del Carmen.',
+        vista: 0,
+      },
+      {
+        nombre: 'Montaña Chayofita',
+        x: -7.5,
+        z: -5.8,
+        texto: 'Un viejo cono volcánico que quedó en medio del pueblo, rodeado de casas. Por su ladera sube un sendero hasta la cima.',
+        vista: -0.3,
+      },
+      {
+        nombre: 'Playa de Las Vistas',
+        x: -16,
+        z: -2,
+        texto: 'Una playa artificial de arena clara, al abrigo de sus diques. Une Los Cristianos con Playa de las Américas.',
+        vista: 0.9,
+      },
+      {
+        nombre: 'Montaña de Guaza',
+        x: 31,
+        z: 14.3,
+        texto: 'Un antiguo volcán de más de 400 metros cierra la bahía por el este. Es Monumento Natural y la cruzan varios senderos.',
+        vista: -1.57,
       },
     ],
   },
