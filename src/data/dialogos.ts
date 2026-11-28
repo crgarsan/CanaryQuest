@@ -167,7 +167,7 @@ export const VISITAS = {
     descripcion: 'Pasea por la plaza de los Remedios entre casas blancas de carpintería verde, a las puertas de Timanfaya.',
   },
   cofete: {
-    nombre: 'Casa Winter', zona: 'Cofete · Fuerteventura',
+    nombre: 'Cofete', zona: 'Jandía · Fuerteventura',
     descripcion: 'Baja por la pista de Morro Jable hasta la casa de la torre, sola entre la montaña y la playa salvaje.',
   },
   'roque-de-los-muchachos': {

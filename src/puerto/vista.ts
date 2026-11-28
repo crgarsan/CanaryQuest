@@ -98,11 +98,34 @@ export async function abrirPuerto(
   const habitacion = crearInterior();
   escena.add(habitacion.grupo);
   const paisaje = new T.MeshBasicMaterial({ map: recursos.horizonte, side: T.BackSide, fog: false });
-  const horizonte = new T.Mesh(new T.CylinderGeometry(50, 50, 44, 96, 1, true), paisaje);
+  // El fondo pintado es una costa de acantilados: puesto todo alrededor, el mar parecía un lago.
+  // Con mar, la pintura queda del lado de tierra y hacia el mar abierto se abre un horizonte de océano.
+  const giroPintura = -0.82,
+    haciaMar = plano.marAbierto ?? 0,
+    // Medio arco de mar abierto, en radianes.
+    medioMar = plano.sinMar ? 0 : 1.45,
+    arcoTierra = Math.PI * 2 - medioMar * 2;
+  const horizonte = new T.Mesh(
+    new T.CylinderGeometry(50, 50, 44, 96, 1, true, haciaMar + medioMar - giroPintura, arcoTierra),
+    paisaje,
+  );
+  recursos.horizonte.repeat.x = (4 * arcoTierra) / (Math.PI * 2);
   horizonte.scale.setScalar(grande ? 1.6 : 1);
   horizonte.position.y = (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
-  horizonte.rotation.y = -0.82;
+  horizonte.rotation.y = giroPintura;
   exterior.add(horizonte);
+  const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
+  if (medioMar) {
+    // Se solapa un poco con la pintura y se funde en los extremos, como una punta que se pierde en la bruma.
+    const solape = 0.35;
+    const mar = new T.Mesh(
+      new T.CylinderGeometry(49.6, 49.6, 44, 64, 1, true, haciaMar - medioMar - solape, (medioMar + solape) * 2),
+      oceano,
+    );
+    mar.scale.copy(horizonte.scale);
+    mar.position.copy(horizonte.position);
+    exterior.add(mar);
+  }
   // Estrellas y Vía Láctea sobre el mar de nubes, delante del fondo pintado: salen con la noche.
   let estrellas: T.PointsMaterial | undefined;
   if (cumbre) {
@@ -663,6 +686,7 @@ export async function abrirPuerto(
     });
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
+    oceano.color.copy(paisaje.color);
     if (estrellas) estrellas.opacity = luz;
     for (const farol of luces) farol.intensity = plano.sinFaroles ? 0 : luz * 11;
     cristal.emissiveIntensity = 0.2 + luz * 2.2;
@@ -760,4 +784,37 @@ export async function abrirPuerto(
       root.remove();
     },
   };
+}
+
+/**
+ * Horizonte de mar abierto con los colores de la pintura: cielo, bruma de atardecer y océano.
+ * Los extremos se desvanecen para fundirse con la costa pintada.
+ */
+function horizonteOceano(): T.CanvasTexture {
+  const lienzo = document.createElement('canvas');
+  lienzo.width = 256;
+  lienzo.height = 256;
+  const ctx = lienzo.getContext('2d')!;
+  // La línea del horizonte cae donde la pinta el cuadro (un 23 % desde abajo).
+  const vertical = ctx.createLinearGradient(0, 0, 0, 256);
+  vertical.addColorStop(0, '#4f9fd8');
+  vertical.addColorStop(0.45, '#8fb6e0');
+  vertical.addColorStop(0.68, '#e8b9a6');
+  vertical.addColorStop(0.765, '#f3cfa4');
+  vertical.addColorStop(0.77, '#5a79a8');
+  vertical.addColorStop(1, '#2f5b90');
+  ctx.fillStyle = vertical;
+  ctx.fillRect(0, 0, 256, 256);
+  // Extremos transparentes.
+  ctx.globalCompositeOperation = 'destination-in';
+  const lados = ctx.createLinearGradient(0, 0, 256, 0);
+  lados.addColorStop(0, 'rgba(0,0,0,0)');
+  lados.addColorStop(0.14, 'rgba(0,0,0,1)');
+  lados.addColorStop(0.86, 'rgba(0,0,0,1)');
+  lados.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = lados;
+  ctx.fillRect(0, 0, 256, 256);
+  const textura = new T.CanvasTexture(lienzo);
+  textura.colorSpace = T.SRGBColorSpace;
+  return textura;
 }

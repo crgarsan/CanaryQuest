@@ -43,6 +43,8 @@ export interface Plano {
   sinFaroles?: boolean;
   /** Lugar de interior (una plaza, un casco viejo): no se dibuja el agua del puerto. */
   sinMar?: boolean;
+  /** Dirección del mar abierto vista desde el centro (radianes, 0 = +z); allí el fondo pintado no muestra costa. */
+  marAbierto?: number;
   /**
    * Lugar en cuesta: la cámara mira más desde arriba y sigue de cerca al viajero, también en altura.
    * `desnivel` baja el horizonte pintado: el mar queda lejos, abajo. `mirada` es la inclinación
@@ -1182,7 +1184,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   // −x y +z) y muy comprimido: la casa está a 1,3 km del caserío y el roque a 4,5 km.
   // Trazado en `sitios/cofete.ts`.
   cofete: {
-    nombre: 'Casa Winter',
+    nombre: 'Cofete',
     isla: 'fuerteventura',
     poi: 'cofete',
     plano: {
