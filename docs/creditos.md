@@ -475,3 +475,26 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+## Betancuria (Fuerteventura)
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/betancuria.ts`, sin
+modelos ni texturas nuevas. La iglesia de Santa María, la plaza, el barranco, el
+Museo Arqueológico, la ermita de San Diego y las ruinas del convento de San
+Buenaventura se situaron con la ortofoto PNOA (© IGN y productores del PNOA,
+CC BY 4.0, scne.es) y las coordenadas de OpenStreetMap (© colaboradores de
+OpenStreetMap, ODbL), y se comprimieron a escala de juego con el norte hacia −z.
+Datos históricos (fundación hacia 1404, capitalidad hasta 1834, convento de 1416,
+saqueo de Xabán Arráez en 1593, obispado de 1424 a 1431) contrastados en
+[Wikipedia, Betancuria](https://es.wikipedia.org/wiki/Betancuria),
+[elDiario.es, visita a Betancuria](https://www.eldiario.es/viajes/visita-betancuria-pueblo-bonito-fuerteventura-canarias_1_8447247.html)
+y [Turespaña, iglesia de Santa María](https://www.spain.info/es/destino/betancuria).
+El mapa de tiles `betancuria.tmj` se conserva para la misión del queso majorero:
+lo abre el rincón «Camino del malpaís» mientras la misión no está completada.
+
+Licencias de composición: los unos 400 m entre la iglesia y el convento se
+reducen a un paseo corto; la iglesia se simplifica a una nave con capilla mayor
+y sacristía (la real tiene tres naves); la torre se pone junto a la portada de
+poniente, al noroeste, y su remate se inventa a partir de las torres canarias de
+cantería; el cauce se encauza entre muros rectos y se ensancha; la ermita de San
+Diego se acerca a la puerta del convento; las casas de alrededor son genéricas.

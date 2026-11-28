@@ -21,6 +21,7 @@ export const SITIOS = {
   'roque-de-los-muchachos': { isla: 'la-palma', carta: proyectarLugar(geografia['la-palma']['roque-de-los-muchachos']) },
   aridane: { isla: 'la-palma', carta: proyectarLugar(geografia['la-palma'].aridane) },
   garajonay: { isla: 'la-gomera', carta: proyectarLugar(geografia['la-gomera'].garajonay) },
+  betancuria: { isla: 'fuerteventura', carta: proyectarLugar(geografia.fuerteventura.betancuria) },
 } as const;
 export type Sitio = keyof typeof SITIOS;
 

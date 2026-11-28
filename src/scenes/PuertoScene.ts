@@ -38,17 +38,19 @@ export class PuertoScene extends Phaser.Scene {
       return '';
     };
     // Mientras el pastor espera sus cabras, el rastro lleva al mapa de tiles de las dunas, y se vuelve
-    // de él a la isla por el mismo punto por el que se entró al lugar.
-    const tras = qm.pasoActual(mision)?.tipo;
+    // de él a la isla por el mismo punto por el que se entró al lugar. Otros lugares llevan a su propio mapa.
+    const { rastro, rastroDe = { mision, mapa: 'dunas', pasos: ['recoger', 'derrotar'] } } = PUEBLOS[pueblo];
+    const tras = qm.pasoActual(rastroDe.mision)?.tipo;
+    const enRastro = rastroDe.pasos ? tras !== undefined && rastroDe.pasos.includes(tras) : !qm.estaCompletada(rastroDe.mision);
     const seguirRastro =
-      PUEBLOS[pueblo].rastro && (tras === 'recoger' || tras === 'derrotar')
+      rastro && enRastro
         ? () => {
             const punto = this.make
               .tilemap({ key: 'map-' + islaId })
               .getObjectLayer('pois')!
               .objects.find((o) => o.name === poi)!;
             iniciarUI();
-            this.scene.start('Detail', { mapaId: 'dunas', retorno: { islaId, x: punto.x!, y: punto.y! } });
+            this.scene.start('Detail', { mapaId: rastroDe.mapa, retorno: { islaId, x: punto.x!, y: punto.y! } });
           }
         : undefined;
     let vista: Awaited<ReturnType<typeof abrirPuerto>>;

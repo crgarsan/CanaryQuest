@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'betancuria';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'betancuria';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -137,6 +137,11 @@ export interface DatosPueblo {
    * se sigue el rastro hasta el mapa de tiles donde andan las cabras.
    */
   rastro?: Rincon;
+  /**
+   * Misión del rastro y mapa de tiles al que lleva; la del pastor y las dunas si se omite.
+   * Con `pasos`, el rastro sale solo en esos pasos; sin ellos, mientras la misión no esté completada.
+   */
+  rastroDe?: { mision: string; mapa: string; pasos?: string[] };
 }
 export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   mogan: {
@@ -1747,6 +1752,122 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'En la cima se han hallado aras donde los antiguos gomeros quemaban ofrendas. Los arqueólogos creen que fue el gran santuario de la isla.',
       },
     ],
+  },
+  // Fuerteventura, la villa de Betancuria en su valle del macizo occidental. Trazado sobre la ortofoto
+  // PNOA con el norte hacia −z: la iglesia de Santa María con su plaza al sur, el barranco con palmeras
+  // y tarajales al este, el Museo Arqueológico al otro lado del puente y, valle arriba, las ruinas del
+  // convento de San Buenaventura con la ermita de San Diego. Las piezas están en `sitios/betancuria.ts`.
+  betancuria: {
+    nombre: 'Betancuria',
+    isla: 'fuerteventura',
+    poi: 'betancuria',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'betancuria',
+      sinMar: true,
+      sinFaroles: true,
+      cuesta: { desnivel: 26, picado: 0.4 },
+      bruma: [70, 190],
+      foco: [6, -18],
+      palmeras: [],
+      suelos: [
+        { r: [-12, 1, 9, 10] }, // plaza de Santa María
+        { r: [-12, -10, -7, 1] }, // calle de poniente, ante la portada y la torre
+        { r: [-7, -10, 9, -7] }, // calle tras la iglesia
+        { r: [9, -10, 12, 19] }, // calle del barranco
+        { r: [12, 4, 22, 6.5] }, // puente sobre el barranco
+        { r: [22, -1, 28, 12] }, // explanada del Museo Arqueológico
+        { r: [9, -40, 12, -10], y: 1.6, y2: 0 }, // camino del convento, valle arriba
+        { r: [-11, -50, 12, -40], y: 1.6 }, // explanada del convento
+        { r: [-1, -57, 9, -50], y: 1.6 }, // nave sin techo del convento
+      ],
+      vallas: [
+        [-6.7, -8, -3.7, -5], // torre de Santa María, junto a la portada
+        [-1.4, -50.3, 3.2, -49.7], // muro sur del convento, a los lados de la puerta
+        [4.8, -50.3, 9.4, -49.7],
+        [-5.6, 4.4, -4.4, 5.6], // laureles de la plaza
+        [2.4, 4.4, 3.6, 5.6],
+        [-1.6, 8.4, -0.4, 9.6], // cruz de la plaza
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: -3, z: 7.5 },
+    rincones: [
+      {
+        nombre: 'Plaza de Santa María',
+        x: -3,
+        z: 6.5,
+        texto: 'Jean de Béthencourt fundó la villa hacia 1404, en un valle escondido lejos de la costa. Fue la capital de la isla hasta 1834.',
+      },
+      {
+        nombre: 'Iglesia de Santa María',
+        llegar: 'betancuria',
+        x: -1,
+        z: 1.6,
+        texto: 'Fue catedral de un obispado efímero en el siglo XV. Los piratas de Xabán Arráez la quemaron en 1593 y se rehízo en el siglo XVII.',
+        vista: 0,
+      },
+      {
+        nombre: 'Torre y portada',
+        x: -10,
+        z: -1.4,
+        texto: 'Torre de cal y cantería junto a la portada. Dentro, tres naves con techos de madera de tradición mudéjar y retablos barrocos.',
+        vista: -0.55,
+      },
+      {
+        nombre: 'Casa Santa María',
+        x: -11.4,
+        z: 5.6,
+        texto: 'Casa de piedra con balcón de madera, frente a la iglesia. Hoy es restaurante y sala de artesanía.',
+        vista: 1.3,
+      },
+      {
+        nombre: 'Barranco de Betancuria',
+        x: 17,
+        z: 5.25,
+        texto: 'Palmeras y tarajales siguen el cauce, seco casi todo el año. Baja hacia la Vega de Río Palmas.',
+        vista: 0.2,
+      },
+      {
+        nombre: 'Museo Arqueológico',
+        x: 26,
+        z: 5,
+        texto: 'Cerámica, molinos de piedra e ídolos de los majos, los antiguos pobladores de Fuerteventura.',
+        vista: -1.3,
+      },
+      {
+        nombre: 'Montañas del macizo',
+        x: 10.5,
+        z: -26,
+        texto: 'Lomas peladas, pardas y ocres, cierran el valle. En este macizo afloran las rocas más antiguas de Canarias.',
+        vista: 0.9,
+      },
+      {
+        nombre: 'Ermita de San Diego',
+        x: -9.6,
+        z: -45,
+        texto: 'San Diego de Alcalá vivió en el convento. Se cuenta que rezaba en la cueva que guarda su ermita.',
+        vista: 1.4,
+      },
+      {
+        nombre: 'Convento de San Buenaventura',
+        x: 4,
+        z: -53,
+        texto: 'Primer convento franciscano de Canarias, de 1416. Arrasado en 1593, nunca se rehízo: quedan los muros de su iglesia, sin techo.',
+        vista: 0,
+      },
+    ],
+    // Mientras se busca el queso robado, el camino lleva al mapa de tiles del malpaís, donde andan la
+    // quesera, el cabrero y los ladrones.
+    rastro: {
+      nombre: 'Camino del malpaís',
+      x: 10.5,
+      z: 18,
+      texto: 'Un camino sale del valle entre piedras y tuneras. Por ahí andan cabreros, queseras… y ladrones de queso.',
+    },
+    rastroDe: { mision: 'queso-majorero', mapa: 'betancuria' },
   },
 };
 /** Punto redondeado al centímetro, para los rincones de un trazado calculado. */
