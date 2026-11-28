@@ -475,3 +475,24 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+
+## Los Gigantes
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/gigantes.ts`, sin
+assets nuevos. El trazado sigue la ortofoto PNOA a unos 7 m por unidad, girado
+135° para que el mar abierto del noroeste quede delante: la dársena con sus
+pantalanes, el dique con su escollera de bloques y el espigón de la gasolinera,
+el muelle de las excursiones, el edificio de soportales y tejas rojas que cierra
+la dársena, la playa de Los Guíos, el pueblo de apartamentos blancos en terrazas
+y el gran bloque escalonado contra el escarpe. Los acantilados son una pared de
+coladas por capas de unos 30 a 62 unidades (de 210 a 430 m a escala de planta,
+por debajo de los 300–600 m reales para que quepan en el encuadre), que dobla mar
+adentro hacia el norte, más comprimida que en la realidad. La Gomera asoma en el
+horizonte del oeste. Los recortes PNOA, de (−16.856, 28.240) a (−16.826, 28.270),
+se usaron solo como consulta y no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://www.scne.es/).
+- Acantilados de Los Gigantes (basalto, entre 300 y más de 600 m, el nombre guanche de «Muralla del Infierno» o «del Diablo», los barrancos que acaban en calas): [Wikipedia](https://es.wikipedia.org/wiki/Acantilados_de_Los_Gigantes).
+- Playa de Los Guíos (arena negra y rocas, junto al dique que cierra el puerto deportivo): [Spain.info](https://www.spain.info/es/playa/guios/) y [Canarias Lovers](https://canarias-lovers.com/es/mejores-playas-los-gigantes-tenerife).
+- Excursiones de avistamiento de cetáceos desde el puerto: [Capture the Atlas](https://capturetheatlas.com/es/los-gigantes-tenerife/).

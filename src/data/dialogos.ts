@@ -182,6 +182,10 @@ export const VISITAS = {
     nombre: 'Parque Nacional de Garajonay', zona: 'Cumbre · La Gomera',
     descripcion: 'Camina por la laurisilva entre musgo y niebla, de la Laguna Grande al Alto de Garajonay.',
   },
+  'los-gigantes': {
+    nombre: 'Los Gigantes', zona: 'Santiago del Teide · Tenerife',
+    descripcion: 'Pasea por el puerto deportivo hasta la playa de arena negra, al pie de unos acantilados de cientos de metros.',
+  },
 };
 
 /** Portada y pantalla de carga. */
