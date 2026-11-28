@@ -202,6 +202,10 @@ export const VISITAS = {
     nombre: 'Las Cañadas del Teide', zona: 'Parque Nacional del Teide · Tenerife',
     descripcion: 'Rodea los Roques de García al pie del Teide y baja al Llano de Ucanca, entre coladas negras y tajinastes rojos.',
   },
+  pajara: {
+    nombre: 'Pájara', zona: 'Interior · Fuerteventura',
+    descripcion: 'Descansa bajo los laureles de la plaza, junto a la vieja noria, y mira la portada labrada de la iglesia.',
+  },
 };
 
 /** Portada y pantalla de carga. */
