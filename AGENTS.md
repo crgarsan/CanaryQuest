@@ -85,7 +85,7 @@ rectangulares genéricas — afinar con Tiled copiando el patrón de
 `public/assets/maps/islas/gran-canaria.tmj`.
 
 Los lugares 3D son pueblos de `src/data/pueblos.ts` montados con la maqueta
-del puerto (ADR-10). En Gran Canaria: Mogán, Agaete, Las Palmas (Vegueta), La Isleta,
+del puerto (ADR-10). En Gran Canaria: Mogán, Agaete, Las Palmas (Vegueta), La Isleta, Teror,
 Las Canteras y las dunas de Maspalomas. En Lanzarote: Yaiza y Playa Blanca. En
 Fuerteventura: Casa Winter (Cofete). En Tenerife: Loro Parque, La Laguna y Las
 Teresitas. En La Gomera: San Sebastián, Garajonay y La Fortaleza de Chipude. En

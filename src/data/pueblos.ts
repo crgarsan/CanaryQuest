@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -1769,6 +1769,72 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: 28.8,
         texto: 'En la cima se han hallado aras donde los antiguos gomeros quemaban ofrendas. Los arqueólogos creen que fue el gran santuario de la isla.',
       },
+    ],
+  },
+  // Gran Canaria, medianías del norte. La basílica del Pino con su Torre Amarilla y la plaza, la calle
+  // Real de la Plaza con sus balcones y, comprimidas en los bordes, la Fuente Agria con la planta de
+  // Aguas de Teror (al oeste, abajo en el barranco), la Finca de Osorio con su laurisilva (al norte,
+  // arriba) y la fábrica de Donuts de la carretera de El Hoyo (al este). La cámara mira al norte, a la
+  // fachada de la basílica. El modelo está en `src/puerto/sitios/teror.ts`.
+  teror: {
+    nombre: 'Teror',
+    isla: 'gran-canaria',
+    poi: 'teror',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'teror',
+      sinMar: true,
+      cuesta: { desnivel: 16, picado: 0.42 },
+      bruma: [34, 150],
+      foco: [2, -12],
+      palmeras: [],
+      suelos: [
+        { r: [-12, 0, 12, 14] }, // plaza de Nuestra Señora del Pino
+        { r: [12, 9.5, 44, 13] }, // calle Real de la Plaza
+        { r: [44, 8, 56, 14] }, // carretera de El Hoyo, ante la fábrica de Donuts
+        { r: [-32, 9.5, -12, 13], y: -3, y2: 0, eje: 'x' }, // bajada al barranco
+        { r: [-46, 3, -32, 16], y: -3 }, // explanada de la Fuente Agria
+        { r: [-12, -30, -8.5, 0], y: 2.5, y2: 0 }, // callejón que sube a Osorio
+        { r: [-30, -44, 12, -30], y: 2.5 }, // Finca de Osorio: jardín y linde del bosque
+      ],
+      vallas: [
+        [-9.5, 3.5, -8.5, 4.5], // árboles de la plaza
+        [8.5, 3.5, 9.5, 4.5],
+        [-9.5, 10, -8.5, 11],
+        [8.5, 10, 9.5, 11],
+        [-6.5, -42, -1.5, -34], // parterres del jardín de Osorio
+        [1.5, -42, 6.5, -34],
+        [-23, -37, -22, -36], // laureles al borde del sendero
+        [-28, -43, -27, -42],
+        [51.9, 10.8, 55.2, 13.6], // furgonetas de reparto
+        [51, 7.9, 57, 8.4], // muelles de carga de la fábrica
+        [-6.6, 0, 6.6, 0.75], // fachada de la basílica
+        [-6.8, 6.4, -6.2, 8], // bancos de la plaza
+        [6.2, 6.4, 6.8, 8],
+        [-41, 2.9, -34.8, 4.2], // pilar de la Fuente Agria y sus garrafas
+        [-42.8, 14.2, -41.2, 14.8], // bancos de la explanada
+        [-35.8, 14.2, -34.2, 14.8],
+        [-1.1, -33.6, 1.1, -31.4], // fuente del jardín de Osorio
+        [-8.8, -43.8, -7.2, -43.2], // bancos del jardín
+        [7.2, -43.8, 8.8, -43.2],
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 0, z: 12 },
+    rincones: [
+      { nombre: 'Plaza del Pino', x: 0, z: 7.5, texto: 'Cada 8 de septiembre, fiesta de la Virgen del Pino, patrona de Gran Canaria, esta plaza se llena de peregrinos llegados a pie.' },
+      { nombre: 'Basílica del Pino', x: -2, z: 1, texto: 'Se levantó entre 1760 y 1767. Se cuenta que la Virgen se apareció aquí, sobre un pino, en 1481.' },
+      { nombre: 'Torre Amarilla', x: 8.5, z: 1, texto: 'La llaman así por el color de su piedra. Se inauguró en 1708 y es de lo poco que queda del templo anterior.' },
+      { nombre: 'Casa de los Patronos', x: 15.5, z: 10, texto: 'Casa solariega junto a la basílica, con patio y balcones de madera. Hoy es la casa museo de los patronos de la Virgen.' },
+      { nombre: 'Calle Real de la Plaza', x: 27, z: 11.25, texto: 'Calle empedrada de casas antiguas con balcones de madera tallada. Es una de las imágenes más conocidas de la isla.' },
+      { nombre: 'Fábrica de chorizo', x: 36, z: 10, texto: 'Teror es famoso por su chorizo, un embutido blando que se unta en el pan. Lo hay rojo, con pimentón, y blanco, sin él.' },
+      { nombre: 'Fábrica de Donuts', x: 50, z: 9.5, texto: 'En Teror hay una fábrica de Donuts. Cada mañana salen de ella las furgonetas que los reparten por la isla.' },
+      { nombre: 'Fuente Agria', x: -38, z: 5, texto: 'Un manantial de agua agria, con burbujas naturales. Abastece al pueblo desde hace siglos y aún hay quien viene a llenar garrafas.' },
+      { nombre: 'Aguas de Teror', x: -44, z: 10, texto: 'La planta embotelladora. Desde 1982, una empresa municipal envasa y vende el agua de la Fuente Agria.' },
+      { nombre: 'Finca de Osorio', x: 0, z: -43, texto: 'Es del Cabildo desde 1981. Tiene una casona señorial rodeada de jardines y de bosque.' },
+      { nombre: 'Laurisilva de Osorio', x: -26, z: -38, texto: 'Un resto de la laurisilva que cubría el norte de la isla: sobre todo laureles, con algún barbusano y brezos.' },
     ],
   },
 };

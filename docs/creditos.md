@@ -475,3 +475,25 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+
+## Teror
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/teror.ts`, sin
+assets nuevos. El casco sigue la ortofoto PNOA, con el norte hacia −z y
+comprimido a escala de juego: la basílica de Nuestra Señora del Pino con la
+Torre Amarilla, la plaza del Pino con sus árboles grandes, la calle Real de la
+Plaza con la Casa de los Patronos de la Virgen y una fábrica de chorizo de
+rótulo genérico. En los bordes, acercados para llegar andando, quedan la Fuente
+Agria y la planta embotelladora en el barranco, la Finca de Osorio con su casona,
+el jardín y la laurisilva, y la fábrica de Donuts de la carretera de El Hoyo.
+Los recortes PNOA, de (−15.551, 28.058) a (−15.546, 28.0625), se usaron solo como
+consulta y no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://www.scne.es/).
+- Basílica del Pino (templo de 1760–1767, tres naves a dos aguas, cantería azul en la fachada, reloj en el centro con las campanas a los lados, diez gárgolas de piedra amarilla, cúpula rematada en forma de faro, torre de sillería amarilla a la derecha de la fachada, basílica menor en 1916, aparición del 8 de septiembre de 1481 como tradición): [Wikipedia](https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_del_Pino) y [EcuRed](https://www.ecured.cu/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_del_Pino).
+- Torre Amarilla (inaugurada en 1708, resto del templo anterior), calle Real con sus balcones, Fuente Agria en el barranco a menos de un kilómetro, embotellada por una empresa municipal desde 1982, y Finca de Osorio: [Turismo de Gran Canaria](https://grancanaria.com/turismo/en/the-island/municipios-de-gran-canaria/visit-teror).
+- Finca de Osorio (del Cabildo desde 1981, casona central, jardines y restos de laurisilva de laureles, barbusanos y brezos): [Turismo de Teror](https://turismo.teror.es/naturaleza/?lang=en).
+- Casa de los Patronos de la Virgen, junto a la entrada de la basílica en la calle Real: [Lonely Planet](https://www.lonelyplanet.com/points-of-interest/casa-de-los-patronos-de-la-virgen/1462964) y [Gran Canaria Info](https://www.grancanariainfo.co.uk/?p=69).
+- Chorizo de Teror, embutido blando para untar, rojo con pimentón o blanco sin él: [Directo al Paladar](https://www.directoalpaladar.com/viajes/este-pueblo-gran-canaria-uno-bonitos-toda-canarias-hogar-uno-embutidos-curiosos-espana) y [Turismo de Teror](https://turismo.teror.es/gastronomia/?lang=en).
+- Fábrica de Donuts en Teror (reparto diario por la isla en furgonetas; compraventa de la fábrica de Teror en 2016): [Gran Canaria Info](https://www.gran-canaria-info.com/en/news/delicious-daily-doughnuts-in-gran-canaria), [CNMC](https://cnmc.es/sites/default/files/1510099_0.pdf) y [Alimarket](https://www.alimarket.es/alimentacion/noticia/212879/adam-foods-acuerda-con-bimbo-adquirir-la-marca--panrico--y-dos-fabricas).
