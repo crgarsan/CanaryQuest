@@ -182,6 +182,10 @@ export const VISITAS = {
     nombre: 'Parque Nacional de Garajonay', zona: 'Cumbre · La Gomera',
     descripcion: 'Camina por la laurisilva entre musgo y niebla, de la Laguna Grande al Alto de Garajonay.',
   },
+  'puerto-de-la-cruz': {
+    nombre: 'Puerto de la Cruz', zona: 'Casco y costa · Tenerife',
+    descripcion: 'Pasea del muelle de las barcas a la plaza del Charco y al Lago Martiánez, con el Teide al fondo del valle.',
+  },
 };
 
 /** Portada y pantalla de carga. */

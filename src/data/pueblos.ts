@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'puerto-de-la-cruz';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'puerto-de-la-cruz';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -1745,6 +1745,153 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         x: 4,
         z: 28.8,
         texto: 'En la cima se han hallado aras donde los antiguos gomeros quemaban ofrendas. Los arqueólogos creen que fue el gran santuario de la isla.',
+      },
+    ],
+  },
+  // Tenerife, costa norte. Casco y orilla trazados sobre la ortofoto PNOA y girados media vuelta: el
+  // mar (el norte real) queda delante, en +z, y el oeste a la derecha (+x). De derecha a izquierda:
+  // la playa Jardín con el castillo de San Felipe, la explanada y el dique, el muelle pesquero, la
+  // Casa de la Aduana y la plaza de Europa, el paseo de San Telmo y el Lago Martiánez. Tierra adentro,
+  // la plaza del Charco, la calle Quintana y la iglesia de la Peña de Francia; al fondo, el Teide.
+  // Trazado en `sitios/puerto-de-la-cruz.ts`.
+  'puerto-de-la-cruz': {
+    nombre: 'Puerto de la Cruz',
+    isla: 'tenerife',
+    poi: 'puerto-de-la-cruz',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'puerto-de-la-cruz',
+      costa: 3,
+      foco: [-4, 0],
+      bruma: [60, 210],
+      // El fondo pintado baja para que el Teide asome por encima de sus montes.
+      horizonte: 20,
+      palmeras: [
+        // Jardines de la playa Jardín.
+        [40, -1.4, 4.6],
+        [45, -4.6, 5],
+        [51, -1.3, 4.2],
+        [54, -4.6, 5.2],
+        [58, -1.4, 4.4],
+        [62, -4.2, 5],
+        // Esquinas de la plaza del Charco.
+        [-5.3, -17.3, 5.2],
+        [5.3, -17.3, 5.6],
+        [5.3, -6.7, 4.8],
+        [-5.3, -6.7, 5],
+        // Plaza de la Iglesia.
+        [-23, -13.2, 5.4],
+        [-23, -3.8, 5],
+        [-29, -13.2, 5.8],
+        // Paseo de San Telmo.
+        [-36, 0.35, 4.4],
+        [-41, 0.35, 4.8],
+        [-53, 0.35, 4.2],
+        // Lago Martiánez: la entrada y la isla del centro.
+        [-58, 3.6, 5],
+        [-53, 3.6, 4.6],
+        [-67.6, 3.6, 4.8],
+        [-62.4, 11.2, 4],
+        [-64, 13.2, 3.6],
+        [-61.6, 13.4, 3.4],
+        [-53.4, 18.6, 4.4],
+      ],
+      suelos: [
+        { r: [-68.5, 0, 64, 2.5] }, // la orilla: paseo de San Telmo, calle del muelle y paseo de la playa Jardín
+        { r: [-0.5, 2.5, 36, 11] }, // explanada del dique
+        { r: [-7.5, 2.5, -0.5, 4.5], y: 0, y2: -0.57 }, // playita del muelle
+        { r: [-10, 2.5, -7.5, 14] }, // espigón viejo del muelle
+        { r: [-30, 2.5, -10, 13.5] }, // plaza de Europa
+        { r: [38, 2.5, 64, 9], y: 0, y2: -0.69 }, // playa Jardín
+        { r: [-5, -6, -3, 0] }, // calle del muelle a la plaza
+        { r: [4, -6, 6, 0] }, // calle de La Ranilla a la orilla
+        { r: [-6, -18, 6, -6] }, // plaza del Charco
+        { r: [-24, -9, -6, -7] }, // calle Quintana
+        { r: [-30, -14, -22, -3] }, // plaza de la Iglesia
+        { r: [-24, -3, -22, 0] }, // bajada de la plaza de la Iglesia
+        { r: [6, -10, 30, -8] }, // calle de La Ranilla
+        { r: [28, -8, 30, 0] }, // su bajada a la orilla
+        { r: [-68.5, 2.5, -52, 20] }, // Lago Martiánez
+      ],
+      vallas: [
+        [-16.5, 3, -11, 8.5], // Casa de la Aduana
+        [43.8, 2.8, 49.2, 8.2], // castillo de San Felipe
+        [-1, -13, 1, -11], // fuente de la plaza del Charco
+        [-67, 6, -59, 18], // el lago
+        [-56.6, 6, -52.9, 10.4], // piscinas
+        [-56.6, 12, -52.9, 17],
+        [0.3, 4, 8, 9.6], // barcas varadas
+        [10, 4, 34, 5.4], // coches aparcados
+        [10, 7.6, 34, 9],
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: -2, z: 1.2 },
+    rincones: [
+      {
+        nombre: 'El Muelle',
+        x: -4,
+        z: 1.8,
+        texto: 'El muelle pesquero, el puerto viejo del pueblo. Las barcas de colores se sacan a tierra cuando el mar del norte viene bravo.',
+      },
+      {
+        nombre: 'Casa de la Aduana',
+        x: -13.75,
+        z: 9.6,
+        texto: 'Se fundó en 1620 junto al muelle. Aquí estaban las oficinas de la aduana y la vivienda de sus administradores.',
+        vista: 0.7,
+      },
+      {
+        nombre: 'Plaza de Europa',
+        x: -22,
+        z: 11.5,
+        texto: 'Explanada de piedra asomada al mar, con cañones antiguos frente a las olas. A su lado está el Ayuntamiento.',
+      },
+      {
+        nombre: 'Plaza del Charco',
+        x: 0,
+        z: -10.2,
+        texto: 'También llamada del Charco de los Camarones. Sus laureles de Indias, que según se cuenta vinieron de Cuba, dan sombra todo el día.',
+      },
+      {
+        nombre: 'Iglesia de la Peña de Francia',
+        x: -27,
+        z: -9,
+        texto: 'La iglesia de Nuestra Señora de la Peña de Francia se levantó a finales del siglo XVII. La torre de tres cuerpos se añadió después.',
+        vista: 1.25,
+      },
+      {
+        nombre: 'Paseo de San Telmo',
+        x: -48.25,
+        z: 1.5,
+        texto: 'Paseo sobre las rocas del mar. La pequeña ermita blanca está dedicada a San Telmo, patrón de los marineros.',
+      },
+      {
+        nombre: 'Lago Martiánez',
+        x: -63,
+        z: 4.5,
+        texto: 'Piscinas de agua de mar diseñadas por César Manrique e inauguradas en 1977: islas blancas, palmeras y lava negra.',
+      },
+      {
+        nombre: 'Castillo de San Felipe',
+        x: 46.5,
+        z: 1.5,
+        texto: 'Fortaleza del siglo XVII levantada para defender el puerto de los piratas. Hoy es un espacio cultural.',
+      },
+      {
+        nombre: 'Playa Jardín',
+        x: 56,
+        z: 4.5,
+        texto: 'Playa de arena negra con jardines y palmeras entre la lava, otro diseño de César Manrique.',
+      },
+      {
+        nombre: 'El Teide',
+        x: 20,
+        z: 1.2,
+        texto: 'Al fondo del valle de La Orotava se alza el Teide. Con 3.718 metros es el pico más alto de España.',
+        vista: -0.1,
       },
     ],
   },
