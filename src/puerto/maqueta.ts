@@ -18,6 +18,7 @@ import { trazarChipude } from './sitios/chipude';
 import { trazarDunas } from './sitios/dunas';
 import { trazarLoroParque } from './sitios/loro-parque';
 import { trazarYaiza } from './sitios/yaiza';
+import { trazarPajara } from './sitios/pajara';
 import { trazarCofete } from './sitios/cofete';
 import { trazarSanSebastian } from './sitios/san-sebastian';
 import { trazarLaguna } from './sitios/laguna';
@@ -413,6 +414,7 @@ export function crearMaqueta(
   else if (plano.sitio === 'roque') sitio = trazarRoque(taller);
   else if (plano.sitio === 'aridane') sitio = trazarAridane(taller);
   else if (plano.sitio === 'garajonay') sitio = trazarGarajonay(taller);
+  else if (plano.sitio === 'pajara') sitio = trazarPajara(taller);
   else decorarCanales();
   // Lo que acompaña a un pueblo de orillas y canales: torres, toldos, puentes engalanados, costa.
   function decorarCanales() {

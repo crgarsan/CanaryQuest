@@ -475,3 +475,31 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+
+## Pájara (Fuerteventura)
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/pajara.ts`, sin
+assets nuevos. El trazado sigue la ortofoto PNOA y las posiciones de
+OpenStreetMap con el norte hacia −z, comprimido a algo más de la mitad: la plaza
+de Nuestra Señora de Regla con la noria sobre su pozo y los laureles de Indias,
+la iglesia de dos naves con la portada labrada de la nave del evangelio y la
+torre al norte, el Ayuntamiento, el barranco de Pájara con sus palmeras al norte
+y las lomas peladas alrededor. Licencias de composición: la calle principal, que
+en realidad cruza en diagonal al sur de la iglesia, va recta de oeste a este; el
+barranco se acerca mucho a la plaza y el aparcamiento que hay entre ambos
+desaparece, con el Centro Cultural de espaldas al paseo; la noria queda en el
+centro de la plaza, algo más cerca de la iglesia; los laureles se apartan del
+atrio para dejar ver la portada; el casco viejo, al suroeste, se reduce a una
+calle y una traviesa; las huertas se acercan, y las lomas se juntan alrededor
+del valle.
+Los relieves de la portada (soles, serpientes, aves, cabezas con plumas) se
+simplifican a discos, anillos y remates. Los recortes PNOA, de (−14.113, 28.346)
+a (−14.101, 28.356), se usaron solo como consulta y no están en el repositorio.
+
+- [Ortofoto PNOA, servicio WMS del IGN](https://www.ign.es/wms-inspire/pnoa-ma), © Instituto Geográfico Nacional y productores del PNOA, [CC BY 4.0](https://www.scne.es/).
+- Posiciones de la iglesia, la noria y el pozo, el Ayuntamiento, la biblioteca, el Centro Cultural y el barranco de Pájara: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, consultadas con la API Overpass.
+- Iglesia de Nuestra Señora de Regla (BIC desde 1986; dos naves con tejados de teja, la de la epístola más reciente; fecha de 1687 en un tirante; ayuda de parroquia en 1711; portada de cantería con soles, serpientes, luna, cabezas con plumas, aves y leones; influencia azteca para unos y la *Iconología* de Cesare Ripa para otros): [Wikipedia, vía Hispanopedia](https://es.hispanopedia.com/wiki/Ermita_de_Nuestra_Se%C3%B1ora_de_Regla_(P%C3%A1jara)).
+- [Pájara, Wikipedia](https://es.wikipedia.org/wiki/P%C3%A1jara): el casco a 196 m de altitud y el municipio, el más extenso de Canarias.
+- [Pájara, Fuerteventura Guide](https://www.fuerteventuraguide.com/?p=948): la plaza arbolada, la noria de tiro de camello o burro, el Ayuntamiento entre la iglesia y el Centro Cultural.
+- Fotografías de Wikimedia Commons consultadas para formas y colores: [la iglesia desde la plaza](https://commons.wikimedia.org/wiki/File:Fuerteventura-P%C3%A1jara-Nuestra_Se%C3%B1ora_de_Regla-02-2015-gje.jpg), [la portada](https://commons.wikimedia.org/wiki/File:Fuerteventura-P%C3%A1jara-Nuestra_Se%C3%B1ora_de_Regla-04-Portal-2015-gje.jpg), [la fachada con la torre](https://commons.wikimedia.org/wiki/File:P%C3%A1jara_village_-_Plaza_de_Nuestra_Se%C3%B1ora_de_Regla-FV-30_-_Iglesia_ex_01_ies.jpg), [el detalle de los relieves](https://commons.wikimedia.org/wiki/File:Aztekische_Kirche.jpg), [la noria y el Ayuntamiento](https://commons.wikimedia.org/wiki/File:P%C3%A1jara_village_-_Plaza_de_Nuestra_Se%C3%B1ora_de_Regla-FV-30_-_Ayuntamiento%2BNoria_01_ies.jpg) y [la noria bajo los laureles](https://commons.wikimedia.org/wiki/File:P%C3%A1jara_village_-_Plaza_de_Nuestra_Se%C3%B1ora_de_Regla-FV-30_-_Noria_01_ies.jpg). Solo se usaron como referencia; no se incluyen en el juego.

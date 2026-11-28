@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'pajara';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'pajara';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -1746,6 +1746,67 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: 28.8,
         texto: 'En la cima se han hallado aras donde los antiguos gomeros quemaban ofrendas. Los arqueólogos creen que fue el gran santuario de la isla.',
       },
+    ],
+  },
+  // Fuerteventura, el interior. Pueblo de Pájara trazado sobre la ortofoto PNOA y OpenStreetMap: la
+  // plaza de Nuestra Señora de Regla con su noria y sus laureles de Indias, la iglesia de dos naves a
+  // levante con la portada labrada mirando a la plaza, el Ayuntamiento al norte y, más allá, el
+  // barranco de palmeras; la calle principal al sur, entre casas bajas, y lomas peladas alrededor.
+  // Trazado en `sitios/pajara.ts`.
+  pajara: {
+    nombre: 'Pájara',
+    isla: 'fuerteventura',
+    poi: 'pajara',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'pajara',
+      sinMar: true,
+      bruma: [60, 175],
+      horizonte: 26,
+      palmeras: [
+        [-11, 6, 6.4], // esquina de la plaza
+        [14.6, 6.2, 6],
+        [-10.6, -9.4, 5.8], // junto al Ayuntamiento
+      ],
+      suelos: [
+        { r: [-12, -10.5, 16, 7] }, // plaza de Nuestra Señora de Regla, con el atrio de la iglesia
+        { r: [16, 0.6, 34, 7] }, // paseo de los laureles, al sur de la iglesia
+        { r: [-44, 7, 52, 11] }, // calle principal
+        { r: [34, -24, 38, 7] }, // calle del barranco, al este de la iglesia
+        { r: [-15, -24, -12, 7] }, // callejón del barranco, al oeste de la plaza
+        { r: [-44, -24, 52, -20] }, // paseo del barranco
+        { r: [-5, 11, -2, 25] }, // calle que baja al casco
+        { r: [-34, 22, 24, 25] }, // calle traviesa
+      ],
+      vallas: [
+        [-2.2, -1.6, 2.2, 1.6], // la noria y su pozo
+        [-9.5, -7, -7.5, -5], // arriates de los laureles
+        [8.6, -10.3, 10.6, -8.3],
+        [-10, 0, -8, 2],
+        [9, 4, 11, 6],
+        [18.5, 3.6, 20.5, 5.6],
+        [24.5, 2.4, 26.5, 4.4],
+        [30.2, 3.6, 32.2, 5.6],
+        [-4.9, -2.4, -4.1, -1.6], // cícadas en macetas
+        [4.1, -2.4, 4.9, -1.6],
+        [-2.6, -4.6, -1.8, -3.8],
+        [1.8, -4.6, 2.6, -3.8],
+        [15.6, -4.9, 16, -4.1], // contrafuerte entre las naves
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 6, z: 4.5 },
+    rincones: [
+      { nombre: 'Iglesia de Nuestra Señora de Regla', x: 11, z: -2.5, texto: 'Dos naves encaladas con tejado de teja y una torre blanca. Se levantó entre finales del siglo XVII y comienzos del XVIII.', vista: -1.1 },
+      { nombre: 'Portada labrada', x: 13.6, z: -6.75, texto: 'Piedra labrada con soles, serpientes, aves y cabezas con plumas. Hay quien ve en ella influencia azteca; otros, grabados europeos.', vista: -1.3 },
+      { nombre: 'La noria', x: 0, z: 3.2, texto: 'Una noria antigua sobre su pozo. Un camello o un burro, dando vueltas, hacía girar la rueda que subía el agua en cangilones.' },
+      { nombre: 'Plaza de Nuestra Señora de Regla', x: -6, z: 1.5, texto: 'La plaza del pueblo, a la sombra de grandes laureles de Indias, entre la iglesia y el Ayuntamiento.' },
+      { nombre: 'Ayuntamiento de Pájara', x: -2, z: -9.4, texto: 'Pájara es el municipio más extenso de Canarias: va desde estas lomas del interior hasta la punta de Jandía.' },
+      { nombre: 'Barranco de Pájara', x: 5, z: -22, texto: 'El barranco pasa junto al pueblo, entre palmeras. Casi siempre está seco: solo lleva agua cuando llueve fuerte.' },
+      { nombre: 'Casas del casco', x: -30, z: 9, texto: 'Casas bajas, encaladas o pintadas de ocre, casi todas de azotea. Algunas lucen esquinas y marcos de piedra.' },
+      { nombre: 'Lomas peladas', x: -3.5, z: 23.5, texto: 'Lomas pardas y desnudas cierran el valle. El pueblo está en el interior de la isla, a unos 200 metros de altitud.', vista: 3.1 },
     ],
   },
 };
