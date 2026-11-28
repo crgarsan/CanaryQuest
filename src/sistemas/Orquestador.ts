@@ -1,8 +1,11 @@
-import Phaser from 'phaser';
+import type Phaser from 'phaser';
 import { QuestManager } from './QuestManager';
 import { SaveManager, type Partida } from './SaveManager';
 import type { IslaId } from '../data/islas';
 import { MISIONES } from '../data/misiones';
+import type { EventoDialogo } from './DialogueBox';
+
+type Interlocutor = Pick<EventoDialogo, 'retrato'> & { npc: string };
 
 /**
  * Une los eventos del juego con el QuestManager y el guardado.
@@ -57,10 +60,11 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     avanzar(qm.notificar({ tipo: 'llegar', objetivo: poi }));
   });
 
-  game.events.on('npc-hablar', ({ npc }: { npc: string }) => {
-    if (npc === 'pastor') hablarConPastor();
-    else if (npc === 'comico') game.events.emit('dialogo', { clave: 'comico-chistera' });
-    else hablarConNpcDeMision(npc);
+  game.events.on('npc-hablar', ({ npc, retrato }: Interlocutor) => {
+    const interlocutor = { npc, retrato };
+    if (npc === 'pastor') hablarConPastor(interlocutor);
+    else if (npc === 'comico') game.events.emit('dialogo', { clave: 'comico-chistera', ...interlocutor });
+    else hablarConNpcDeMision(interlocutor);
   });
 
   game.events.on('guardar-partida', () => guardar());
@@ -75,9 +79,9 @@ export function iniciarOrquestador(game: Phaser.Game): void {
 
   const ID = 'pastor-roque-nublo';
 
-  function hablarConPastor(): void {
+  function hablarConPastor(interlocutor: Interlocutor): void {
     if (qm.estaCompletada(ID)) {
-      game.events.emit('dialogo', { clave: 'pastor-completada' });
+      game.events.emit('dialogo', { clave: 'pastor-completada', ...interlocutor });
       return;
     }
     if (!qm.estaActiva(ID)) {
@@ -85,6 +89,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
       qm.notificar({ tipo: 'hablar', objetivo: 'pastor' }); // paso 0: el encargo
       game.events.emit('dialogo', {
         clave: 'pastor-encargo',
+        ...interlocutor,
         alTerminar: () => game.events.emit('mision-cambiada'),
       });
       guardar();
@@ -92,9 +97,9 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     }
     const paso = qm.pasoActual(ID);
     if (paso?.tipo === 'recoger') {
-      game.events.emit('dialogo', { clave: 'pastor-en-curso-cabras' });
+      game.events.emit('dialogo', { clave: 'pastor-en-curso-cabras', ...interlocutor });
     } else if (paso?.tipo === 'derrotar') {
-      game.events.emit('dialogo', { clave: 'pastor-en-curso-alimana' });
+      game.events.emit('dialogo', { clave: 'pastor-en-curso-alimana', ...interlocutor });
     } else if (paso?.tipo === 'hablar') {
       // Entrega de la misión
       qm.notificar({ tipo: 'hablar', objetivo: 'pastor' });
@@ -102,6 +107,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
       if (!p.simbolos.includes('gran-canaria')) p.simbolos.push('gran-canaria');
       game.events.emit('dialogo', {
         clave: 'pastor-gracias',
+        ...interlocutor,
         alTerminar: () => {
           game.sound.play('sfx-achievement', { volume: 0.7 });
           game.events.emit('mision-cambiada');
@@ -117,20 +123,21 @@ export function iniciarOrquestador(game: Phaser.Game): void {
    * Diálogos: el `dialogo` de cada paso «hablar», `<mision>-en-curso` mientras
    * falta algo y `<mision>-completada` después.
    */
-  function hablarConNpcDeMision(npc: string): void {
+  function hablarConNpcDeMision(interlocutor: Interlocutor): void {
+    const { npc } = interlocutor;
     const mision = Object.values(MISIONES).find((m) =>
       m.pasos.some((p) => p.tipo === 'hablar' && p.npc === npc),
     );
     if (mision === undefined) return;
     const id = mision.id;
     if (qm.estaCompletada(id)) {
-      game.events.emit('dialogo', { clave: `${id}-completada` });
+      game.events.emit('dialogo', { clave: `${id}-completada`, ...interlocutor });
       return;
     }
     if (!qm.estaActiva(id)) qm.activar(id);
     const paso = qm.pasoActual(id);
     if (paso?.tipo !== 'hablar' || paso.npc !== npc) {
-      game.events.emit('dialogo', { clave: `${id}-en-curso` });
+      game.events.emit('dialogo', { clave: `${id}-en-curso`, ...interlocutor });
       return;
     }
     qm.notificar({ tipo: 'hablar', objetivo: npc });
@@ -139,6 +146,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     if (completada) darRecompensa(mision.recompensa);
     game.events.emit('dialogo', {
       clave: paso.dialogo,
+      ...interlocutor,
       alTerminar: () => {
         game.events.emit('mision-cambiada');
         if (completada) game.sound.play('sfx-achievement', { volume: 0.7 });

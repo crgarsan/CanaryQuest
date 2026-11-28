@@ -2,12 +2,17 @@ import { CANTERAS, MOGAN, TRAMO, TRAMO_AGAETE } from '../../data/dialogos';
 import type { Partida } from '../../sistemas/SaveManager';
 import { faltaParaTramo, PREMIOS_TRAMO, premiarTramo, siguienteTramo, type LugarTramo } from '../../sistemas/TramoCanario';
 import type { ContextoReto } from './contrato';
+import { crearRetratosDialogo } from '../retratosDialogo';
 import { abrirMogan } from './mogan';
 import { abrirAgaete } from './agaete';
 import { abrirCanteras } from './canteras';
 import './tramo.css';
 
-const TITULOS = { mogan: MOGAN.titulo, agaete: TRAMO_AGAETE.titulo, 'las-canteras': CANTERAS.titulo };
+const CONVERSACIONES = {
+  mogan: { titulo: MOGAN.titulo, id: 'lidia', nombre: MOGAN.personaje },
+  agaete: { titulo: TRAMO_AGAETE.titulo, id: 'vera', nombre: TRAMO_AGAETE.vera },
+  'las-canteras': { titulo: CANTERAS.titulo, id: 'marisa', nombre: CANTERAS.personaje },
+} as const;
 
 type Destino = Parameters<ContextoReto<never>['navegar']>[0];
 
@@ -35,10 +40,11 @@ export function crearVistaTramo(
     panel = ventana;
     ventana.className = 'tramo';
     ventana.setAttribute('aria-labelledby', 'titulo-tramo');
+    const conversacion = CONVERSACIONES[lugar];
     const cabecera = document.createElement('header');
     const titulo = document.createElement('h2');
     titulo.id = 'titulo-tramo';
-    titulo.textContent = TITULOS[lugar];
+    titulo.textContent = conversacion.titulo;
     const salir = document.createElement('button');
     salir.type = 'button';
     salir.textContent = TRAMO.cerrar;
@@ -56,7 +62,7 @@ export function crearVistaTramo(
       herramientas.textContent = objetos.length ? TRAMO.inventario + ' · ' + objetos.join(' · ') : '';
     };
     actualizarHerramientas();
-    ventana.append(cabecera, contenido, herramientas);
+    ventana.append(cabecera, crearRetratosDialogo(conversacion.id, conversacion.nombre), contenido, herramientas);
     ventana.addEventListener('keydown', (event) => event.stopPropagation());
     ventana.addEventListener('close', () => {
       if (panel === ventana) panel = undefined;

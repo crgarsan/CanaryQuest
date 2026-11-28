@@ -1,0 +1,40 @@
+.retratos-dialogo:not([hidden]) {
+  display: grid;
+}
+
+.retratos-dialogo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+  max-inline-size: 22rem;
+  margin: 0 0 .55rem;
+}
+
+.retratos-dialogo figure {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: .4rem;
+  margin: 0;
+  padding: .25rem .35rem;
+  border: 1px solid #ad784559;
+  border-radius: .55rem;
+  background: #b77d4118;
+}
+
+.retratos-dialogo .retrato-dialogo {
+  display: block;
+  flex: none;
+  inline-size: clamp(2rem, 10vw, 2.65rem);
+  block-size: clamp(2rem, 10vw, 2.65rem);
+  border: 1px solid #684435;
+  border-radius: .38rem;
+  image-rendering: pixelated;
+}
+
+.retratos-dialogo figcaption {
+  min-inline-size: 0;
+  font-size: .77rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}

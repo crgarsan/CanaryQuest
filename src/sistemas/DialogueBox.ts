@@ -1,6 +1,19 @@
-import Phaser from 'phaser';
+import type Phaser from 'phaser';
 
 const CPS = 30; // caracteres por segundo del efecto máquina de escribir
+const MARGEN_RETRATO = 150;
+
+export interface RetratoDialogo {
+  textura: string;
+  frame: string | number;
+}
+
+export interface EventoDialogo {
+  clave: string;
+  alTerminar?: () => void;
+  npc?: string;
+  retrato?: RetratoDialogo;
+}
 
 /**
  * Caja de diálogo inferior con efecto máquina de escribir.
@@ -12,6 +25,9 @@ export class DialogueBox {
   private fondo: Phaser.GameObjects.Rectangle;
   private texto: Phaser.GameObjects.Text;
   private indicador: Phaser.GameObjects.Text;
+  private viajero: Phaser.GameObjects.Image;
+  private interlocutor: Phaser.GameObjects.Image;
+  private marcos: Phaser.GameObjects.Rectangle[];
   private lineas: string[] = [];
   private lineaActual = 0;
   private caracteres = 0;
@@ -45,6 +61,22 @@ export class DialogueBox {
       .setOrigin(1)
       .setDepth(201)
       .setVisible(false);
+    const izquierda = 94;
+    const derecha = width - izquierda;
+    const centroRetratos = height - 82;
+    this.marcos = [izquierda, derecha].map((x) =>
+      escena.add.rectangle(x, centroRetratos, 84, 100, 0x193749)
+        .setStrokeStyle(2, 0xc4a255)
+        .setDepth(201)
+        .setVisible(false),
+    );
+    this.viajero = escena.add.image(izquierda, centroRetratos, 'viajero', 0)
+      .setDepth(202)
+      .setVisible(false);
+    this.interlocutor = escena.add.image(derecha, centroRetratos, 'viajero', 0)
+      .setDepth(202)
+      .setVisible(false);
+    this.ajustarRetrato(this.viajero);
     escena.tweens.add({
       targets: this.indicador,
       y: height - 30,
@@ -59,13 +91,35 @@ export class DialogueBox {
     return this.fondo.visible;
   }
 
-  abrir(lineas: string[], alTerminar?: () => void): void {
+  abrir(lineas: string[], alTerminar?: () => void, retrato?: RetratoDialogo): void {
     this.lineas = lineas;
     this.lineaActual = 0;
     this.alTerminar = alTerminar ?? null;
+    const { width, height } = this.escena.scale;
+    this.mostrarRetratos(retrato !== undefined);
+    if (retrato) {
+      this.interlocutor.setTexture(retrato.textura, retrato.frame);
+      this.ajustarRetrato(this.interlocutor);
+    }
+    this.fondo.setY(height - (retrato ? 82 : 70)).setSize(width - 80, retrato ? 134 : 110);
+    const margen = retrato ? MARGEN_RETRATO : 60;
+    this.texto.setPosition(margen, height - (retrato ? 133 : 116))
+      .setWordWrapWidth(width - (retrato ? 2 * margen : 140));
+    this.indicador.setX(width - margen);
     this.fondo.setVisible(true);
     this.texto.setVisible(true);
     this.mostrarLinea();
+  }
+
+  private ajustarRetrato(imagen: Phaser.GameObjects.Image): void {
+    const escala = Math.min(70 / imagen.width, 84 / imagen.height);
+    imagen.setDisplaySize(imagen.width * escala, imagen.height * escala);
+  }
+
+  private mostrarRetratos(visible: boolean): void {
+    this.viajero.setVisible(visible);
+    this.interlocutor.setVisible(visible);
+    for (const marco of this.marcos) marco.setVisible(visible);
   }
 
   avanzar(): void {
@@ -108,6 +162,7 @@ export class DialogueBox {
     this.fondo.setVisible(false);
     this.texto.setVisible(false);
     this.indicador.setVisible(false);
+    this.mostrarRetratos(false);
     this.temporizador?.remove();
     const cb = this.alTerminar;
     this.alTerminar = null;
