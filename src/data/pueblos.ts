@@ -12,7 +12,7 @@ import {
 } from '../puerto/sitios/teresitas-plano';
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 
-export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas';
+export type Pueblo = 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -30,7 +30,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas';
+  sitio?: 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -2210,6 +2210,153 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: 10.5,
         vista: 0,
         texto: 'Pequeña ermita de una sola nave, dedicada a la Virgen de las Nieves. Se tiene por el templo a más altura de España.',
+      },
+    ],
+  },
+  // Fuerteventura, la capital. Trazado sobre la ortofoto PNOA y girado para que el Atlántico, que aquí
+  // queda al este, caiga en +z: el norte va hacia +x. El muelle grande con el ferry, el puerto deportivo,
+  // la avenida marítima con sus esculturas, la iglesia del Rosario con la Casa Museo Unamuno y el
+  // Cabildo, la plaza de Las Cabras y, al sur, Playa Chica. Trazado en `sitios/puerto-del-rosario.ts`.
+  'puerto-del-rosario': {
+    nombre: 'Puerto del Rosario',
+    isla: 'fuerteventura',
+    municipio: 'Puerto del Rosario',
+    poi: 'fv-puerto-rosario',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'puerto-del-rosario',
+      estilo: 'blanca',
+      bruma: [60, 190],
+      horizonte: 20, // el llano majorero: los montes pintados quedan tras las lomas
+      foco: [0, -2],
+      palmeras: [
+        [20.6, -8.6, 4.4],
+        [20.6, -1, 4],
+        [20.6, 6.5, 4.6],
+        [16, -9.2, 3.8],
+        [9.2, -9.2, 4.2],
+        [-1, -12.6, 4],
+        [-5.6, -15, 4.4],
+        [-5.6, -21, 3.9],
+        [39.4, -6.6, 4.2],
+        [25.6, -6.6, 3.8],
+      ],
+      suelos: [
+        { r: [-34, 11, 30, 20] }, // muelle grande, el del ferry
+        { r: [20, -9.5, 25, 11.5] }, // avenida del puerto, al pie del muelle
+        { r: [1, -9.5, 25, -6] }, // avenida marítima, frente al puerto deportivo
+        { r: [13, -13.5, 40, -9.5] }, // calle peatonal de la iglesia y el Cabildo
+        { r: [25, -9.5, 40, -6] }, // plaza del Ayuntamiento
+        { r: [-7, -9, 1, -2.5] }, // explanada del muelle chico
+        { r: [-20, -3, -7, -1] }, // muelle chico
+        { r: [-11, -13, 3, -9] }, // paseo hacia Playa Chica
+        { r: [-11, -27, -5, -13] }, // plaza sobre la playa
+        { r: [-20, -17, -11, -14] }, // dique de Playa Chica
+        { r: [-32, -27, -11, -25] }, // paseo tras la playa
+        { r: [-31, -25, -11, -18.5], y: 0, y2: -0.85 }, // Playa Chica
+      ],
+      vallas: [
+        [-11.3, -24.9, -10.9, -18.4], // muro entre la plaza y la arena
+        [33.5, -9.4, 36.5, -7.4], // rocas de Las Cabras
+        [22.9, -13.1, 23.5, -12.5], // estatua de Unamuno
+        [24.5, -13.1, 25.7, -11.9], // estatua de Velázquez Cabrera
+        [14.3, -11.4, 15.1, -10.6], // el baifo de bronce
+        [23.6, -2.6, 24.6, -1.6], // esculturas de la avenida
+        [23.6, 1.6, 24.6, 2.6],
+        [20.4, 4.4, 21.4, 5.4],
+        [-18.6, -16.8, -13.4, -15.6], // esqueleto del rorcual
+        [-33, 15, -20, 19.5], // contenedores
+        [25.2, -13.5, 27.6, -13.1], // muretes del atrio de la iglesia
+        [30.4, -13.5, 32.8, -13.1],
+        [20.2, -8.9, 21, -8.3], // alcorques de las palmeras
+        [20.2, -1.3, 21, -0.7],
+        [20.2, 6.2, 21, 6.8],
+        [39, -6.9, 39.8, -6.1],
+        [25.2, -6.9, 26, -6.1],
+        [-1.4, -12.9, -0.6, -12.1],
+        [-6, -15.4, -5.2, -14.6],
+        [-6, -21.4, -5.2, -20.6],
+        [15.6, -9.6, 16.4, -8.8],
+        [8.8, -9.6, 9.6, -8.8],
+      ],
+    },
+    salidas: { mar: 'ferry' },
+    casas: [
+      casa('Estación marítima', 14, 16.3, 7, 3.2, 3.4, '#2a5f9e'),
+      casa('Casa Museo Unamuno', 22, -15.3, 4.4, 2.5, 3.6, '#2f5a3a'),
+      casa('Cabildo de Fuerteventura', 16.6, -15.5, 5.2, 4.4, 4, '#5d6670'),
+      casa('Ayuntamiento', 37, -15.5, 5.4, 4.4, 4, '#5d6670'),
+      casa('Heladería del paseo', 4.6, -11.3, 3.2, 2.7, 3.6, '#2f6e3b'),
+      casa('Bar de la avenida', 8.1, -11.3, 3.4, 4.4, 3.6, '#6b4a32'),
+      casa('Librería', 11.5, -11.3, 2.8, 3.4, 3.6, '#2a5f9e'),
+      casa('Casa del paseo', -2.6, -14.8, 3.4, 3.4, 3.6, '#2f6e3b'),
+      casa('Restaurante de la playa', 1.4, -14.8, 3.4, 2.7, 3.6, '#2a5f9e'),
+      casa('Casa de la playa', -15.5, -28.8, 3.6, 3.4, 3.6, '#2f6e3b'),
+      casa('Kiosco de Playa Chica', -27, -28.8, 3.4, 2.7, 3.6, '#2a5f9e'),
+    ],
+    inicio: { x: 22.5, z: -4 },
+    embarcadero: { x: -26, z: 12 },
+    rincones: [
+      {
+        nombre: 'Muelle de los ferris',
+        x: -21,
+        z: 12.4,
+        texto: 'Aquí atracan los ferris que unen la capital de Fuerteventura con Las Palmas de Gran Canaria. El puerto mueve sobre todo mercancías.',
+      },
+      {
+        nombre: 'Parque escultórico',
+        x: 22.5,
+        z: 0,
+        texto: 'Desde 2001, un simposio de escultura deja cada año obras nuevas en la ciudad. Hay esculturas por calles, plazas y paseos.',
+      },
+      {
+        nombre: 'Puerto deportivo',
+        x: 8,
+        z: -6.6,
+        texto: 'Veleros y barcas de pesca amarrados a los pantalanes, al abrigo del muelle grande.',
+      },
+      {
+        nombre: 'Las Cabras',
+        x: 35,
+        z: -6.6,
+        texto: 'Cabras de bronce de Emiliano Hernández. Recuerdan el antiguo nombre de la ciudad, Puerto de Cabras, que se cambió en 1956.',
+      },
+      {
+        nombre: 'Iglesia de Nuestra Señora del Rosario',
+        x: 29,
+        z: -11.6,
+        texto: 'Se empezó a levantar en 1824. Tiene una sola nave y una torre blanca con reloj y dos campanas.',
+      },
+      {
+        nombre: 'Casa Museo Unamuno',
+        x: 22,
+        z: -11.6,
+        texto: 'Era el hotel Fuerteventura. Aquí vivió Miguel de Unamuno su destierro, de marzo a julio de 1924. Hoy es su casa museo.',
+      },
+      {
+        nombre: 'Velázquez Cabrera',
+        x: 25.1,
+        z: -11.2,
+        texto: 'Manuel Velázquez Cabrera, sentado en bronce. Este majorero de Tiscamanita impulsó la creación de los cabildos insulares.',
+      },
+      {
+        nombre: 'Playa Chica',
+        x: -20,
+        z: -23.6,
+        texto: 'Playa Chica, o de Los Pozos: arena dorada al abrigo de dos diques, con el agua casi siempre en calma.',
+      },
+      {
+        nombre: 'Esqueleto de rorcual',
+        x: -16,
+        z: -14.6,
+        texto: 'El esqueleto de un rorcual tropical, una ballena que vive en aguas canarias, expuesto al aire libre junto al mar.',
+      },
+      {
+        nombre: 'Hornos de cal',
+        x: -21,
+        z: -26,
+        texto: 'Los hornos de cal de la familia Morales. En ellos se cocía la piedra caliza para sacar cal, con la que se encalaba y se construía.',
       },
     ],
   },

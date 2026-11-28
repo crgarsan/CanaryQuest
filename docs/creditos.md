@@ -562,3 +562,23 @@ en el repositorio.
 - Roque Cinchado, sus apodos «Árbol de Piedra» y «Dedo de Dios» y su altura (27–30 m): [Barceló, guía de turismo](https://www.barcelo.com/guia-turismo/es/espana/tenerife/que-ver/roques-garcia/) y [Komoot](https://www.komoot.com/highlight/447636).
 - Ermita de Nuestra Señora de las Nieves (una nave rectangular con pórtico de arco, tenida por el templo cristiano a más altitud de España): [Wikipedia](https://es.wikipedia.org/wiki/Ermita_de_Nuestra_Se%C3%B1ora_de_las_Nieves_(Las_Ca%C3%B1adas_del_Teide)).
 - Fotos de referencia en Wikimedia Commons: el Roque Cinchado con el Teide detrás («2017-Teide eue-33»), el Parador y el centro de visitantes de Cañada Blanca («20211127.Nationalpark El Teide,Teneriffa.-059.1») y el panorama del Parador y la ermita bajo Guajara («Parador de Las Cañadas del Teide 1»).
+
+## Puerto del Rosario (Fuerteventura)
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/puerto-del-rosario.ts`,
+sin modelos ni texturas nuevas. El trazado sigue la ortofoto PNOA girada para que
+el Atlántico, al este, quede en +z: el muelle grande con el ferry, las navieras y
+los contenedores; el puerto deportivo; la avenida marítima con esculturas; la
+iglesia de Nuestra Señora del Rosario (torre blanca con molduras grises, reloj,
+campanario de dos arcos y chapitel con óculo); la Casa Museo Unamuno con su
+estatua de bronce; la estatua sedente de Manuel Velázquez Cabrera; Las Cabras y el
+baifo de Emiliano Hernández; el muelle chico; el dique de Playa Chica con el
+esqueleto del rorcual tropical; Playa Chica (de Los Pozos) y los hornos de cal de
+la familia Morales. No se ha copiado ninguna imagen al juego.
+
+### Referencias del trazado de Puerto del Rosario
+
+- Ortofoto PNOA máxima actualidad © IGN y productores PNOA, [CC BY 4.0](https://www.scne.es/). Recortes del WMS consultados entre (−13.872, 28.484) y (−13.850, 28.506).
+- Posiciones de la iglesia, la Casa Museo Unamuno, las esculturas, el esqueleto de ballena, la playa y los hornos de cal: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, consultados con Nominatim y la API Overpass.
+- Fotografías de referencia en Wikimedia Commons: iglesia de Nuestra Señora del Rosario, Casa Museo Unamuno, estatua de Unamuno y Las Cabras (serie «Puerto del Rosario … ies», de Frank Vincentz, CC BY-SA 3.0); estatuas de Unamuno y de Velázquez Cabrera (serie «20211124.Fuerteventura.Puerto del Rosario.escultura»), consultadas en [Commons](https://commons.wikimedia.org/).
+- Iglesia empezada en 1824, de una sola nave: [Guía Repsol](https://www.guiarepsol.com/es/fichas/monumento/iglesia-de-nuestra-senora-del-rosario-10920/). Unamuno en el hotel Fuerteventura de marzo a julio de 1924: [Hello Canary Islands](https://www.hellocanaryislands.com/museums-and-places-of-interest/fuerteventura/unamuno-house-museum/) y [Barceló](https://www.barcelo.com/guia-turismo/es/espana/fuerteventura/que-ver/casa-museo-unamuno/). Puerto de Cabras hasta 1956 y simposio de escultura anual desde 2001: [Wikipedia](https://es.wikipedia.org/wiki/Puerto_del_Rosario). Las Cabras, de Emiliano G. Hernández: placa del Parque Escultórico. Velázquez Cabrera, de Tiscamanita, promotor de los cabildos: [Wikipedia](https://es.wikipedia.org/wiki/Manuel_Vel%C3%A1zquez_Cabrera). Playa Chica y el rorcual tropical: [Capture the Atlas](https://capturetheatlas.com/es/que-ver-en-puerto-del-rosario/).
