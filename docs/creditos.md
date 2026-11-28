@@ -475,3 +475,23 @@ repositorio.
 - Pozo de la Aguada, su cartela «Con este agua se bautizó América» y la falta de base documental de la tradición: P. Jerez Sabater en [Quiroga](https://revistaseug.ugr.es/index.php/quiroga/article/download/16513/14044/47760) y [EcuRed](https://www.ecured.cu/San_Sebasti%C3%A1n_de_La_Gomera).
 - Casa de Colón (tradición oral de que Colón pernoctó allí, planta en L de dos alturas, cerámica chimú y mochica) y Casa de la Aduana (una planta en L con patio claustral): [Museos de La Gomera](https://museos.lagomera.es/en/other-centres-to-visit/).
 - Parador de La Gomera en el lomo de la Horca, casona canaria sobre el acantilado con vistas al Teide: [Paradores](https://paradores.es/en/parador-de-la-gomera).
+
+## Puerto del Rosario (Fuerteventura)
+
+Maqueta original hecha con primitivas en `src/puerto/sitios/puerto-del-rosario.ts`,
+sin modelos ni texturas nuevas. El trazado sigue la ortofoto PNOA girada para que
+el Atlántico, al este, quede en +z: el muelle grande con el ferry, las navieras y
+los contenedores; el puerto deportivo; la avenida marítima con esculturas; la
+iglesia de Nuestra Señora del Rosario (torre blanca con molduras grises, reloj,
+campanario de dos arcos y chapitel con óculo); la Casa Museo Unamuno con su
+estatua de bronce; la estatua sedente de Manuel Velázquez Cabrera; Las Cabras y el
+baifo de Emiliano Hernández; el muelle chico; el dique de Playa Chica con el
+esqueleto del rorcual tropical; Playa Chica (de Los Pozos) y los hornos de cal de
+la familia Morales. No se ha copiado ninguna imagen al juego.
+
+### Referencias del trazado de Puerto del Rosario
+
+- Ortofoto PNOA máxima actualidad © IGN y productores PNOA, [CC BY 4.0](https://www.scne.es/). Recortes del WMS consultados entre (−13.872, 28.484) y (−13.850, 28.506).
+- Posiciones de la iglesia, la Casa Museo Unamuno, las esculturas, el esqueleto de ballena, la playa y los hornos de cal: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, consultados con Nominatim y la API Overpass.
+- Fotografías de referencia en Wikimedia Commons: iglesia de Nuestra Señora del Rosario, Casa Museo Unamuno, estatua de Unamuno y Las Cabras (serie «Puerto del Rosario … ies», de Frank Vincentz, CC BY-SA 3.0); estatuas de Unamuno y de Velázquez Cabrera (serie «20211124.Fuerteventura.Puerto del Rosario.escultura»), consultadas en [Commons](https://commons.wikimedia.org/).
+- Iglesia empezada en 1824, de una sola nave: [Guía Repsol](https://www.guiarepsol.com/es/fichas/monumento/iglesia-de-nuestra-senora-del-rosario-10920/). Unamuno en el hotel Fuerteventura de marzo a julio de 1924: [Hello Canary Islands](https://www.hellocanaryislands.com/museums-and-places-of-interest/fuerteventura/unamuno-house-museum/) y [Barceló](https://www.barcelo.com/guia-turismo/es/espana/fuerteventura/que-ver/casa-museo-unamuno/). Puerto de Cabras hasta 1956 y simposio de escultura anual desde 2001: [Wikipedia](https://es.wikipedia.org/wiki/Puerto_del_Rosario). Las Cabras, de Emiliano G. Hernández: placa del Parque Escultórico. Velázquez Cabrera, de Tiscamanita, promotor de los cabildos: [Wikipedia](https://es.wikipedia.org/wiki/Manuel_Vel%C3%A1zquez_Cabrera). Playa Chica y el rorcual tropical: [Capture the Atlas](https://capturetheatlas.com/es/que-ver-en-puerto-del-rosario/).
