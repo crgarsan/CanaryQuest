@@ -149,7 +149,7 @@ export const RUTAS_BARCO: Array<{ a: string; b: string; naviera: string }> = [
   { a: 'tf-los-cristianos', b: 'eh-la-estaca', naviera: 'Fred. Olsen Express' },
   { a: 'tf-santa-cruz', b: 'lp-santa-cruz', naviera: 'Baleària' },
   { a: 'lg-san-sebastian', b: 'lp-santa-cruz', naviera: 'Baleària' },
-  { a: 'lz-playa-blanca', b: 'fv-corralejo', naviera: 'Fred. Olsen Express' },
+  { a: 'lz-playa-blanca', b: 'fv-corralejo', naviera: 'Baleària' },
   { a: 'lz-orzola', b: 'lgr-caleta-sebo', naviera: 'Líneas Romero' },
 ];
 
