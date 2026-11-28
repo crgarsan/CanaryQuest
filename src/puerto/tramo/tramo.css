@@ -1,0 +1,100 @@
+dialog.tramo {
+  box-sizing: border-box;
+  width: min(44rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(.9rem, 3vw, 1.5rem);
+  overflow: auto;
+  border: 1px solid #d7be8e;
+  border-radius: 1.1rem;
+  background: #fff5dc;
+  color: #183e40;
+  font: 1rem/1.45 system-ui, sans-serif;
+  color-scheme: light;
+}
+
+dialog.tramo::backdrop {
+  background: #051f28b8;
+}
+
+.tramo header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  border-bottom: 1px solid #dfcfac;
+  padding-bottom: .6rem;
+  margin-bottom: .75rem;
+}
+
+.tramo h2,
+.tramo h3 {
+  line-height: 1.2;
+  margin: .35em 0;
+}
+
+.tramo p {
+  margin: .5em 0;
+}
+
+.tramo button,
+.tramo select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .45rem .65rem;
+  border: 1px solid #708c84;
+  border-radius: .55rem;
+  background: #fffbeb;
+  color: inherit;
+  font: inherit;
+}
+
+.tramo button:hover:not(:disabled),
+.tramo button[aria-pressed="true"] {
+  background: #d9e9d8;
+}
+
+.tramo button:focus-visible,
+.tramo select:focus-visible {
+  outline: 3px solid #106e79;
+  outline-offset: 2px;
+}
+
+.tramo button:disabled {
+  opacity: .62;
+}
+
+.tramo canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .6rem;
+}
+
+.tramo .tramo-opciones,
+.tramo .tramo-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .65rem;
+}
+
+.tramo .tramo-controles label {
+  display: grid;
+  gap: .25rem;
+}
+
+.tramo-inventario {
+  border-top: 1px solid #dfcfac;
+  padding-top: .6rem;
+  font-size: .9rem;
+}
+
+.puerto .tramo-siguiente {
+  font-size: .86em;
+  margin-top: .6rem;
+}
+
+.puerto button[data-accion="tramo"] {
+  display: block;
+  margin-top: .35rem;
+}

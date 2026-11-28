@@ -69,6 +69,17 @@ franjas verdes y azul de la cola, el morro verde y «Binter» en el techo.
 - Pesquero, velero, bote de remos y paleta de Kenney, **Watercraft Kit 2.1**, CC0. La licencia original acompaña a los modelos en `public/assets/puerto/License.txt`. [Pack original](https://kenney.nl/assets/watercraft-kit)
 - Renderizado con Three.js, MIT.
 
+## La ruta de las señales
+
+Ilustraciones originales dibujadas con Canvas en el juego, bajo la licencia del
+repositorio. El catalejo de la pescadora es un diseño original de latón y cuero.
+La vieja de Mogán sigue la descripción de [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Vieja).
+El comparador de Agaete es un esquema del Roque Partido que toma como referencias
+la [diapositiva de Francisco Rojas Fariña en FEDAC](https://www.fotosantiguascanarias.org/oaistore/opac/ficha.php?codopac=OP003&idpag=1859668030&informatico=00198180MO&suposi=4)
+y la [historia de su fractura publicada por el Ayuntamiento de Agaete](https://agaete.es/noticias/agaete-rinde-homenaje-al-dedo-de-dios-en-la-73a-romeria-ofrenda-la-virgen-del-pino).
+La fotografía sirve de referencia. El tablero de Las Canteras es ficticio y se
+inspira en [los sectores de la playa descritos por Ciudad de Mar](https://lpamar.laspalmasgc.es/las-playas/las-canteras/).
+
 ## Faro de Orchilla y La Restinga
 
 Las dos son maquetas originales hechas con las piezas del puerto de Mogán

@@ -119,6 +119,13 @@
         font-size: 13px;
         opacity: 0.85;
       }
+      #carga.fallo .rosa { animation: none; }
+      #carga .reintentar:not([hidden]) {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 8px 12px;
+        color: inherit;
+      }
       @keyframes girar {
         to { transform: rotate(360deg); }
       }
@@ -130,6 +137,27 @@
         #carga .rosa, #carga .barra i { animation: none; }
       }
     </style>
+    <script>
+      // Sigue disponible si el navegador no pudo cargar el módulo del juego.
+      window.addEventListener('error', (evento) => {
+        const recurso = evento.target;
+        if (!(recurso instanceof HTMLScriptElement) || recurso.type !== 'module') return;
+
+        const mostrarFallo = () => {
+          const carga = document.getElementById('carga');
+          if (!carga || carga.classList.contains('medida')) return;
+          carga.classList.add('fallo');
+          carga.querySelector('.barra').hidden = true;
+          carga.querySelector('.estado').textContent = 'No se pudo cargar CanaryQuest. Vuelve a intentarlo.';
+          carga.querySelector('.reintentar').hidden = false;
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', mostrarFallo, { once: true });
+        } else {
+          mostrarFallo();
+        }
+      }, true);
+    </script>
   </head>
   <body>
     <div id="carga" role="status" aria-live="polite">
@@ -139,6 +167,7 @@
         <p class="lema">Una aventura gráfica por las Islas Canarias</p>
         <div class="barra"><i></i></div>
         <p class="estado">Preparando el viaje…</p>
+        <a class="reintentar" href="" hidden>Volver a intentar</a>
       </div>
     </div>
     <div id="game"></div>
